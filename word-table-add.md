@@ -1,0 +1,67 @@
+# Word: Table - add
+
+Add tables, rows, and cells to the document.
+
+---
+
+## Table
+
+**Parent:** `/body`
+
+### Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `rows` | `1` | Number of rows |
+| `cols` | `1` | Number of columns |
+| `colWidths` | auto | Comma-separated widths (twips) |
+| `alignment` | - | `left`, `center`, `right` |
+| `width` | - | Width (twips or percentage, e.g. `100%`) |
+| `layout` | - | `fixed`, `auto` |
+| `border.all` | `single` | Default borders |
+| `border.top`, `border.bottom`, `border.left`, `border.right` | - | Individual borders |
+| `border.insideH`, `border.insideV` | - | Inside borders |
+| `indent`, `cellSpacing`, `padding` | - | Spacing |
+
+### Examples
+
+```bash
+# Add a 3x4 table
+officecli add report.docx /body --type table --prop rows=3 --prop cols=4
+
+# Add styled table
+officecli add report.docx /body --type table --prop rows=5 --prop cols=3 --prop style=TableGrid --prop alignment=center
+```
+
+---
+
+## Table Row
+
+**Parent:** `/body/tbl[N]`
+
+### Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `cols` | from grid | Cell count |
+| `height` | - | Row height (twips) |
+| `c1`, `c2`, `c3`, ... | (empty) | Cell text by position |
+
+### Examples
+
+```bash
+officecli add report.docx /body/tbl[1] --type row --prop c1="Name" --prop c2="Value" --prop c3="Total"
+```
+
+---
+
+## Table Cell
+
+Cells are created automatically when adding rows. To add content within a cell, add paragraphs or runs to the cell path.
+
+```bash
+officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type paragraph --prop text="Cell content"
+```
+
+---
+*Based on OfficeCli v1.0.6*

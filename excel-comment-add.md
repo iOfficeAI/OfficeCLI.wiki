@@ -1,0 +1,23 @@
+# Excel: Comment - add
+
+Add a comment or note to a cell.
+
+**Path:** `/{SheetName}`
+
+## Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `ref` | *(required)* | Cell reference (e.g., `A1`) |
+| `text` | *(required)* | Comment text |
+| `author` | | Comment author name |
+
+## Examples
+
+```bash
+officecli add data.xlsx /Sheet1 --type comment --prop ref=A1 --prop text="Review this value" --prop author="Alice"
+officecli add data.xlsx /Sheet1 --type comment --prop ref=B2 --prop text="Needs update"
+```
+
+---
+*Based on OfficeCli v1.0.6*

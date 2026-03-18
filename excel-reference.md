@@ -1,0 +1,64 @@
+# Excel (.xlsx) Reference
+
+Complete reference for OfficeCli operations on Excel documents.
+
+## Elements
+
+| Element | Path | Operations |
+|---------|------|------------|
+| [Sheet](excel-sheet) | `/{SheetName}` | [add](excel-sheet-add) |
+| [Cell](excel-cell) | `/{SheetName}/A1` | [add](excel-cell-add), [set](excel-cell-set) |
+| [Validation](excel-validation) | `/{SheetName}/validation[N]` | [add](excel-validation-add), [set](excel-validation-set) |
+| [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set) |
+| [Comment](excel-comment) | `/{SheetName}/comment[N]` | [add](excel-comment-add) |
+| [Named Range](excel-namedrange) | `/namedrange[Name]` | [add](excel-namedrange-add), [set](excel-namedrange-set) |
+| [Picture](excel-picture) | `/{SheetName}/picture[N]` | [add](excel-picture-add), [set](excel-picture-set) |
+| [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set) |
+| [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
+| [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add) |
+
+## Workbook Root
+
+**Path:** `/`
+
+```bash
+officecli get data.xlsx /
+officecli get data.xlsx / --depth 2
+```
+
+## View Modes
+
+| Mode | Description |
+|------|-------------|
+| `text` | Plain text dump of cell values |
+| `annotated` | Cell values with formatting metadata |
+| `outline` | Structural overview (sheets, tables, charts) |
+| `stats` | Summary statistics (row/column counts, data types) |
+| `issues` | Potential problems (empty sheets, broken formulas, missing refs) |
+
+```bash
+officecli view data.xlsx --mode text
+officecli view data.xlsx --mode stats
+officecli view data.xlsx --mode issues
+```
+
+## Raw XML Parts
+
+| Part Path | Description |
+|-----------|-------------|
+| `/` or `/workbook` | Workbook XML |
+| `/styles` | Stylesheet XML |
+| `/sharedstrings` | Shared string table |
+| `/{SheetName}` | Worksheet XML |
+| `/{SheetName}/drawing` | Drawing container |
+| `/{SheetName}/chart[N]` | Chart XML |
+
+XPath prefixes: `x` (SpreadsheetML), `r` (Relationships), `a` (DrawingML), `c` (Charts)
+
+```bash
+officecli raw data.xlsx /Sheet1 --start 1 --end 50 --cols A,B,C
+officecli raw data.xlsx /styles
+```
+
+---
+*Based on OfficeCli v1.0.6*

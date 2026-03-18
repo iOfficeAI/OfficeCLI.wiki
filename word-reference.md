@@ -1,0 +1,63 @@
+# Word (.docx) Reference
+
+Complete reference for OfficeCli operations on Word documents.
+
+## Elements
+
+| Element | Path | Operations |
+|---------|------|------------|
+| [Document](word-document) | `/` | [set](word-document-set) |
+| [Paragraph](word-paragraph) | `/body/p[N]` | [add](word-paragraph-add), [set](word-paragraph-set) |
+| [Run](word-run) | `/body/p[N]/r[M]` | [add](word-run-add), [set](word-run-set) |
+| [Table](word-table) | `/body/tbl[N]` | [add](word-table-add), [set](word-table-set) |
+| [Header/Footer](word-header-footer) | `/header[N]`, `/footer[N]` | [add](word-header-footer-add), [set](word-header-footer-set) |
+| [Watermark](word-watermark) | `/watermark` | [add](word-watermark-add), [set](word-watermark-set) |
+| [Section](word-section) | `/section[N]` | [add](word-section-add), [set](word-section-set) |
+| [Picture](word-picture) | (inline/floating) | [add](word-picture-add) |
+| [Bookmark](word-bookmark) | `/bookmark[Name]` | [add](word-bookmark-add), [set](word-bookmark-set) |
+| [Footnote/Endnote](word-footnote) | `/footnote[N]`, `/endnote[N]` | [add](word-footnote-add) |
+| [Hyperlink](word-hyperlink) | (inline) | [add](word-hyperlink-add) |
+| [Comment](word-comment) | (attached) | [add](word-comment-add) |
+| [TOC](word-toc) | `/toc[N]` | [add](word-toc-add) |
+| [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
+| [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
+| [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set) |
+
+## Raw XML Parts
+
+For low-level operations using the `raw` and `raw-set` commands:
+
+| Part Path | Description |
+|-----------|-------------|
+| `/document` (default) | Main document body XML |
+| `/styles` | Style definitions XML |
+| `/numbering` | List/numbering definitions |
+| `/settings` | Document settings |
+| `/header[N]` | Header XML (0-based for raw) |
+| `/footer[N]` | Footer XML (0-based for raw) |
+
+XPath namespace prefixes: `w` (WordprocessingML), `r` (Relationships), `a` (DrawingML), `mc` (Markup Compatibility), `wp` (Word Drawing), `wps` (Word Drawing Shape), `v` (VML)
+
+```bash
+# View raw document XML
+officecli raw report.docx /document
+
+# Remove all bold from document
+officecli raw-set report.docx /document --xpath "//w:b" --action remove
+
+# Set justification via raw XML
+officecli raw-set report.docx /document --xpath "//w:pPr/w:jc" --action setattr --xml "w:val=center"
+```
+
+## Copy Elements
+
+```bash
+# Copy a paragraph
+officecli add report.docx /body --from /body/p[1]
+
+# Copy a table
+officecli add report.docx /body --from /body/tbl[1] --index 0
+```
+
+---
+*Based on OfficeCli v1.0.6*

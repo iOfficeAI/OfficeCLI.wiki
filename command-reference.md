@@ -1,0 +1,125 @@
+# OfficeCli Command Reference
+
+OfficeCli is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system. It operates on OpenXML format files without requiring Microsoft Office.
+
+## Supported Formats
+
+| Format | Extensions | Read | Modify | Create |
+|--------|-----------|------|--------|--------|
+| Word | `.docx` | Yes | Yes | Yes |
+| Excel | `.xlsx` | Yes | Yes | Yes |
+| PowerPoint | `.pptx` | Yes | Yes | Yes |
+
+## Commands Overview
+
+| Command | Purpose | Modifies Document | Reference |
+|---------|---------|:-:|---|
+| [create](command-create) | Create a blank Office document | - | [details](command-create) |
+| [open](command-open) | Start resident process (keep document in memory) | No | [details](command-open) |
+| [close](command-open) | Stop resident process and save | Yes | [details](command-open) |
+| [view](command-view) | View document content in various modes | No | [details](command-view) |
+| [get](command-get) | Get a document node by DOM path | No | [details](command-get) |
+| [query](command-query) | Query elements with CSS-like selectors | No | [details](command-query) |
+| [set](command-set) | Modify element properties | Yes | [details](command-set) |
+| [add](command-add) | Add new elements to the document | Yes | [details](command-add) |
+| [remove](command-remove) | Remove an element | Yes | [details](command-remove) |
+| [move](command-move) | Move an element to a new position | Yes | [details](command-move) |
+| [raw](command-raw) | View/modify raw XML of document parts | Varies | [details](command-raw) |
+| [validate](command-validate) | Validate document against OpenXML schema | No | [details](command-validate) |
+| [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
+
+## Global Options
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `--json` | bool | `false` | Output as structured JSON instead of plain text. Available on: `view`, `get`, `query`, `validate`, `batch`. |
+
+## Operating Modes
+
+### Direct Mode (Default)
+Each command opens the document, performs the operation, and saves (if modified). Simple but involves file I/O per command.
+
+### Resident Mode
+Use `open` to start a background process that keeps the document in memory. Subsequent commands communicate via named pipes with near-zero latency. Use `close` to save and stop. Ideal for multi-step workflows.
+
+```
+officecli open report.docx
+officecli view report.docx text
+officecli set report.docx /body/p[1] --prop bold=true
+officecli close report.docx
+```
+
+### Batch Mode
+Execute multiple commands in a single open/save cycle via JSON input. Best for applying many changes atomically.
+
+```
+officecli batch report.docx --input commands.json
+```
+
+## Path System
+
+OfficeCli uses a DOM-like path system to address document elements. Paths are hierarchical with 1-based indexing (XPath convention).
+
+See format-specific references: [Word](word-reference), [Excel](excel-reference), [PowerPoint](powerpoint-reference).
+
+### Quick Examples
+
+| Format | Example Path | Description |
+|--------|-------------|-------------|
+| Word | `/body/p[1]` | First paragraph |
+| Word | `/body/tbl[1]/tr[2]/tc[3]` | Table 1, row 2, cell 3 |
+| Word | `/header[1]` | First header |
+| Excel | `/Sheet1/A1` | Cell A1 on Sheet1 |
+| Excel | `/Sheet1/row[5]` | Row 5 on Sheet1 |
+| PowerPoint | `/slide[1]/shape[2]` | Shape 2 on slide 1 |
+| PowerPoint | `/slide[3]/table[1]/tr[1]/tc[2]` | Table cell on slide 3 |
+
+## Units and Values
+
+### Dimension Units
+OfficeCli accepts dimensions with unit suffixes. Without a suffix, values are interpreted as EMU (English Metric Units).
+
+| Unit | Suffix | EMU Equivalent |
+|------|--------|---------------|
+| EMU | (none) | 1 |
+| Centimeters | `cm` | 360,000 |
+| Inches | `in` | 914,400 |
+| Points | `pt` | 12,700 |
+| Pixels | `px` | 9,525 |
+
+Example: `--prop width=2.54cm` is equivalent to `--prop width=914400`
+
+### Twips (Word-specific)
+Word document properties like indents, margins, and spacing use twips (1/20th of a point). 1 inch = 1440 twips.
+
+### Color Values
+- Hex RGB without `#` prefix: `FF0000` (red), `00FF00` (green)
+- Theme colors (PowerPoint): `accent1`-`accent6`, `dk1`, `dk2`, `lt1`, `lt2`, `tx1`, `tx2`, `bg1`, `bg2`, `hlink`, `folhlink`
+- Named colors (Word highlight): `yellow`, `green`, `cyan`, `magenta`, `blue`, `red`, `darkBlue`, `darkCyan`, `darkGreen`, `darkMagenta`, `darkRed`, `darkYellow`, `darkGray`, `lightGray`, `black`
+
+### Boolean Values
+Truthy: `true`, `1`, `yes`
+Falsy: `false`, `0`, `no`, `""` (empty string)
+
+### Index Conventions
+- **Path indices are 1-based**: `/body/p[3]` = third paragraph (XPath convention)
+- **`--index` parameter is 0-based**: `--index 0` = first position (array convention)
+
+## Property System
+
+The `set` and `add` commands use `--prop key=value` pairs. Property keys are **case-insensitive**.
+
+See format-specific references: [Word](word-reference), [Excel](excel-reference), [PowerPoint](powerpoint-reference).
+
+## Format-Specific Help
+
+OfficeCli provides built-in help for each format:
+
+```
+officecli docx [view|get|query|set|add|raw]
+officecli xlsx [view|get|query|set|add|raw]
+officecli pptx [view|get|query|set|add|raw]
+```
+
+---
+*Based on OfficeCli v1.0.6*

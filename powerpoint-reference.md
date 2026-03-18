@@ -1,0 +1,50 @@
+# PowerPoint (.pptx) Reference
+
+Complete reference for OfficeCli operations on PowerPoint documents.
+
+## Elements
+
+| Element | Path | Operations |
+|---------|------|------------|
+| [Presentation](ppt-presentation) | `/` | [set](ppt-presentation-set) |
+| [Slide](ppt-slide) | `/slide[N]` | [add](ppt-slide-add), [set](ppt-slide-set) |
+| [Shape](ppt-shape) | `/slide[N]/shape[M]` | [add](ppt-shape-add), [set](ppt-shape-set) |
+| [Placeholder](ppt-placeholder) | `/slide[N]/placeholder[X]` | set (same as Shape) |
+| [Picture](ppt-picture) | `/slide[N]/picture[M]` | [add](ppt-picture-add), [set](ppt-picture-set) |
+| [Table](ppt-table) | `/slide[N]/table[M]` | [add](ppt-table-add), [set](ppt-table-set) |
+| [Chart](ppt-chart) | `/slide[N]/chart[M]` | [add](ppt-chart-add), [set](ppt-chart-set) |
+| [Connector](ppt-connector) | via shape index | [add](ppt-connector-add) |
+| [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add) |
+| [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set) |
+| [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add) |
+| [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
+
+## View Modes
+
+```bash
+# Get element tree
+officecli get slides.pptx /slide[1] --depth 2
+
+# Get raw properties
+officecli get slides.pptx /slide[1]/shape[1]
+```
+
+## Raw XML Parts
+
+| Part Path | Description |
+|-----------|-------------|
+| `/` or `/presentation` | Presentation XML |
+| `/slide[N]` | Slide XML |
+| `/slideMaster[N]` | Master XML |
+| `/slideLayout[N]` | Layout XML |
+| `/noteSlide[N]` | Notes XML |
+
+XPath prefixes: `p` (PresentationML), `a` (DrawingML), `r` (Relationships)
+
+```bash
+officecli raw slides.pptx /slide[1]
+officecli raw slides.pptx /slideMaster[1]
+```
+
+---
+*Based on OfficeCli v1.0.6*

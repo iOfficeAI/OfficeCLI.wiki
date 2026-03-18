@@ -1,0 +1,51 @@
+# Word: Paragraph - add
+
+Add a paragraph to the document body, headers, footers, or table cells.
+
+**Parent:** `/body`, `/header[N]`, `/footer[N]`, table cells
+
+## Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `text` | (empty) | Paragraph text |
+| `style` | - | Style ID (e.g., `Heading1`, `Normal`) |
+| `alignment` | - | `left`, `center`, `right`, `justify` |
+| `font`, `size`, `bold`, `italic`, `color` | - | Text formatting |
+| `listStyle` | - | `bullet`, `numbered`, `none` |
+| `start` | - | List start number |
+| `numId`, `numLevel` | - | Numbering definition |
+| `firstLineIndent` | - | First line indent (inches) |
+| `leftIndent`/`indentLeft`, `rightIndent`/`indentRight`, `hangingIndent` | - | Indents (twips) |
+| `spaceBefore`, `spaceAfter`, `lineSpacing` | - | Spacing |
+| `shading`/`shd` | - | Background (`fill` or `val;fill` or `val;fill;color`) |
+| `underline`, `strike`, `highlight` | - | Text decoration |
+| `caps`, `smallCaps` | - | Capitalization |
+| `superscript`, `subscript` | - | Vertical alignment |
+| `keepNext`, `keepLines`, `pageBreakBefore`, `widowControl` | - | Flow control |
+| `pbdr.*` | - | Paragraph borders (`style;size;color;space`), supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
+
+## Examples
+
+```bash
+# Add a heading
+officecli add report.docx /body --type paragraph --prop text="Chapter 1" --prop style=Heading1
+
+# Add body text
+officecli add report.docx /body --type paragraph --prop text="This is body text." --prop font=Arial --prop size=12
+
+# Add a bulleted list item
+officecli add report.docx /body --type paragraph --prop text="First item" --prop listStyle=bullet
+
+# Add a numbered list starting at 5
+officecli add report.docx /body --type paragraph --prop text="Step five" --prop listStyle=numbered --prop start=5
+
+# Insert at a specific position (0-based)
+officecli add report.docx /body --type paragraph --prop text="Inserted paragraph" --index 0
+
+# Add centered paragraph with background
+officecli add report.docx /body --type paragraph --prop text="Notice" --prop alignment=center --prop shd=FFFF00
+```
+
+---
+*Based on OfficeCli v1.0.6*

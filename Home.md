@@ -1,1 +1,45 @@
-Welcome to the OfficeCli wiki!
+# OfficeCli Wiki
+
+OfficeCli is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system.
+
+## Quick Navigation
+
+### By Format
+
+| Format | Reference | Elements |
+|--------|-----------|----------|
+| Word (.docx) | [Word Reference](word-reference) | [Paragraph](word-paragraph), [Table](word-table), [Picture](word-picture), [Chart](word-chart), [Watermark](word-watermark), ... |
+| Excel (.xlsx) | [Excel Reference](excel-reference) | [Cell](excel-cell), [Sheet](excel-sheet), [Chart](excel-chart), [Table](excel-table), [Validation](excel-validation), ... |
+| PowerPoint (.pptx) | [PowerPoint Reference](powerpoint-reference) | [Slide](ppt-slide), [Shape](ppt-shape), [Chart](ppt-chart), [Table](ppt-table), [Picture](ppt-picture), ... |
+
+### By Command
+
+| Command | Word | Excel | PowerPoint |
+|---------|------|-------|------------|
+| [view](command-view) | [Word](command-view-word) | [Excel](command-view-excel) | [PPT](command-view-ppt) |
+| [get](command-get) | [Word](command-get-word) | [Excel](command-get-excel) | [PPT](command-get-ppt) |
+| [query](command-query) | [Word](command-query-word) | [Excel](command-query-excel) | [PPT](command-query-ppt) |
+| [add](command-add) | [Word](command-add-word) | [Excel](command-add-excel) | [PPT](command-add-ppt) |
+| [set](command-set) | [Word](command-set-word) | [Excel](command-set-excel) | [PPT](command-set-ppt) |
+| [raw / raw-set](command-raw) | [Word](command-raw-word) | [Excel](command-raw-excel) | [PPT](command-raw-ppt) |
+
+| Command | Description |
+|---------|-------------|
+| [create](command-create) | Create a blank document |
+| [open / close](command-open) | Resident mode for fast workflows |
+| [remove](command-remove) | Remove elements |
+| [move](command-move) | Move elements |
+| [validate](command-validate) | Validate against OpenXML schema |
+| [batch](command-batch) | Execute multiple commands atomically |
+
+### Guides
+
+- [Agent Guide](agent-guide) - How to navigate this wiki (start here)
+- [Examples](examples) - Real-world examples from the examples/ directory (formulas, charts, animations, tables)
+- [Workflows](workflows) - End-to-end recipes (create report, spreadsheet, presentation)
+- [Troubleshooting](troubleshooting) - Common errors and solutions
+- [Command Reference](command-reference) - Global options, operating modes, units, conventions
+- [Version](version) - Wiki version and source mapping ([JSON](version.json))
+
+---
+*Based on OfficeCli v1.0.6*

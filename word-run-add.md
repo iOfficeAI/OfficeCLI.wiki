@@ -1,0 +1,39 @@
+# Word: Run - add
+
+Add an inline text segment with character formatting to a paragraph.
+
+**Parent:** `/body/p[N]`
+
+## Properties
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `text` | (empty) | Text content |
+| `font`, `size`, `bold`, `italic`, `color` | - | Formatting |
+| `underline` | - | `single`, `double`, `thick`, `dotted`, `dashed`, etc. |
+| `strike` | - | Strikethrough |
+| `highlight` | - | Highlight color |
+| `caps`, `smallCaps` | - | Capitalization |
+| `superscript`, `subscript` | - | Position |
+| `shading`/`shd` | - | Background |
+| `dstrike` | - | Double strikethrough (bool) |
+| `vanish` | - | Hidden text (bool) |
+| `outline` | - | Outline (bool) |
+| `shadow` | - | Shadow (bool) |
+| `emboss` | - | Emboss (bool) |
+| `imprint` | - | Imprint (bool) |
+| `noproof` | - | No spell check (bool) |
+| `rtl` | - | Right-to-left (bool) |
+
+## Examples
+
+```bash
+# Add bold text to a paragraph
+officecli add report.docx /body/p[1] --type run --prop text="important" --prop bold=true --prop color=FF0000
+
+# Add superscript
+officecli add report.docx /body/p[1] --type run --prop text="2" --prop superscript=true
+```
+
+---
+*Based on OfficeCli v1.0.6*
