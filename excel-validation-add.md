@@ -60,4 +60,4 @@ officecli add data.xlsx /Sheet1 --type validation \
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

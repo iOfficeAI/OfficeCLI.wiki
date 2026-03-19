@@ -22,6 +22,21 @@ Modify chart title, legend, and other properties.
 | `categories` | - | Comma-separated category labels |
 | `data` | - | Series data (`Series1:1,2,3;Series2:4,5,6`) |
 | `series1`..`seriesN` | - | Individual series (`Name:val1,val2`) |
+| `labelPos`/`labelposition` | - | Label position: `center`/`ctr`, `insideEnd`/`inside`, `insideBase`/`base`, `outsideEnd`/`outside`, `bestFit`/`best`/`auto`, `top`/`t`, `bottom`/`b`, `left`/`l`, `right`/`r` |
+| `labelFont` | - | Label font: `"size:color:bold"` e.g. `"10:FF0000:true"` |
+| `gridlines`/`majorGridlines` | - | `true`, `none`/`false`, or `"color:widthPt:dash"` |
+| `minorGridlines` | - | Same format as `gridlines` |
+| `plotFill`/`plotAreaFill` | - | Plot area background (hex color) |
+| `chartFill`/`chartAreaFill` | - | Chart area background (hex color) |
+| `lineWidth` | - | Line width in pt |
+| `lineDash`/`dash` | - | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `longdashdotdot` |
+| `marker`/`markers` | - | `"style:size:color"` e.g. `"circle:8:FF0000"`. Styles: `circle`, `diamond`, `square`, `triangle`, `star`, `x`, `plus`, `dash`, `dot`, `none` |
+| `style`/`styleId` | - | Chart style (1-48, or `none`) |
+| `transparency` | - | Series transparency (0-100%) |
+| `opacity`/`alpha` | - | Series opacity (0-100%) |
+| `gradient` | - | `"color1-color2:angle"` |
+| `gradients` | - | Per-series gradients (semicolon-separated) |
+| `secondaryAxis`/`secondary` | - | Comma-separated 1-based series indices for secondary axis |
 
 ## Examples
 
@@ -30,4 +45,4 @@ officecli set report.docx /chart[1] --prop title="Updated Title" --prop legend=b
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

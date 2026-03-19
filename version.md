@@ -4,7 +4,7 @@ This wiki was generated based on OfficeCli source code.
 
 ## Current Version
 
-- **Version:** v1.0.6
+- **Version:** v1.0.7
 - **Commit:** 98c7d57
 - **Date:** 2026-03-19
 
@@ -81,7 +81,7 @@ When updating the wiki after a new release, use this mapping to determine which 
 
 ```bash
 # 1. Check what changed between versions
-git diff v1.0.6..v1.0.7 --name-only -- src/
+git diff v1.0.7..v1.0.7 --name-only -- src/
 
 # 2. Look up affected wiki pages in this mapping
 

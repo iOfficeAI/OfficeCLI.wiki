@@ -13,6 +13,7 @@ Query selectors for Excel documents.
 | `comment` / `note` | Comments |
 | `table` / `listobject` | Tables |
 | `chart` | Charts |
+| `pivottable` / `pivot` | Pivot tables |
 | Column letters (`A`, `B`, `AB`) | Cells in specific column |
 
 ## Cell Attributes
@@ -31,6 +32,8 @@ Query selectors for Excel documents.
 | `:contains("text")` | Cell contains text |
 | `:empty` | Cell is empty |
 | `:has(formula)` | Cell has a formula |
+
+**Shorthand:** `:text` is equivalent to `:contains("text")` -- e.g., `pivot:Sales` matches pivot tables whose name contains "Sales".
 
 ## Sheet Prefix
 
@@ -62,6 +65,15 @@ officecli query data.xlsx "comment"
 
 # All tables
 officecli query data.xlsx "table"
+
+# All pivot tables
+officecli query data.xlsx "pivottable"
+
+# Pivot tables containing "Sales" in name
+officecli query data.xlsx 'pivot:contains("Sales")'
+
+# Shorthand form
+officecli query data.xlsx "pivot:Sales"
 ```
 
 ## See Also
@@ -70,4 +82,4 @@ officecli query data.xlsx "table"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

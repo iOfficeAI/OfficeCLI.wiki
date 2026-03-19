@@ -17,6 +17,8 @@ Addable element types in PowerPoint documents.
 | `video` | `audio`, `media` | `/slide[N]` | [PPT-Video-Add](ppt-video-add) |
 | `equation` | `formula`, `math` | `/slide[N]` | [PPT-Equation-Add](ppt-equation-add) |
 | `notes` | - | `/slide[N]` | [PPT-Notes-Add](ppt-notes-add) |
+| `paragraph` | `para` | `/slide[N]/shape[M]` | [PPT-Paragraph-Add](ppt-paragraph-add) |
+| `run` | - | `/slide[N]/shape[M]`, `/slide[N]/shape[M]/paragraph[P]` | [PPT-Run-Add](ppt-run-add) |
 
 ## See Also
 
@@ -24,4 +26,4 @@ Addable element types in PowerPoint documents.
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

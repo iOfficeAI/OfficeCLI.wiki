@@ -43,7 +43,8 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop height=1cm
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
 | `color` | hex RGB | Font color |
-| `fill` | hex RGB | Cell background |
+| `fill` | hex RGB or gradient | Cell background (solid: `FF0000`, gradient: `C1-C2` or `C1-C2-angle`) |
+| `image` | file path | Image fill for cell |
 | `align` | `left`, `center`, `right` | Alignment |
 | `gridSpan` | integer | Columns spanned |
 | `rowSpan` | integer | Rows spanned |
@@ -55,6 +56,8 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop height=1cm
 | `border.right` | color and width | Right border |
 | `border.top` | color and width | Top border |
 | `border.bottom` | color and width | Bottom border |
+| `border.tl2br` | color and width | Diagonal border (top-left to bottom-right) |
+| `border.tr2bl` | color and width | Diagonal border (top-right to bottom-left) |
 | `hmerge` | bool | Horizontal merge continuation |
 | `vmerge` | bool | Vertical merge continuation |
 
@@ -67,4 +70,4 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

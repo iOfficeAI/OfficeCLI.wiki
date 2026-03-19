@@ -36,6 +36,31 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `opacity` | - | 0-1 |
 | `list` | - | `bullet`, `dash`, `arrow`, `check`, `star`, `numbered`, `alpha`, `roman`, `none` |
 | `link` | - | Hyperlink URL |
+| `spacing` / `charSpacing` / `letterSpacing` | - | Character spacing (points) |
+| `indent` | - | Paragraph first-line indent (EMU or units) |
+| `marginLeft` / `marL` | - | Paragraph left margin (EMU or units) |
+| `marginRight` / `marR` | - | Paragraph right margin (EMU or units) |
+| `baseline` | - | `super`, `sub`, `none`, or percentage |
+| `superscript` | `false` | Superscript text |
+| `subscript` | `false` | Subscript text |
+| `textFill` / `textGradient` | - | Gradient fill on text (e.g., `C1-C2`) |
+| `geometry` / `path` | - | SVG-like custom geometry path |
+| `flipH` | `false` | Flip horizontally |
+| `flipV` | `false` | Flip vertically |
+| `softEdge` | - | Soft edge radius (points) or `none` |
+| `rot3d` / `rotation3d` | - | 3D rotation `"rotX,rotY,rotZ"` or `none` |
+| `rotX` | - | 3D rotation X-axis (degrees) |
+| `rotY` | - | 3D rotation Y-axis (degrees) |
+| `rotZ` | - | 3D rotation Z-axis (degrees) |
+| `bevel` / `bevelTop` | - | Bevel preset or `"preset-width-height"` |
+| `bevelBottom` | - | Bottom bevel preset or `"preset-width-height"` |
+| `depth` / `extrusion` | - | Extrusion depth (points) or `none` |
+| `material` | - | `warmMatte`, `plastic`, `metal`, etc. |
+| `lighting` / `lightRig` | - | `threePt`, `balanced`, `soft`, `harsh`, etc. |
+| `zorder` / `z-order` | - | `front`, `back`, `forward`, `backward`, or absolute position |
+| `lineSpacing` | - | Line spacing (pt or %) |
+| `spaceBefore` | - | Space before paragraph (pt) |
+| `spaceAfter` | - | Space after paragraph (pt) |
 | `animation` | - | Animation (see [Shape-Set](ppt-shape-set) for format) |
 
 ## Shape Presets
@@ -62,4 +87,4 @@ officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nIt
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

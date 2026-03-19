@@ -40,4 +40,4 @@ officecli add slides.pptx /slide[1]/table[1] --type row --prop c1="Widget A" --p
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

@@ -109,4 +109,4 @@ officecli get report.docx /body/tbl[1]/tr[1]/tc[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

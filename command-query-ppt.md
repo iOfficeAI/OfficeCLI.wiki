@@ -30,6 +30,7 @@ Query selectors for PowerPoint documents.
 | Selector | Description |
 |----------|-------------|
 | `:contains("text")` | Shape contains text (case-insensitive) |
+| `:text` | Shorthand for selecting shapes with text content |
 | `:no-alt` | Picture without alt text |
 
 ## Slide Prefix
@@ -59,6 +60,9 @@ officecli query slides.pptx "chart"
 
 # All tables
 officecli query slides.pptx "table"
+
+# Shapes with text (shorthand)
+officecli query slides.pptx "shape:text"
 ```
 
 ## See Also
@@ -67,4 +71,4 @@ officecli query slides.pptx "table"
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

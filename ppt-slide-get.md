@@ -77,4 +77,4 @@ officecli get slides.pptx /slide[1] --depth 2
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

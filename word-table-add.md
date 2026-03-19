@@ -18,6 +18,7 @@ Add tables, rows, and cells to the document.
 | `alignment` | - | `left`, `center`, `right` |
 | `width` | - | Width (twips or percentage, e.g. `100%`) |
 | `layout` | - | `fixed`, `auto` |
+| `style` | - | Table style (e.g. `TableGrid`, with TableLook for banding) |
 | `border.all` | `single` | Default borders |
 | `border.top`, `border.bottom`, `border.left`, `border.right` | - | Individual borders |
 | `border.insideH`, `border.insideV` | - | Inside borders |
@@ -44,7 +45,9 @@ officecli add report.docx /body --type table --prop rows=5 --prop cols=3 --prop 
 | Property | Default | Description |
 |----------|---------|-------------|
 | `cols` | from grid | Cell count |
-| `height` | - | Row height (twips) |
+| `height` | - | Row height (twips or with unit: `1.5cm`, `0.5in`, `36pt`) |
+| `height.exact` | - | Exact row height (twips or with unit) |
+| `header` | - | Repeat row as header |
 | `c1`, `c2`, `c3`, ... | (empty) | Cell text by position |
 
 ### Examples
@@ -64,4 +67,4 @@ officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type paragraph --prop text=
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

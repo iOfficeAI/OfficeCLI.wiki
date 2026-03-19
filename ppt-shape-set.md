@@ -16,6 +16,31 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 | `shadow` | hex color | Shape shadow |
 | `glow` | hex color | Shape glow |
 | `reflection` | bool | Shape reflection |
+| `spacing` / `charSpacing` / `letterSpacing` | points | Character spacing |
+| `indent` | EMU or units | Paragraph first-line indent |
+| `marginLeft` / `marL` | EMU or units | Paragraph left margin |
+| `marginRight` / `marR` | EMU or units | Paragraph right margin |
+| `baseline` | `super`/`sub`/`none`/percent | Baseline shift |
+| `superscript` | bool | Superscript text |
+| `subscript` | bool | Subscript text |
+| `textFill` / `textGradient` | gradient format | Gradient fill on text |
+| `geometry` / `path` | SVG-like path | Custom geometry path |
+| `flipH` | bool | Flip horizontally |
+| `flipV` | bool | Flip vertically |
+| `softEdge` | points or `none` | Soft edge radius |
+| `rot3d` / `rotation3d` | `"rotX,rotY,rotZ"` or `none` | 3D rotation |
+| `rotX` | degrees | 3D rotation X-axis |
+| `rotY` | degrees | 3D rotation Y-axis |
+| `rotZ` | degrees | 3D rotation Z-axis |
+| `bevel` / `bevelTop` | preset or `"preset-width-height"` | Top bevel |
+| `bevelBottom` | preset or `"preset-width-height"` | Bottom bevel |
+| `depth` / `extrusion` | points or `none` | Extrusion depth |
+| `material` | `warmMatte`/`plastic`/`metal`/etc. | 3D material |
+| `lighting` / `lightRig` | `threePt`/`balanced`/`soft`/`harsh`/etc. | 3D lighting |
+| `zorder` / `z-order` | `front`/`back`/`forward`/`backward`/position | Z-order |
+| `lineSpacing` | pt or % | Line spacing |
+| `spaceBefore` | pt | Space before paragraph |
+| `spaceAfter` | pt | Space after paragraph |
 
 ## Animation Format
 
@@ -86,4 +111,4 @@ officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop align=center
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

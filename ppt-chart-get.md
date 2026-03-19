@@ -26,6 +26,12 @@ Returned attributes when getting a chart node.
 | `axisNumFmt` | string | Value axis number format (e.g. `#,##0`, `0%`) |
 | `seriesCount` | integer | Number of data series |
 | `categories` | string | Comma-separated category labels |
+| `labelPos` | string | Data label position |
+| `style` | integer | Chart style ID (1-48) |
+| `plotFill` | string | Plot area fill color (hex) |
+| `gridlines` | string | Major gridlines configuration |
+| `minorGridlines` | string | Minor gridlines configuration |
+| `secondaryAxis` | string | Comma-separated series indices on secondary axis |
 
 ## Example
 
@@ -55,4 +61,4 @@ officecli get slides.pptx /slide[2]/chart[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

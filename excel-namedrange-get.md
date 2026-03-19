@@ -42,4 +42,4 @@ officecli get data.xlsx "/namedrange[SalesRange]" --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

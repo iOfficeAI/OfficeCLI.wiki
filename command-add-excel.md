@@ -20,6 +20,7 @@ Addable element types in Excel documents.
 | `iconset` | - | `/{SheetName}` | [Excel-ConditionalFormatting-Add](excel-conditionalformatting-add) |
 | `formulacf` | - | `/{SheetName}` | [Excel-ConditionalFormatting-Add](excel-conditionalformatting-add) |
 | `autofilter` | - | `/{SheetName}` | [Excel-AutoFilter-Add](excel-autofilter-add) |
+| `pivottable` | `pivot` | `/{SheetName}` | [Excel-PivotTable-Add](excel-pivottable-add) |
 
 ## See Also
 
@@ -27,4 +28,4 @@ Addable element types in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

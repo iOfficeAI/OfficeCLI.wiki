@@ -64,4 +64,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

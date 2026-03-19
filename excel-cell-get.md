@@ -16,11 +16,11 @@ Get cell values, formatting, and row/column properties.
 | `font.bold` | boolean | Bold text |
 | `font.italic` | boolean | Italic text |
 | `font.strike` | boolean | Strikethrough text |
-| `underline` | string | Underline style |
+| `font.underline` | string | Underline style |
 | `font.color` | string | Font color (hex RGB) |
-| `font.size` | string | Font size (e.g., `"12pt"`) |
+| `font.size` | string | Font size (e.g., `"12"`) |
 | `font.name` | string | Font family name |
-| `bgcolor` | string | Background fill color (hex RGB) |
+| `fill` | string | Background fill color (hex RGB), or gradient as `"gradient;C1;C2;deg"` |
 | `border.left` | string | Left border style |
 | `border.right` | string | Right border style |
 | `border.top` | string | Top border style |
@@ -29,12 +29,16 @@ Get cell values, formatting, and row/column properties.
 | `border.right.color` | string | Right border color (hex RGB) |
 | `border.top.color` | string | Top border color (hex RGB) |
 | `border.bottom.color` | string | Bottom border color (hex RGB) |
-| `wrap` | boolean | Text wrapping enabled |
+| `border.diagonal` | string | Diagonal border style |
+| `border.diagonal.color` | string | Diagonal border color (hex RGB) |
+| `border.diagonalUp` | boolean | Diagonal-up border enabled |
+| `border.diagonalDown` | boolean | Diagonal-down border enabled |
+| `alignment.wrapText` | boolean | Text wrapping enabled |
 | `alignment.horizontal` | string | Horizontal alignment |
 | `halign` | string | Horizontal alignment (alias) |
 | `alignment.vertical` | string | Vertical alignment |
 | `numFmtId` | number | Number format ID |
-| `numberformat` | string | Number format string |
+| `numberformat` | string | Number format string (built-in IDs resolved to format strings) |
 | `merge` | string | Merge range if cell is part of a merged area |
 
 ## Row Attributes
@@ -64,7 +68,7 @@ officecli get data.xlsx /Sheet1/A1
   value: Revenue
   type: SharedString
   font.bold: true
-  font.size: 12pt
+  font.size: 12
   font.name: Calibri
   font.color: 333333
 ```
@@ -98,4 +102,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

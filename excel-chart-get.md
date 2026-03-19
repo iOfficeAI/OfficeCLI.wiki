@@ -21,6 +21,12 @@ Get embedded chart properties.
 | `axisNumFmt` | string | Number format for the value axis labels |
 | `seriesCount` | number | Number of data series in the chart |
 | `categories` | string | Comma-separated resolved category values |
+| `labelPos` | string | Data label position |
+| `style` | number | Chart style ID (1-48) |
+| `plotFill` | string | Plot area fill color (hex) |
+| `gridlines` | string | Major gridlines configuration |
+| `minorGridlines` | string | Minor gridlines configuration |
+| `secondaryAxis` | string | Comma-separated series indices on secondary axis |
 
 ## Examples
 
@@ -57,4 +63,4 @@ officecli get data.xlsx /Sheet1/chart[1] --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

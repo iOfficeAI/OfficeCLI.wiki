@@ -30,4 +30,4 @@ officecli add report.docx /body --type picture --prop path=logo.png --prop ancho
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

@@ -16,4 +16,4 @@ officecli get report.docx /chart[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

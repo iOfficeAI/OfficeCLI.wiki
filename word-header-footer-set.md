@@ -22,4 +22,4 @@ officecli set report.docx /header[1] --prop text="Updated Header" --prop alignme
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

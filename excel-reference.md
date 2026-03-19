@@ -16,6 +16,7 @@ Complete reference for OfficeCli operations on Excel documents.
 | [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set) |
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
 | [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add) |
+| [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set) |
 
 ## Workbook Root
 
@@ -61,4 +62,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

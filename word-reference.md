@@ -22,6 +22,9 @@ Complete reference for OfficeCli operations on Word documents.
 | [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
 | [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
 | [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set) |
+| [Field](word-field) | (inline) | [add](word-field-add) |
+| [Break](word-break-add) | (inline) | [add](word-break-add) |
+| [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
 
 ## Raw XML Parts
 
@@ -60,4 +63,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

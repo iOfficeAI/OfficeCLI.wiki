@@ -10,6 +10,8 @@ Get worksheet properties and contents.
 |-----------|------|-------------|
 | `freeze` | string | Freeze pane anchor cell (e.g., `A2`, `B3`) or empty if none |
 | `autofilter` | string | AutoFilter range if set (e.g., `A1:D10`) |
+| `zoom` | number | Zoom scale percentage (10-400) |
+| `tabColor` | string | Sheet tab color (hex RGB) or empty if none |
 
 ## Children
 
@@ -51,4 +53,4 @@ officecli get data.xlsx /Sheet1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

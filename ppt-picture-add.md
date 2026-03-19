@@ -30,4 +30,4 @@ officecli add slides.pptx /slide[1] --type picture --prop path=/tmp/chart.png --
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

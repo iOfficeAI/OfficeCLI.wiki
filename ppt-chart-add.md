@@ -26,6 +26,21 @@ Add charts to a slide with data, series, and styling.
 | `majorUnit` | - | Axis major unit |
 | `minorUnit` | - | Axis minor unit |
 | `axisNumFmt` | - | Axis number format |
+| `labelPos`/`labelposition` | - | Label position: `center`/`ctr`, `insideEnd`/`inside`, `insideBase`/`base`, `outsideEnd`/`outside`, `bestFit`/`best`/`auto`, `top`/`t`, `bottom`/`b`, `left`/`l`, `right`/`r` |
+| `labelFont` | - | Label font: `"size:color:bold"` e.g. `"10:FF0000:true"` |
+| `gridlines`/`majorGridlines` | - | `true`, `none`/`false`, or `"color:widthPt:dash"` |
+| `minorGridlines` | - | Same format as `gridlines` |
+| `plotFill`/`plotAreaFill` | - | Plot area background (hex color) |
+| `chartFill`/`chartAreaFill` | - | Chart area background (hex color) |
+| `lineWidth` | - | Line width in pt |
+| `lineDash`/`dash` | - | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `longdashdotdot` |
+| `marker`/`markers` | - | `"style:size:color"` e.g. `"circle:8:FF0000"`. Styles: `circle`, `diamond`, `square`, `triangle`, `star`, `x`, `plus`, `dash`, `dot`, `none` |
+| `style`/`styleId` | - | Chart style (1-48, or `none`) |
+| `transparency` | - | Series transparency (0-100%) |
+| `opacity`/`alpha` | - | Series opacity (0-100%) |
+| `gradient` | - | `"color1-color2:angle"` |
+| `gradients` | - | Per-series gradients (semicolon-separated) |
+| `secondaryAxis`/`secondary` | - | Comma-separated 1-based series indices for secondary axis |
 
 ## Chart Types
 
@@ -38,6 +53,9 @@ Add charts to a slide with data, series, and styling.
 | `doughnut` | |
 | `area` | `areaStacked`, `areaPercentStacked`, `area3d` |
 | `scatter` | |
+| `bubble` | |
+| `radar` | `spider` |
+| `stock` | `ohlc` |
 | `combo` | Mixed chart types via `comboSplit` |
 
 ## Examples
@@ -51,7 +69,16 @@ officecli add slides.pptx /slide[2] --type chart --prop chartType=pie --prop tit
 
 # Line chart with axis titles
 officecli add slides.pptx /slide[1] --type chart --prop chartType=line --prop title="Trend" --prop categories="Jan,Feb,Mar,Apr" --prop series1="Sales:10,20,15,30" --prop axisTitle="USD" --prop catTitle="Month" --prop legend=bottom
+
+# Radar chart
+officecli add slides.pptx /slide[1] --type chart --prop chartType=radar --prop title="Skills" --prop categories="Code,Design,PM" --prop data="Team:8,6,7"
+
+# Bubble chart
+officecli add slides.pptx /slide[1] --type chart --prop chartType=bubble --prop title="Market" --prop categories="10,20,30" --prop series1="Products:100,200,150"
+
+# Stock chart (OHLC)
+officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop categories="Mon,Tue,Wed" --prop series1="Open:100,102,101" --prop series2="High:105,108,106" --prop series3="Low:98,100,99" --prop series4="Close:103,101,104"
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

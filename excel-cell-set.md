@@ -25,15 +25,20 @@ Modify cell content, style, and row/column properties.
 | `font.strike` / `strike` | bool | Strikethrough |
 | `font.underline` / `underline` | `true`, `false`, `single`, `double` | Underline |
 | `font.color` | hex RGB | Font color |
-| `fill` / `bgcolor` | hex RGB | Background fill |
+| `fill` / `bgcolor` | hex RGB, gradient | Background fill (see below) |
 | `numFmt` / `numberFormat` | format code | Number format (e.g., `0%`, `#,##0.00`) |
 | `alignment.horizontal` / `halign` | `left`, `center`, `right`, `justify` | Horizontal alignment |
 | `alignment.vertical` / `valign` | `top`, `center`, `bottom` | Vertical alignment |
 | `alignment.wrapText` / `wrap` | bool | Wrap text |
+| `rotation` / `textrotation` | 0-180, or 255 | Text rotation (255 = vertical) |
+| `indent` | 0-15 | Text indent level |
+| `shrinkToFit` / `shrink` | bool | Shrink text to fit cell |
 | `border.all` | border style | All borders |
 | `border.left` / `border.right` / `border.top` / `border.bottom` | border style | Per-side border |
 | `border.color` | hex RGB | All border colors |
 | `border.*.color` | hex RGB | Per-side border color (e.g., `border.left.color`) |
+
+**Gradient fill:** Use `fill=FF0000-0000FF` for a linear gradient (default angle 0), `fill=FF0000-0000FF-90` to specify angle in degrees, or `fill=radial:FF0000-0000FF` for a radial gradient.
 
 **Border styles:** `thin`, `medium`, `thick`, `double`, `dashed`, `dotted`, `dashDot`, `dashDotDot`, `hair`, `mediumDashed`, `mediumDashDot`, `mediumDashDotDot`, `slantDashDot`, `none`
 
@@ -47,6 +52,10 @@ officecli set data.xlsx /Sheet1/A1 --prop bold=true --prop font.size=14 --prop f
 officecli set data.xlsx /Sheet1/A1 --prop fill=FFFF00 --prop halign=center --prop wrap=true
 officecli set data.xlsx /Sheet1/A1 --prop border.all=thin --prop border.color=000000
 officecli set data.xlsx /Sheet1/A1 --prop numberFormat="#,##0.00"
+officecli set data.xlsx /Sheet1/A1 --prop rotation=45 --prop indent=2
+officecli set data.xlsx /Sheet1/A1 --prop shrinkToFit=true
+officecli set data.xlsx /Sheet1/A1 --prop fill=FF0000-0000FF-90
+officecli set data.xlsx /Sheet1/A1 --prop fill=radial:FF0000-0000FF
 ```
 
 ## Range set
@@ -85,4 +94,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

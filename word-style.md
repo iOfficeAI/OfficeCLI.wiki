@@ -19,4 +19,4 @@ officecli get report.docx /styles/CustomHeading
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

@@ -118,4 +118,4 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Validate document | [command-validate](command-validate) |
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

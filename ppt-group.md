@@ -7,4 +7,4 @@ Group multiple shapes together on a slide.
 - [add](ppt-group-add) - Group shapes by index
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

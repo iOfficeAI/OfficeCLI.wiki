@@ -9,4 +9,4 @@ Connector lines between shapes or standalone lines on slides.
 - [add](ppt-connector-add) - Add straight, elbow, or curved connectors
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

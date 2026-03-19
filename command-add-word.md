@@ -25,6 +25,9 @@ Addable element types in Word documents.
 | `footer` | - | `/` | [Word-Header-Footer-Add](word-header-footer-add) |
 | `watermark` | - | `/` | [Word-Watermark-Add](word-watermark-add) |
 | `style` | - | `/styles` | [Word-Style-Add](word-style-add) |
+| `field` | `pagenum`, `pagenumber`, `numpages`, `date` | `/body/p[N]`, `/body` | [Word-Field-Add](word-field-add) |
+| `pagebreak`/`break` | `columnbreak` | `/body/p[N]`, `/body` | [Word-Break-Add](word-break-add) |
+| `sdt` | `contentcontrol` | `/body`, `/body/p[N]` | [Word-SDT-Add](word-sdt-add) |
 
 ## See Also
 
@@ -32,4 +35,4 @@ Addable element types in Word documents.
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

@@ -60,4 +60,4 @@ officecli get report.docx /body/p[1] --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

@@ -32,16 +32,32 @@ Returned attributes when getting a shape node.
 | `lineWidth` | number | Outline width (pt) |
 | `lineDash` | string | Outline dash style (`solid`, `dash`, `dot`, `dashDot`) |
 | `lineOpacity` | number | Outline opacity (`0`-`1`) |
-| `shadow` | string | Shadow color (hex RGB) |
-| `glow` | string | Glow color (hex RGB) |
-| `reflection` | string | Has reflection (`true` if present) |
+| `shadow` | string | Shadow (format: `"color-blur-angle-dist-opacity"`) |
+| `glow` | string | Glow (format: `"color-radius-opacity"`) |
+| `reflection` | string | Reflection style: `tight`, `half`, `full` |
 | `animation` | string | Animation effect (format: `effectName-class-durationMs`) |
 | `rotation` | number | Rotation angle (degrees) |
 | `margin` | string | Internal margins (e.g. `91440 91440 91440 91440`) |
-| `valign` | string | Vertical alignment (`top`, `middle`, `bottom`) |
+| `valign` | string | Vertical alignment (`top`, `center`, `bottom`) |
 | `textWarp` | string | Text warp preset (e.g. `wave1`, `archUp`) |
 | `autoFit` | string | Auto-fit mode (`normal`, `shape`, `none`) |
 | `align` | string | Horizontal text alignment (`left`, `center`, `right`, `justify`) |
+| `spacing` | number | Character spacing (points) |
+| `baseline` | string | Baseline shift (`super`, `sub`, `none`, or percentage) |
+| `indent` | integer | Paragraph first-line indent (EMU) |
+| `marginLeft` | integer | Paragraph left margin (EMU) |
+| `marginRight` | integer | Paragraph right margin (EMU) |
+| `textFill` | string | Text gradient fill definition |
+| `flipH` | boolean | Flipped horizontally |
+| `flipV` | boolean | Flipped vertically |
+| `zorder` | integer | Z-order position |
+| `rot3d` | string | 3D rotation (`"rotX,rotY,rotZ"`) |
+| `lighting` | string | Light rig type (e.g., `threePt`, `balanced`) |
+| `depth` | number | Extrusion depth (points) |
+| `material` | string | 3D material (e.g., `warmMatte`, `plastic`) |
+| `bevel` | string | Top bevel preset |
+| `bevelBottom` | string | Bottom bevel preset |
+| `softEdge` | number | Soft edge radius (points) |
 | `lineSpacing` | number | Line spacing (pt or %) |
 | `spaceBefore` | number | Space before paragraph (pt) |
 | `spaceAfter` | number | Space after paragraph (pt) |
@@ -118,4 +134,4 @@ officecli get slides.pptx /slide[1]/placeholder[0]
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

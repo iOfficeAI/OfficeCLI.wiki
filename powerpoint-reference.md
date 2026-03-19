@@ -17,6 +17,8 @@ Complete reference for OfficeCli operations on PowerPoint documents.
 | [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add) |
 | [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set) |
 | [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add) |
+| [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add) |
+| [Run](ppt-run) | `/slide[N]/shape[M]/run[K]` | [add](ppt-run-add) |
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
 
 ## View Modes
@@ -47,4 +49,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

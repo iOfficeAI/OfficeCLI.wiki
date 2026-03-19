@@ -31,6 +31,7 @@ Modify run character formatting, text content, and inline features.
 | `formula` | LaTeX string | Replace with inline math |
 | `alt` | text | Alt text (for embedded images) |
 | `width`, `height` | EMU | Image size (embedded images) |
+| `path`/`src` | file path | Replace image file (for runs containing images) |
 
 ## Examples
 
@@ -40,7 +41,10 @@ officecli set report.docx /body/p[1]/r[1] --prop font=Arial --prop size=14 --pro
 
 # Add hyperlink to a run
 officecli set report.docx /body/p[1]/r[1] --prop link=https://example.com
+
+# Replace an embedded image
+officecli set report.docx /body/p[3]/r[1] --prop path=new-logo.png
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

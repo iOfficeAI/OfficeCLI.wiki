@@ -39,4 +39,4 @@ officecli add slides.pptx /slide[1] --type connector --prop preset=curve --prop 
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

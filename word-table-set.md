@@ -70,6 +70,10 @@ officecli set report.docx /body/tbl[1]/tr[1] --prop header=true --prop height=40
 | `textDirection`/`textDir` | `btlr`/`vertical`, `tbrl`/`vertical-rl`, `lrtb`/`horizontal` | Text direction |
 | `nowrap` | bool | No wrap |
 | `border.*` | border format | Cell borders (`.all`, `.top`, `.bottom`, `.left`, `.right`) |
+| `border.tl2br` | border format | Diagonal border top-left to bottom-right |
+| `border.tr2bl` | border format | Diagonal border top-right to bottom-left |
+
+Cell shading supports gradient format: `shd=gradient;FF0000;0000FF;90` (type;color1;color2;angle)
 
 ### Examples
 
@@ -80,7 +84,16 @@ officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop text="Header" --prop b
 # Merge cells vertically
 officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop vmerge=restart
 officecli set report.docx /body/tbl[1]/tr[2]/tc[1] --prop vmerge=continue
+
+# Gradient cell shading
+officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop "shd=gradient;FF0000;0000FF;90"
+
+# Diagonal cell borders
+officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop "border.tl2br=single;4;000000;0"
+
+# Add image inside a table cell
+officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop path=photo.jpg
 ```
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

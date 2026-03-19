@@ -16,6 +16,7 @@ Query selectors for Word documents.
 | `footer` | - | Footers |
 | `chart` | - | Charts |
 | `comment` | - | Comments |
+| `field` | - | Document fields |
 
 ## Paragraph Attributes
 
@@ -27,6 +28,12 @@ Query selectors for Word documents.
 | `numId` | Numbering ID |
 | `numLevel` / `ilvl` | Numbering level |
 | `listStyle` | List style |
+
+## Field Attributes
+
+| Attribute | Description |
+|-----------|-------------|
+| `fieldType` | Field type (e.g. `page`, `numpages`, `date`) |
 
 ## Run Attributes (child selector with `>`)
 
@@ -44,6 +51,7 @@ Query selectors for Word documents.
 | `:contains("text")` | paragraphs, runs | Contains text |
 | `:empty` | paragraphs | No content |
 | `:no-alt` | pictures | Missing alt text |
+| `:text` | shorthand | Shorthand selector syntax |
 
 ## Examples
 
@@ -71,6 +79,15 @@ officecli query report.docx "bookmark"
 
 # All equations
 officecli query report.docx "equation"
+
+# All fields
+officecli query report.docx "field"
+
+# Only page number fields
+officecli query report.docx "field[fieldType=page]"
+
+# Fields containing specific instruction text
+officecli query report.docx 'field:contains("DATE")'
 ```
 
 ## See Also
@@ -79,4 +96,4 @@ officecli query report.docx "equation"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

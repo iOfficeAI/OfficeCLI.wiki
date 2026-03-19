@@ -63,4 +63,4 @@ officecli move report.docx /body/tbl[1]/tr[3] --index 0
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*

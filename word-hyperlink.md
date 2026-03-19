@@ -9,4 +9,4 @@ Clickable link to an external URL embedded within a paragraph.
 - [add](word-hyperlink-add) - Add hyperlinks to paragraphs
 
 ---
-*Based on OfficeCli v1.0.6*
+*Based on OfficeCli v1.0.7*
