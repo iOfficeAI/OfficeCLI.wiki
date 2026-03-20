@@ -94,4 +94,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

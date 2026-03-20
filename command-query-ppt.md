@@ -17,6 +17,7 @@ Query selectors for PowerPoint documents.
 | `placeholder` | - | Placeholders |
 | `connector` | `connection` | Connectors |
 | `group` | - | Groups |
+| `zoom` | - | Zoom elements |
 
 ## Attributes
 
@@ -91,4 +92,4 @@ officecli query slides.pptx 'shape[name~=Title]'
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

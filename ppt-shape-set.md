@@ -45,6 +45,12 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 | `spaceBefore` | pt | Space before paragraph |
 | `spaceAfter` | pt | Space after paragraph |
 
+> **Note:** When a shape has `fill=none`, setting `shadow`, `glow`, `reflection`, or `softedge` applies the effect to text runs instead of shape-level properties.
+
+> **Note:** For `lineWidth`, bare numbers (no unit suffix) are now treated as **points** instead of EMU.
+
+> **Note:** Custom geometry coordinates now use 0-100 relative space (internally scaled x1000 to OOXML 0-100000). Previously raw EMU-scale integers were required.
+
 ## Gradient Format
 
 | Format | Example | Description |
@@ -151,4 +157,4 @@ officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop align=center
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

@@ -51,4 +51,4 @@ officecli set report.docx / --prop find="CONFIDENTIAL" --prop replace="PUBLIC" -
 > `officecli set doc.docx 'paragraph[style=Heading1]' --prop font=Arial`
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

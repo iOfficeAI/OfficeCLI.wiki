@@ -28,4 +28,4 @@ officecli remove report.docx "/bookmark[Introduction]"
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

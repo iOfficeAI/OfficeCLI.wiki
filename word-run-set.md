@@ -47,4 +47,4 @@ officecli set report.docx /body/p[3]/r[1] --prop path=new-logo.png
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

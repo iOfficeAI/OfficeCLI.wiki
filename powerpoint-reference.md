@@ -22,6 +22,7 @@ Complete reference for OfficeCli operations on PowerPoint documents.
 | [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add), set, get |
 | [Run](ppt-run) | `/slide[N]/shape[M]/paragraph[P]/run[R]` | [add](ppt-run-add), set, get |
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
+| [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 
 ## View Modes
 
@@ -51,4 +52,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

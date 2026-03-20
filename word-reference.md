@@ -63,4 +63,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

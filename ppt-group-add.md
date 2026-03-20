@@ -22,4 +22,4 @@ officecli add slides.pptx /slide[1] --type group --prop shapes=2,4
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

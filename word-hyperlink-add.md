@@ -22,4 +22,4 @@ officecli add report.docx /body/p[1] --type hyperlink --prop url=https://example
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

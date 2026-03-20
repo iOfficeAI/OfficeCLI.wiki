@@ -84,12 +84,14 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Add Excel validation | [excel-validation-add](excel-validation-add) |
 | Add Excel named range | [excel-namedrange-add](excel-namedrange-add) |
 | Add Excel pivot table | [excel-pivottable-add](excel-pivottable-add) |
+| Add Excel shape / textbox | [excel-shape-add](excel-shape-add) |
 | Add PPT slide | [ppt-slide-add](ppt-slide-add) |
 | Add PPT shape / textbox | [ppt-shape-add](ppt-shape-add) |
 | Add PPT chart | [ppt-chart-add](ppt-chart-add) |
 | Add PPT image | [ppt-picture-add](ppt-picture-add) |
 | Add PPT table | [ppt-table-add](ppt-table-add) |
 | Add PPT video / audio | [ppt-video-add](ppt-video-add) |
+| Add PPT zoom (slide zoom) | [ppt-zoom-add](ppt-zoom-add) |
 
 ### set - Modify element properties
 
@@ -128,4 +130,4 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Validate document | [command-validate](command-validate) |
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

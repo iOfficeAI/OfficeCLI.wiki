@@ -47,4 +47,4 @@ officecli get report.docx /body/p[1]/r[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

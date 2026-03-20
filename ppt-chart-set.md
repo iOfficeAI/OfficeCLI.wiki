@@ -26,8 +26,8 @@ Modify chart properties including title, legend, data labels, and position.
 | `labelFont` | `"size:color:bold"` | Label font e.g. `"10:FF0000:true"` |
 | `gridlines`/`majorGridlines` | `true`, `none`/`false`, or `"color:widthPt:dash"` | Major gridlines configuration |
 | `minorGridlines` | same as `gridlines` | Minor gridlines configuration |
-| `plotFill`/`plotAreaFill` | hex color | Plot area background |
-| `chartFill`/`chartAreaFill` | hex color | Chart area background |
+| `plotFill`/`plotAreaFill` | hex color, gradient `"C1-C2[:angle]"`, or `"none"` | Plot area background |
+| `chartFill`/`chartAreaFill` | hex color, gradient `"C1-C2[:angle]"`, or `"none"` | Chart area background |
 | `lineWidth` | number (pt) | Line width in pt |
 | `lineDash`/`dash` | dash style keyword | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `longdashdotdot` |
 | `marker`/`markers` | `"style:size:color"` | Marker config e.g. `"circle:8:FF0000"`. Styles: `circle`, `diamond`, `square`, `triangle`, `star`, `x`, `plus`, `dash`, `dot`, `none` |
@@ -37,6 +37,20 @@ Modify chart properties including title, legend, data labels, and position.
 | `gradient` | `"color1-color2:angle"` | Gradient fill |
 | `gradients` | semicolon-separated | Per-series gradients |
 | `secondaryAxis`/`secondary` | comma-separated indices | 1-based series indices for secondary axis |
+| `title.font`/`titlefont` | font name | Title typeface |
+| `title.size`/`titlesize` | number (pt) | Title font size |
+| `title.color`/`titlecolor` | hex color | Title font color |
+| `title.bold`/`titlebold` | `true`/`false` | Title bold |
+| `title.glow`/`titleglow` | `"COLOR-RADIUS-OPACITY"` or `"none"` | Title glow effect |
+| `title.shadow`/`titleshadow` | `"COLOR-BLUR-ANGLE-DIST-OPACITY"` or `"none"` | Title shadow effect |
+| `legendfont`/`legend.font` | `"size:color:fontname"` | Legend font e.g. `"9:8B949E:Helvetica Neue"` |
+| `axisfont`/`axis.font` | `"size:color:fontname"` | Axis label font e.g. `"10:58626E:Arial"` |
+| `series.shadow`/`seriesshadow` | `"COLOR-BLUR-ANGLE-DIST-OPACITY"` or `"none"` | Shadow on series |
+| `series.outline`/`seriesoutline` | `"COLOR-WIDTH"` or `"none"` | Series outline e.g. `"FFFFFF-0.5"` |
+| `gapwidth`/`gap` | 0-500 | Bar gap width |
+| `overlap` | -100 to 100 | Bar overlap |
+| `view3d`/`camera`/`perspective` | `"rotX,rotY,perspective"` | 3D rotation e.g. `"15,20,30"` |
+| `areafill`/`area.fill` | `"C1-C2[:angle]"` | Area gradient fill |
 | `name` | text | Chart element name |
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
@@ -52,7 +66,16 @@ officecli set slides.pptx /slide[1]/chart[1] --prop dataLabels=true
 
 # Reposition chart
 officecli set slides.pptx /slide[1]/chart[1] --prop x=2cm --prop y=3cm --prop width=20cm --prop height=12cm
+
+# Format chart title
+officecli set slides.pptx /slide[1]/chart[1] --prop title.font=Arial --prop title.size=16 --prop title.bold=true
+
+# Bar gap and overlap
+officecli set slides.pptx /slide[1]/chart[1] --prop gapwidth=150 --prop overlap=20
+
+# Series outline
+officecli set slides.pptx /slide[1]/chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

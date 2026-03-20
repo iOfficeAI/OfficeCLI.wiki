@@ -60,4 +60,4 @@ officecli swap slides.pptx /slide[1]/shape[1] /slide[1]/shape[2]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

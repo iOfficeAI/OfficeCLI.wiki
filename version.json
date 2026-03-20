@@ -1,7 +1,7 @@
 {
-  "version": "1.0.9",
-  "commit": "7c79c83",
-  "date": "2026-03-20",
+  "version": "1.0.10",
+  "commit": "52ded8c",
+  "date": "2026-03-21",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],
     "src/officecli/BlankDocCreator.cs": ["command-create.md"],
@@ -15,6 +15,7 @@
     "src/officecli/Core/EmuConverter.cs": ["command-reference.md"],
     "src/officecli/Core/ChartHelper.cs": ["word-chart-*.md", "excel-chart-*.md", "ppt-chart-*.md"],
     "src/officecli/Core/ExcelStyleManager.cs": ["excel-cell-set.md", "excel-cell-add.md"],
+    "src/officecli/Core/DrawingEffectsHelper.cs": ["ppt-shape-set.md", "excel-shape.md", "excel-picture-set.md"],
     "src/officecli/Core/PivotTableHelper.cs": ["excel-pivottable.md", "excel-pivottable-add.md", "excel-pivottable-get.md"],
     "src/officecli/Handlers/WordHandler.cs": ["word-reference.md", "word-*.md"],
     "src/officecli/Handlers/Word/WordHandler.Add.cs": ["word-*-add.md"],

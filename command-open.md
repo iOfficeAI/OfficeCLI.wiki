@@ -80,4 +80,4 @@ officecli close data.xlsx
 - [batch](command-batch) - Alternative for multi-command workflows
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

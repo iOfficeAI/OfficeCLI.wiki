@@ -24,4 +24,4 @@ officecli set data.xlsx /Sheet1/table[1] --prop name="RevenueData"
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

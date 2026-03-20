@@ -89,4 +89,4 @@ Common errors and solutions for OfficeCli.
 - Dimensions accept unit suffixes: `2cm`, `1in`, `12pt`
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

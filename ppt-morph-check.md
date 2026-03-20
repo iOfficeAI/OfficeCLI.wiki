@@ -22,4 +22,4 @@ officecli get pres.pptx /morph-check
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

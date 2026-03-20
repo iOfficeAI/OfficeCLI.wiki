@@ -99,4 +99,4 @@ officecli add data.xlsx /Sheet1 --type cf \
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

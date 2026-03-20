@@ -21,4 +21,4 @@ officecli add report.docx /body --type section --prop type=nextPage --prop orien
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

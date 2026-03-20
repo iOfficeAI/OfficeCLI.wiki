@@ -30,8 +30,8 @@ Add charts to a slide with data, series, and styling.
 | `labelFont` | - | Label font: `"size:color:bold"` e.g. `"10:FF0000:true"` |
 | `gridlines`/`majorGridlines` | - | `true`, `none`/`false`, or `"color:widthPt:dash"` |
 | `minorGridlines` | - | Same format as `gridlines` |
-| `plotFill`/`plotAreaFill` | - | Plot area background (hex color) |
-| `chartFill`/`chartAreaFill` | - | Chart area background (hex color) |
+| `plotFill`/`plotAreaFill` | - | Plot area background: hex color, gradient `"C1-C2[:angle]"`, or `"none"` |
+| `chartFill`/`chartAreaFill` | - | Chart area background: hex color, gradient `"C1-C2[:angle]"`, or `"none"` |
 | `lineWidth` | - | Line width in pt |
 | `lineDash`/`dash` | - | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `longdashdotdot` |
 | `marker`/`markers` | - | `"style:size:color"` e.g. `"circle:8:FF0000"`. Styles: `circle`, `diamond`, `square`, `triangle`, `star`, `x`, `plus`, `dash`, `dot`, `none` |
@@ -41,6 +41,20 @@ Add charts to a slide with data, series, and styling.
 | `gradient` | - | `"color1-color2:angle"` |
 | `gradients` | - | Per-series gradients (semicolon-separated) |
 | `secondaryAxis`/`secondary` | - | Comma-separated 1-based series indices for secondary axis |
+| `title.font`/`titlefont` | - | Title typeface (font name) |
+| `title.size`/`titlesize` | - | Title font size (pt) |
+| `title.color`/`titlecolor` | - | Title font color (hex) |
+| `title.bold`/`titlebold` | - | Title bold (`true`/`false`) |
+| `title.glow`/`titleglow` | - | Title glow: `"COLOR-RADIUS-OPACITY"` or `"none"` |
+| `title.shadow`/`titleshadow` | - | Title shadow: `"COLOR-BLUR-ANGLE-DIST-OPACITY"` or `"none"` |
+| `legendfont`/`legend.font` | - | Legend font: `"size:color:fontname"` e.g. `"9:8B949E:Helvetica Neue"` |
+| `axisfont`/`axis.font` | - | Axis label font: `"size:color:fontname"` e.g. `"10:58626E:Arial"` |
+| `series.shadow`/`seriesshadow` | - | Series shadow: `"COLOR-BLUR-ANGLE-DIST-OPACITY"` or `"none"` |
+| `series.outline`/`seriesoutline` | - | Series outline: `"COLOR-WIDTH"` e.g. `"FFFFFF-0.5"` or `"none"` |
+| `gapwidth`/`gap` | - | Bar gap width (0-500) |
+| `overlap` | - | Bar overlap (-100 to 100) |
+| `view3d`/`camera`/`perspective` | - | 3D rotation: `"rotX,rotY,perspective"` e.g. `"15,20,30"` |
+| `areafill`/`area.fill` | - | Area gradient fill: `"C1-C2[:angle]"` |
 
 ## Chart Types
 
@@ -81,4 +95,4 @@ officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop c
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

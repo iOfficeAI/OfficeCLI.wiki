@@ -63,6 +63,8 @@ Returned attributes when getting a shape node.
 | `spaceBefore` | number | Space before paragraph (pt) |
 | `spaceAfter` | number | Space after paragraph (pt) |
 
+> **Note:** When shape-level effects (`shadow`, `glow`, `reflection`, `softEdge`) are empty (e.g., for `fill=none` shapes), get reads text-level effects as a fallback.
+
 ## Children
 
 A shape node may contain child elements:
@@ -135,4 +137,4 @@ officecli get slides.pptx /slide[1]/placeholder[0]
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

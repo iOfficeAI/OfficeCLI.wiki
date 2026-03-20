@@ -64,6 +64,12 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `animation` | - | Animation (see [Shape-Set](ppt-shape-set) for format) |
 | `motionPath` | - | Motion path animation (see [Shape-Set](ppt-shape-set) for format) |
 
+> **Note:** When a shape has `fill=none`, setting `shadow`, `glow`, `reflection`, or `softedge` applies the effect to text runs instead of shape-level properties.
+
+> **Note:** On morph slides, custom-named shapes automatically get the `!!` prefix.
+
+> **Note:** The first animation on a morph slide defaults to `afterPrevious` instead of `onClick`.
+
 ## Gradient Format
 
 | Format | Example | Description |
@@ -119,4 +125,4 @@ officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nIt
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

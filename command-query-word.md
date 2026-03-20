@@ -103,4 +103,4 @@ officecli query report.docx 'field:contains("DATE")'
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

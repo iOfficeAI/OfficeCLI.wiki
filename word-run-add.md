@@ -36,4 +36,4 @@ officecli add report.docx /body/p[1] --type run --prop text="2" --prop superscri
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

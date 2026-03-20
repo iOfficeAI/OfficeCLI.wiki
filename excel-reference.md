@@ -13,6 +13,7 @@ Complete reference for OfficeCli operations on Excel documents.
 | [Comment](excel-comment) | `/{SheetName}/comment[N]` | [add](excel-comment-add) |
 | [Named Range](excel-namedrange) | `/namedrange[Name]` | [add](excel-namedrange-add), [set](excel-namedrange-set) |
 | [Picture](excel-picture) | `/{SheetName}/picture[N]` | [add](excel-picture-add), [set](excel-picture-set) |
+| [Shape / Textbox](excel-shape) | `/{SheetName}/shape[N]` | [add](excel-shape-add) |
 | [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set) |
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
 | [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add) |
@@ -62,4 +63,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

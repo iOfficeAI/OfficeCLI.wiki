@@ -20,4 +20,4 @@ officecli add report.docx /body --type toc --prop levels=1-3 --prop title="Table
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

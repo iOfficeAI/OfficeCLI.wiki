@@ -19,6 +19,7 @@ Addable element types in PowerPoint documents.
 | `notes` | - | `/slide[N]` | [PPT-Notes-Add](ppt-notes-add) |
 | `paragraph` | `para` | `/slide[N]/shape[M]` | [PPT-Paragraph-Add](ppt-paragraph-add) |
 | `run` | - | `/slide[N]/shape[M]`, `/slide[N]/shape[M]/paragraph[P]` | [PPT-Run-Add](ppt-run-add) |
+| `zoom` | `slidezoom`, `slide-zoom` | `/slide[N]` | [PPT-Zoom-Add](ppt-zoom-add) |
 
 ## See Also
 
@@ -26,4 +27,4 @@ Addable element types in PowerPoint documents.
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

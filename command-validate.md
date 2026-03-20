@@ -62,4 +62,4 @@ officecli validate slides.pptx
 - [view](command-view) - Use `issues` mode for content quality checks
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*

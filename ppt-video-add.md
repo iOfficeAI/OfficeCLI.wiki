@@ -35,4 +35,4 @@ officecli add slides.pptx /slide[1] --type audio --prop path=/tmp/music.mp3 --pr
 ```
 
 ---
-*Based on OfficeCli v1.0.9*
+*Based on OfficeCli v1.0.10*
