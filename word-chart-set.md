@@ -45,4 +45,4 @@ officecli set report.docx /chart[1] --prop title="Updated Title" --prop legend=b
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

@@ -8,11 +8,17 @@ Add cells with values, formulas, and formatting.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `ref` | *(required)* | Cell reference (e.g., `A1`) |
+| `ref` | *(auto)* | Cell reference (e.g., `A1`). If omitted, auto-assigns next available cell in row 1 |
 | `value` | | Cell value |
 | `formula` | | Formula (e.g., `=SUM(A1:A10)`) |
-| `type` | auto | `string`/`str`, `number`/`num`, `boolean`/`bool` |
+| `type` | auto | `string`/`str`, `number`/`num`, `boolean`/`bool`, `date` |
 | *(style keys)* | | See [Cell set](excel-cell-set) for style properties |
+
+## Notes
+
+- **Formula prefix:** Leading `=` sign is automatically stripped from formulas (e.g., `formula="=SUM(A1:A10)"` works the same as `formula="SUM(A1:A10)"`).
+- **Boolean normalization:** `type=boolean` converts `true`/`yes`/`1` to `1`, and `false`/`no`/`0` to `0`.
+- **Auto-ref:** Adding a cell without `ref` auto-assigns the next available cell in row 1.
 
 ## Examples
 
@@ -34,4 +40,4 @@ officecli add data.xlsx /Sheet1 --type row --index 3 --prop cols=5
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

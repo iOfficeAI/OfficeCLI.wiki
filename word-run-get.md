@@ -28,7 +28,7 @@ Returned attributes when getting a run element within a paragraph.
 | `rtl` | boolean | Right-to-left text |
 | `superscript` | boolean | Superscript vertical alignment |
 | `subscript` | boolean | Subscript vertical alignment |
-| `shading` | string | Shading fill color |
+| `shading` | string | Shading fill color. Alias: `shd` |
 | `link` | string | Hyperlink URL |
 
 ## Example
@@ -47,4 +47,4 @@ officecli get report.docx /body/p[1]/r[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

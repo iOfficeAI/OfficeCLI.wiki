@@ -15,6 +15,10 @@ Modify header and footer content and formatting.
 | `underline` | underline style | Underline style |
 | `strike` | bool | Strikethrough |
 
+## Notes
+
+- Header/footer type values use OOXML internal text (`default`, `first`, `even`) instead of SDK enum names.
+
 ## Examples
 
 ```bash
@@ -22,4 +26,4 @@ officecli set report.docx /header[1] --prop text="Updated Header" --prop alignme
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

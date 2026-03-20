@@ -17,7 +17,8 @@ Returned attributes when getting a shape node.
 | `fill` | string | Fill color (hex, e.g. `#4472C4`) or `none` |
 | `opacity` | number | Fill opacity (`0`-`1`) |
 | `preset` | string | Preset shape type (e.g. `rect`, `roundRect`, `ellipse`, `triangle`) |
-| `gradient` | string | Gradient definition (e.g., `C1-C2-angle` for linear, `radial:C1-C2-focus` for radial) |
+| `geometry` | string | Preset shape type (alias for `preset`) |
+| `gradient` | string | Gradient definition (e.g., `linear;C1;C2;angle`, `radial;C1;C2`, `path;C1;C2`) |
 | `image` | string | Has image fill (`true` if present) |
 | `list` | string | Bullet character (e.g., `•`) or auto-number type (e.g., `arabicPeriod`) |
 | `font` | string | Font name |
@@ -41,7 +42,7 @@ Returned attributes when getting a shape node.
 | `valign` | string | Vertical alignment (`top`, `center`, `bottom`) |
 | `textWarp` | string | Text warp preset (e.g. `wave1`, `archUp`) |
 | `autoFit` | string | Auto-fit mode (`normal`, `shape`, `none`) |
-| `align` | string | Horizontal text alignment (`left`, `center`, `right`, `justify`) |
+| `align` | string | Horizontal text alignment (`left`, `center`, `right`, `justify`; default `left` when textBody exists) |
 | `spacing` | number | Character spacing (points) |
 | `baseline` | string | Baseline shift (`super`, `sub`, `none`, or percentage) |
 | `indent` | integer | Paragraph first-line indent (EMU) |
@@ -134,4 +135,4 @@ officecli get slides.pptx /slide[1]/placeholder[0]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

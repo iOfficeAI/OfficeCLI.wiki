@@ -24,7 +24,10 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 | `superscript` | bool | Superscript text |
 | `subscript` | bool | Subscript text |
 | `textFill` / `textGradient` | gradient format | Gradient fill on text |
-| `geometry` / `path` | SVG-like path | Custom geometry path |
+| `geometry` / `path` / `preset` | SVG-like path or preset name | Custom geometry path or preset shape (e.g. `roundRect`, `ellipse`) |
+| `motionPath` | motion path format | Motion path animation (`none` to remove) |
+| `3drotation` / `3d.rotation` | `"rotX,rotY,rotZ"` or `none` | 3D rotation (alias) |
+| `3ddepth` / `3d.depth` | points or `none` | Extrusion depth (alias) |
 | `flipH` | bool | Flip horizontally |
 | `flipV` | bool | Flip vertically |
 | `softEdge` | points or `none` | Soft edge radius |
@@ -42,6 +45,29 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 | `spaceBefore` | pt | Space before paragraph |
 | `spaceAfter` | pt | Space after paragraph |
 
+## Gradient Format
+
+| Format | Example | Description |
+|--------|---------|-------------|
+| Simple | `C1-C2` | Two-color linear gradient |
+| With angle | `C1-C2-angle` | Linear gradient with angle |
+| Custom stops | `C1@30-C2@70` | Custom stop positions (percent) |
+| Semicolon linear | `LINEAR;C1;C2;angle` | Explicit linear gradient |
+| Semicolon radial | `RADIAL;C1;C2` | Radial gradient |
+| Semicolon path | `PATH;C1;C2` | Path gradient |
+
+> **Note:** Gradient readback returns semicolon format (e.g. `linear;C1;C2;angle`).
+
+## Motion Path Format
+
+Format: `"M x y L x y E[-DURATION[-TRIGGER[-delay=N][-easing=N]]]"` or `none`
+
+Coordinates are normalized 0.0-1.0. Use `none` to remove.
+
+```bash
+officecli set slides.pptx /slide[1]/shape[1] --prop "motionPath=M 0.0 0.0 L 1.0 1.0 E-500-click"
+```
+
 ## Animation Format
 
 Format: `EFFECT[-CLASS[-DURATION[-TRIGGER]]]` or `none`
@@ -50,9 +76,17 @@ Effects: `appear`, `fade`, `fly`, `zoom`, `wipe`, `bounce`, `float`, `split`, `w
 
 Classes: `entrance` (default), `exit`, `emphasis`
 
-Duration: milliseconds (default `500`)
+Duration: milliseconds (default `400`)
 
-Trigger: `click` (default), `after`/`afterPrevious`, `with`/`withPrevious`
+Trigger: `click` (default for 1st animation), `after` (default for subsequent), `with`/`withPrevious`
+
+Additional segments (flexible order after effect name, identified by content):
+- **Direction:** `left`, `right`, `up`, `down`
+- **delay=N:** Delay in ms
+- **easein=N:** Ease-in percentage
+- **easeout=N:** Ease-out percentage
+
+> **Note:** Opacity values > 1.0 are treated as percentages.
 
 ## Examples
 
@@ -64,8 +98,8 @@ officecli set slides.pptx /slide[1]/shape[1] --prop text="Updated text" --prop b
 officecli set slides.pptx /slide[1]/shape[1] --prop x=5cm --prop y=5cm --prop width=15cm --prop height=8cm
 
 # Set animation
-officecli set slides.pptx /slide[1]/shape[1] --prop animation=fade-entrance-500
-officecli set slides.pptx /slide[1]/shape[1] --prop animation=fly-entrance-800-after
+officecli set slides.pptx /slide[1]/shape[1] --prop animation=fade-entrance-400
+officecli set slides.pptx /slide[1]/shape[1] --prop animation=flyIn-left-300-after-delay=200-easein=50
 officecli set slides.pptx /slide[1]/shape[1] --prop animation=zoom-exit-500-with
 officecli set slides.pptx /slide[1]/shape[1] --prop animation=none
 
@@ -87,8 +121,10 @@ Set properties on a specific text run within a shape.
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
 | `color` | hex RGB | Color |
-| `underline` | `true`/`single`, `double`, `false` | Underline |
-| `strike` | `true`/`single`, `double`, `false` | Strikethrough |
+| `underline` | `single`, `double`, `heavy`, `dotted`, `dash`, `wavy`, `none` | Underline |
+| `strike` | `single`, `double`, `none` | Strikethrough |
+| `spacing` / `charSpacing` | points | Character spacing |
+| `baseline` | `super`, `sub`, `none`, or percentage | Baseline shift |
 | `link` | URL | Hyperlink |
 
 ```bash
@@ -104,6 +140,10 @@ Set properties on a specific paragraph.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `align` | `left`, `center`, `right`, `justify` | Alignment |
+| `link` | URL | Hyperlink (applies to all runs) |
+| `lineSpacing` | pt or % | Line spacing |
+| `spaceBefore` | pt | Space before paragraph |
+| `spaceAfter` | pt | Space after paragraph |
 | + all run properties | | Applied to all runs |
 
 ```bash
@@ -111,4 +151,4 @@ officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop align=center
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

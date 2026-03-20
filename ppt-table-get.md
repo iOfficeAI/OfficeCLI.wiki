@@ -49,12 +49,16 @@ Returned attributes when getting a table and its child elements.
 | `border.right.width` | string | Right border width |
 | `border.right.dash` | string | Right border dash style |
 | `valign` | string | Vertical alignment (`top`, `middle`, `bottom`) |
-| `alignment` | string | Horizontal text alignment (`left`, `center`, `right`) |
+| `align` / `alignment` | string | Horizontal text alignment (`left`, `center`, `right`) |
 | `font` | string | Font name |
 | `size` | number | Font size (pt) |
 | `bold` | boolean | Bold text |
 | `italic` | boolean | Italic text |
+| `underline` | string | Underline style |
+| `strike` | string | Strikethrough style |
 | `color` | string | Font color (hex) |
+| `charspacing` | number | Character spacing (points) |
+| `baseline` | string | Baseline shift |
 
 ## Example
 
@@ -98,4 +102,4 @@ officecli get slides.pptx /slide[1]/table[1] --depth 3
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

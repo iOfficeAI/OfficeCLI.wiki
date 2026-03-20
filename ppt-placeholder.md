@@ -34,4 +34,4 @@ officecli query slides.pptx "placeholder"
 > **Note:** If a placeholder does not exist on the slide, it is automatically cloned from the associated slide layout when accessed.
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

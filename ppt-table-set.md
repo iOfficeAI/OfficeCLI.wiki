@@ -15,6 +15,8 @@ Modify table, row, and cell properties including style, dimensions, text, and fo
 
 Style presets: `medium1`, `medium2`, `medium3`, `medium4`, `light1`, `light2`, `light3`, `dark1`, `dark2`, `none`
 
+> **Note:** Setting properties like `border*`, `text`, `bold`, `italic`, `size`, `font`, `color`, `underline`, `strike`, `valign`, `fill`, `baseline`, `charspacing` on the table path cascades to all cells.
+
 ```bash
 officecli set slides.pptx /slide[1]/table[1] --prop style=medium2 --prop width=22cm
 ```
@@ -70,4 +72,4 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

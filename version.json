@@ -1,7 +1,7 @@
 {
-  "version": "1.0.7",
-  "commit": "ad563b1",
-  "date": "2026-03-19",
+  "version": "1.0.9",
+  "commit": "7c79c83",
+  "date": "2026-03-20",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],
     "src/officecli/BlankDocCreator.cs": ["command-create.md"],
@@ -48,6 +48,9 @@
     "src/officecli/Handlers/Pptx/PowerPointHandler.Hyperlinks.cs": ["ppt-shape-set.md"],
     "src/officecli/Handlers/Pptx/PowerPointHandler.Chart.cs": ["ppt-chart-*.md"],
     "src/officecli/Handlers/Pptx/PowerPointHandler.Effects.cs": ["ppt-shape-set.md"],
-    "src/officecli/Handlers/Pptx/PowerPointHandler.Helpers.cs": ["ppt-*.md"]
+    "src/officecli/Handlers/Pptx/PowerPointHandler.Theme.cs": ["ppt-theme.md", "ppt-morph-check.md"],
+    "src/officecli/Handlers/Pptx/PowerPointHandler.Align.cs": ["ppt-slide-set.md"],
+    "src/officecli/Handlers/Pptx/PowerPointHandler.Helpers.cs": ["ppt-*.md"],
+    "src/officecli/Core/ParseHelpers.cs": ["troubleshooting.md"]
   }
 }

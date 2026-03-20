@@ -8,10 +8,10 @@ Modify section page layout, orientation, and margins.
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `type` | `continuous`, `evenPage`/`even`, `oddPage`/`odd`, `nextPage` | Break type |
+| `type` | `continuous`, `evenPage`/`even`, `oddPage`/`odd`, `nextPage`/`next` | Break type. Invalid values throw an error. |
 | `pageWidth` | twips | Width |
 | `pageHeight` | twips | Height |
-| `orientation` | `landscape`, `portrait` | Orientation |
+| `orientation` | `landscape`, `portrait` | Orientation. Setting `landscape` auto-swaps width/height if misaligned. |
 | `marginTop/Bottom/Left/Right` | twips | Margins |
 | `columns`/`cols`/`col` | `"3"` or `"3,720"` | Column count, or count with space (twips) |
 | `colWidths` | alternating values | Custom column widths: `"width,space,width,space,..."` (twips) |
@@ -36,4 +36,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

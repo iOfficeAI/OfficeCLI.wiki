@@ -22,7 +22,7 @@ Style attributes are returned as generic key-value pairs reflecting the XML prop
 | `default` | boolean | Default style for its type |
 | `rsid` | string | Revision save ID |
 
-Additional run-level and paragraph-level formatting keys (e.g. `font`, `size`, `bold`, `alignment`, `spaceafter`) appear when defined by the style.
+Additional run-level and paragraph-level formatting keys (e.g. `font`, `size`, `bold`, `alignment`, `spaceafter`) appear when defined by the style. Note: `size` now returns with a `pt` suffix (e.g. `12pt`).
 
 ## Example
 
@@ -40,7 +40,7 @@ officecli get report.docx /styles/Heading1
   uiPriority: 9
   qFormat: true
   font: Calibri Light
-  size: 32
+  size: 32pt
   bold: true
   color: 1F3864
   alignment: left
@@ -51,4 +51,4 @@ officecli get report.docx /styles/Heading1
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

@@ -9,7 +9,7 @@ Modify cell content, style, and row/column properties.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `value` | any | Cell value |
-| `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`) |
+| `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`). Leading `=` is auto-stripped |
 | `type` | `string`/`str`, `number`/`num`, `boolean`/`bool` | Value type |
 | `clear` | (any value) | Clear content, formula, and style |
 | `link` | URL or `none` | Hyperlink |
@@ -94,4 +94,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

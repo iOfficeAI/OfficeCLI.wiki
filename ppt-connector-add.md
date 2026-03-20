@@ -14,8 +14,15 @@ Add connector lines between shapes or as standalone lines on a slide.
 | `preset` | `straight` | `straight`, `elbow`, `curve` |
 | `line` | `000000` | Line color |
 | `lineWidth` | `1pt` | Line width |
+| `lineColor` / `linecolor` | - | Line color (hex RGB) |
+| `lineDash` / `linedash` | `solid` | Line dash style |
+| `rotation` | `0` | Rotation (degrees) |
 | `startShape` | - | Connected start shape ID |
 | `endShape` | - | Connected end shape ID |
+
+### Line Dash Styles
+
+`solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `sysdot`, `sysdash`
 
 ## Preset Types
 
@@ -36,7 +43,10 @@ officecli add slides.pptx /slide[1] --type connector --prop preset=elbow --prop 
 
 # Curved connector
 officecli add slides.pptx /slide[1] --type connector --prop preset=curve --prop startShape=1 --prop endShape=3 --prop line=336699 --prop lineWidth=1.5pt
+
+# Connector with dash style and color
+officecli add slides.pptx /slide[1] --type connector --prop x=2cm --prop y=5cm --prop width=10cm --prop height=0 --prop lineColor=4472C4 --prop lineDash=dash --prop rotation=45
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

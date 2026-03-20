@@ -13,12 +13,14 @@ Complete reference for OfficeCli operations on PowerPoint documents.
 | [Picture](ppt-picture) | `/slide[N]/picture[M]` | [add](ppt-picture-add), [set](ppt-picture-set) |
 | [Table](ppt-table) | `/slide[N]/table[M]` | [add](ppt-table-add), [set](ppt-table-set) |
 | [Chart](ppt-chart) | `/slide[N]/chart[M]` | [add](ppt-chart-add), [set](ppt-chart-set) |
-| [Connector](ppt-connector) | via shape index | [add](ppt-connector-add) |
-| [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add) |
+| [Theme](ppt-theme) | `/theme` | get, set |
+| [Morph Check](ppt-morph-check) | `/morph-check` | get |
+| [Connector](ppt-connector) | via shape index | [add](ppt-connector-add), set, get |
+| [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add), set, get |
 | [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set) |
 | [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add) |
-| [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add) |
-| [Run](ppt-run) | `/slide[N]/shape[M]/run[K]` | [add](ppt-run-add) |
+| [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add), set, get |
+| [Run](ppt-run) | `/slide[N]/shape[M]/paragraph[P]/run[R]` | [add](ppt-run-add), set, get |
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
 
 ## View Modes
@@ -49,4 +51,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

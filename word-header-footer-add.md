@@ -27,4 +27,4 @@ officecli add report.docx / --type footer --prop text="Page Footer" --prop align
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

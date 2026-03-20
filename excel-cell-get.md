@@ -13,30 +13,30 @@ Get cell values, formatting, and row/column properties.
 | `formula` | string | Formula expression (e.g., `=SUM(A1:A10)`) |
 | `empty` | boolean | Whether the cell is empty |
 | `link` | string | Hyperlink URL or internal reference |
-| `font.bold` | boolean | Bold text |
-| `font.italic` | boolean | Italic text |
+| `font.bold` / `bold` | boolean | Bold text |
+| `font.italic` / `italic` | boolean | Italic text |
 | `font.strike` | boolean | Strikethrough text |
 | `font.underline` | string | Underline style |
 | `font.color` | string | Font color (hex RGB) |
-| `font.size` | string | Font size (e.g., `"12"`) |
+| `font.size` | string | Font size with pt suffix (e.g., `"12pt"`) |
 | `font.name` | string | Font family name |
 | `fill` | string | Background fill color (hex RGB), or gradient as `"gradient;C1;C2;deg"` |
 | `border.left` | string | Left border style |
 | `border.right` | string | Right border style |
 | `border.top` | string | Top border style |
 | `border.bottom` | string | Bottom border style |
-| `border.left.color` | string | Left border color (hex RGB) |
-| `border.right.color` | string | Right border color (hex RGB) |
-| `border.top.color` | string | Top border color (hex RGB) |
-| `border.bottom.color` | string | Bottom border color (hex RGB) |
+| `border.left.color` | string | Left border color (hex RGB, FF alpha prefix stripped) |
+| `border.right.color` | string | Right border color (hex RGB, FF alpha prefix stripped) |
+| `border.top.color` | string | Top border color (hex RGB, FF alpha prefix stripped) |
+| `border.bottom.color` | string | Bottom border color (hex RGB, FF alpha prefix stripped) |
 | `border.diagonal` | string | Diagonal border style |
-| `border.diagonal.color` | string | Diagonal border color (hex RGB) |
+| `border.diagonal.color` | string | Diagonal border color (hex RGB, FF alpha prefix stripped) |
 | `border.diagonalUp` | boolean | Diagonal-up border enabled |
 | `border.diagonalDown` | boolean | Diagonal-down border enabled |
 | `alignment.wrapText` | boolean | Text wrapping enabled |
 | `alignment.horizontal` | string | Horizontal alignment |
 | `halign` | string | Horizontal alignment (alias) |
-| `alignment.vertical` | string | Vertical alignment |
+| `alignment.vertical` / `valign` | string | Vertical alignment |
 | `numFmtId` | number | Number format ID |
 | `numberformat` | string | Number format string (built-in IDs resolved to format strings) |
 | `merge` | string | Merge range if cell is part of a merged area |
@@ -68,7 +68,7 @@ officecli get data.xlsx /Sheet1/A1
   value: Revenue
   type: SharedString
   font.bold: true
-  font.size: 12
+  font.size: 12pt
   font.name: Calibri
   font.color: 333333
 ```
@@ -102,4 +102,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

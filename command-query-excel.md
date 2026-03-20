@@ -22,8 +22,18 @@ Query selectors for Excel documents.
 |-----------|-------------|
 | `value` | Exact value match |
 | `type` | `String`, `Number`, `Boolean` |
+| `type!=value` | Exclude cells of a given type |
 | `formula` | `true` / `false` |
 | `empty` | `true` / `false` |
+| `font.bold` | Format attribute filter (e.g., `cell[font.bold=true]`) |
+| `numberformat` | Format attribute filter (e.g., `cell[numberformat=0.00]`) |
+
+## Filter Operators
+
+| Operator | Description |
+|----------|-------------|
+| `=` | Equals |
+| `!=` | Not equals (also `\!=` for zsh compatibility) |
 
 ## Pseudo-Selectors
 
@@ -74,6 +84,15 @@ officecli query data.xlsx 'pivot:contains("Sales")'
 
 # Shorthand form
 officecli query data.xlsx "pivot:Sales"
+
+# Bold cells
+officecli query data.xlsx "cell[font.bold=true]"
+
+# Cells with specific number format
+officecli query data.xlsx "cell[numberformat=0.00]"
+
+# Not-equal filter
+officecli query data.xlsx "cell[type!=String]"
 ```
 
 ## See Also
@@ -82,4 +101,4 @@ officecli query data.xlsx "pivot:Sales"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

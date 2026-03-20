@@ -15,4 +15,4 @@ officecli query report.docx "comment"
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

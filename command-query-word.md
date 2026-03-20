@@ -17,6 +17,7 @@ Query selectors for Word documents.
 | `chart` | - | Charts |
 | `comment` | - | Comments |
 | `field` | - | Document fields |
+| `sdt` | `contentcontrol` | Structured Document Tags (content controls) |
 
 ## Paragraph Attributes
 
@@ -33,7 +34,7 @@ Query selectors for Word documents.
 
 | Attribute | Description |
 |-----------|-------------|
-| `fieldType` | Field type (e.g. `page`, `numpages`, `date`) |
+| `fieldType` | Field type (e.g. `page`, `numpages`, `date`). Supports `!=` filter (e.g. `field[fieldType!=page]`). Use `\!=` for zsh compatibility. |
 
 ## Run Attributes (child selector with `>`)
 
@@ -86,6 +87,12 @@ officecli query report.docx "field"
 # Only page number fields
 officecli query report.docx "field[fieldType=page]"
 
+# Fields that are NOT page fields
+officecli query report.docx "field[fieldType!=page]"
+
+# All content controls
+officecli query report.docx "sdt"
+
 # Fields containing specific instruction text
 officecli query report.docx 'field:contains("DATE")'
 ```
@@ -96,4 +103,4 @@ officecli query report.docx 'field:contains("DATE")'
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

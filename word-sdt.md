@@ -32,7 +32,12 @@ officecli set report.docx /body/sdt[1] --prop text="Default value"
 
 ## query
 
-Not yet supported.
+Query content controls using the `sdt` or `contentcontrol` element type.
+
+```bash
+officecli query report.docx sdt
+officecli query report.docx contentcontrol
+```
 
 ## remove
 
@@ -41,4 +46,4 @@ officecli remove report.docx /body/sdt[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

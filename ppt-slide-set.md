@@ -13,6 +13,15 @@ Modify slide properties including background, transition, advance timing, and sp
 | `advanceTime` | milliseconds | Auto-advance delay |
 | `advanceClick` | bool | Advance on click |
 | `notes` | text | Speaker notes |
+| `align` | alignment value | Align shapes on slide |
+| `distribute` | `horizontal`, `vertical` | Distribute shapes evenly |
+
+### Align Values
+
+- Shape-relative: `left`, `center`, `right`, `top`, `middle`, `bottom`
+- Slide-relative: `slide-left`, `slide-center`, `slide-right`, `slide-top`, `slide-middle`, `slide-bottom`
+
+Use `targets=shape[1],shape[2]` to target specific shapes; omit for all shapes.
 
 ## Background Format
 
@@ -20,6 +29,10 @@ Modify slide properties including background, transition, advance timing, and sp
 |--------|---------|-------------|
 | Solid | `FF0000` | Hex RGB |
 | Linear gradient | `C1-C2` or `C1-C2-angle` | Two colors with optional angle |
+| Custom stops | `C1@30-C2@70` | Custom stop positions (percent) |
+| Semicolon linear | `LINEAR;C1;C2;angle` | Explicit linear gradient |
+| Semicolon radial | `RADIAL;C1;C2` | Radial gradient |
+| Semicolon path | `PATH;C1;C2` | Path gradient |
 | Radial gradient | `radial:C1-C2[-focus]` | Focus: `tl`, `tr`, `bl`, `br`, `center` |
 | Three-stop | `C1-C2-C3` | Three gradient stops |
 | Image | `image:/path/to/file.png` | Image background |
@@ -66,7 +79,13 @@ officecli set slides.pptx /slide[1] --prop advanceTime=5000 --prop advanceClick=
 
 # Set speaker notes
 officecli set slides.pptx /slide[1] --prop notes="Discuss Q4 revenue growth"
+
+# Align shapes to slide center
+officecli set slides.pptx /slide[1] --prop align=slide-center --prop targets=shape[1],shape[2]
+
+# Distribute shapes horizontally
+officecli set slides.pptx /slide[1] --prop distribute=horizontal --prop targets=shape[1],shape[2],shape[3]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

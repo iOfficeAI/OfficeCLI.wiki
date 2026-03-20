@@ -35,4 +35,4 @@ Addable element types in Word documents.
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

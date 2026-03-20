@@ -129,4 +129,4 @@ Each element in the `Results` array is a DocumentNode with the same fields as de
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

@@ -53,6 +53,7 @@ officecli move report.docx /body/tbl[1]/tr[3] --index 0
 
 ## Notes
 
+- For Word documents, the move index is 0-based to match CLI convention.
 - The `--index` parameter is 0-based (array convention), unlike path indices which are 1-based.
 - Moving an element preserves all its properties and children.
 
@@ -63,4 +64,4 @@ officecli move report.docx /body/tbl[1]/tr[3] --index 0
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

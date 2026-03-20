@@ -9,7 +9,7 @@ Get worksheet properties and contents.
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `freeze` | string | Freeze pane anchor cell (e.g., `A2`, `B3`) or empty if none |
-| `autofilter` | string | AutoFilter range if set (e.g., `A1:D10`) |
+| `autoFilter` | string | AutoFilter range if set (e.g., `A1:D10`) |
 | `zoom` | number | Zoom scale percentage (10-400) |
 | `tabColor` | string | Sheet tab color (hex RGB) or empty if none |
 
@@ -21,6 +21,7 @@ When retrieved, a sheet lists its rows and cells as child elements. Use `--depth
 |-------|-------------|
 | `row[N]` | Rows with data or formatting |
 | `A1`, `B2`, ... | Cells within those rows |
+| `chart[N]` | Charts on the sheet |
 
 ## Examples
 
@@ -53,4 +54,4 @@ officecli get data.xlsx /Sheet1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

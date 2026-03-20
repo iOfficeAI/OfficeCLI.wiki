@@ -41,4 +41,4 @@ officecli remove report.docx /body/p[1]/r[2]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

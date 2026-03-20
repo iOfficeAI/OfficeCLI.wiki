@@ -15,6 +15,8 @@ Query selectors for PowerPoint documents.
 | `table` | - | Tables |
 | `chart` | - | Charts |
 | `placeholder` | - | Placeholders |
+| `connector` | `connection` | Connectors |
+| `group` | - | Groups |
 
 ## Attributes
 
@@ -24,6 +26,14 @@ Query selectors for PowerPoint documents.
 | `font!=` | shapes | Font not equal |
 | `title` | shapes | Is title shape (bool) |
 | `alt` | pictures | Has alt text (bool) |
+
+## Generic Attribute Filtering
+
+| Syntax | Description |
+|--------|-------------|
+| `[key=value]` | Attribute equals value |
+| `[key!=value]` | Attribute not equal (`\!=` accepted for zsh compatibility) |
+| `[key~=value]` | Attribute contains value |
 
 ## Pseudo-Selectors
 
@@ -63,6 +73,16 @@ officecli query slides.pptx "table"
 
 # Shapes with text (shorthand)
 officecli query slides.pptx "shape:text"
+
+# All connectors
+officecli query slides.pptx "connector"
+
+# All groups
+officecli query slides.pptx "group"
+
+# Generic attribute filtering
+officecli query slides.pptx 'shape[fill=#4472C4]'
+officecli query slides.pptx 'shape[name~=Title]'
 ```
 
 ## See Also
@@ -71,4 +91,4 @@ officecli query slides.pptx "shape:text"
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

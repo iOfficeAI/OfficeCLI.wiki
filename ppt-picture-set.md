@@ -35,4 +35,4 @@ officecli set slides.pptx /slide[1]/picture[1] --prop x=5cm --prop y=3cm --prop 
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

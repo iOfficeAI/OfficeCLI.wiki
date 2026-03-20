@@ -47,4 +47,4 @@ officecli set data.xlsx /Sheet1/chart[1] --prop catTitle="Month" --prop axisTitl
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

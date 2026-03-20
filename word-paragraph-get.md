@@ -9,19 +9,19 @@ Returned attributes when getting a paragraph element.
 | Key | Type | Description |
 |-----|------|-------------|
 | `style` | string | Paragraph style name |
-| `alignment` | string | Alignment (`left`, `center`, `right`, `both`) |
-| `spacebefore` | integer | Space before paragraph (twips) |
-| `spaceafter` | integer | Space after paragraph (twips) |
-| `linespacing` | integer | Line spacing value |
+| `alignment` | string | Alignment (`left`, `center`, `right`, `both`). Alias: `align` |
+| `spaceBefore` | integer | Space before paragraph (twips) |
+| `spaceAfter` | integer | Space after paragraph (twips) |
+| `lineSpacing` | integer | Line spacing value |
 | `firstlineindent` | integer | First line indent (twips) |
 | `leftindent` | integer | Left indent (twips) |
 | `rightindent` | integer | Right indent (twips) |
 | `hangingindent` | integer | Hanging indent (twips) |
-| `keepnext` | boolean | Keep with next paragraph |
-| `keeplines` | boolean | Keep lines together |
+| `keepNext` | boolean | Keep with next paragraph. Alias: `keepnext` |
+| `keepLines` | boolean | Keep lines together. Alias: `keeplines` |
 | `pagebreakbefore` | boolean | Page break before paragraph |
 | `widowcontrol` | boolean | Widow/orphan control |
-| `shading` | string | Shading fill color |
+| `shading` | string | Shading fill color. Returns `pattern;fill;color` for non-clear patterns |
 | `pBdr.top` | string | Top border definition |
 | `pBdr.bottom` | string | Bottom border definition |
 | `pBdr.left` | string | Left border definition |
@@ -33,6 +33,13 @@ Returned attributes when getting a paragraph element.
 | `numFmt` | string | Number format (`decimal`, `bullet`, `lowerLetter`, etc.) |
 | `listStyle` | string | Associated list style name |
 | `start` | integer | List start number |
+| `font` | string | First-run font family name |
+| `size` | string | First-run font size (with `pt` suffix, e.g. `12pt`) |
+| `bold` | boolean | First-run bold formatting |
+| `italic` | boolean | First-run italic formatting |
+| `color` | string | First-run font color (hex) |
+| `underline` | string | First-run underline style |
+| `strike` | boolean | First-run strikethrough |
 
 ## Children
 
@@ -48,9 +55,13 @@ officecli get report.docx /body/p[1]
 /body/p[1] (Paragraph) (2 children)
   style: Heading1
   alignment: center
-  spaceafter: 240
-  keepnext: true
-  keeplines: true
+  spaceAfter: 240
+  keepNext: true
+  keepLines: true
+  font: Calibri Light
+  size: 16pt
+  bold: true
+  color: 1F3864
 ```
 
 ```bash
@@ -69,4 +80,4 @@ officecli get report.docx /body/p[5]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

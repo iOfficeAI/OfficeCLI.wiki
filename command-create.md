@@ -49,6 +49,7 @@ officecli create report --type docx
 
 - If the file is currently held by a resident process (via `open`), the command will fail. You must `close` the file first.
 - The file will be overwritten if it already exists.
+- Creating a `.pptx` outputs `slideWidth` and `slideHeight` in the console.
 
 ## See Also
 
@@ -56,4 +57,4 @@ officecli create report --type docx
 - [open / close](command-open)
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

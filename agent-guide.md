@@ -26,7 +26,7 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 
 **Values:**
 - `format` = `word`, `excel`, `ppt`
-- `operation` = `add`, `set`
+- `operation` = `add`, `set`, `get`
 
 ## Recommended Workflow
 
@@ -74,12 +74,16 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Add watermark to Word | [word-watermark-add](word-watermark-add) |
 | Add header/footer to Word | [word-header-footer-add](word-header-footer-add) |
 | Add bookmark to Word | [word-bookmark-add](word-bookmark-add) |
+| Add field (page number, date) to Word | [word-field-add](word-field-add) |
+| Add page/column break to Word | [word-break-add](word-break-add) |
+| Add content control (SDT) to Word | [word-sdt-add](word-sdt-add) |
 | Add Excel sheet | [excel-sheet-add](excel-sheet-add) |
 | Add Excel cell with data | [excel-cell-add](excel-cell-add) |
 | Add Excel chart | [excel-chart-add](excel-chart-add) |
 | Add Excel table | [excel-table-add](excel-table-add) |
 | Add Excel validation | [excel-validation-add](excel-validation-add) |
 | Add Excel named range | [excel-namedrange-add](excel-namedrange-add) |
+| Add Excel pivot table | [excel-pivottable-add](excel-pivottable-add) |
 | Add PPT slide | [ppt-slide-add](ppt-slide-add) |
 | Add PPT shape / textbox | [ppt-shape-add](ppt-shape-add) |
 | Add PPT chart | [ppt-chart-add](ppt-chart-add) |
@@ -104,6 +108,11 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Format PPT shape (text, fill, animation) | [ppt-shape-set](ppt-shape-set) |
 | Set PPT slide size | [ppt-presentation-set](ppt-presentation-set) |
 | Set PPT picture crop / alt text | [ppt-picture-set](ppt-picture-set) |
+| Set PPT theme colors / fonts | [ppt-theme](ppt-theme) |
+| Align / distribute PPT shapes | [ppt-slide-set](ppt-slide-set) |
+| Set PPT connector line style | [ppt-connector](ppt-connector) |
+| Set PPT group position / size | [ppt-group](ppt-group) |
+| Check morph compatibility | [ppt-morph-check](ppt-morph-check) |
 
 ### remove / move / raw
 
@@ -111,6 +120,7 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 |---|---|
 | Remove any element | [command-remove](command-remove) |
 | Move / reorder elements | [command-move](command-move) |
+| Swap two elements | [command-swap](command-swap) |
 | Raw XML for Word | [command-raw-word](command-raw-word) |
 | Raw XML for Excel | [command-raw-excel](command-raw-excel) |
 | Raw XML for PPT | [command-raw-ppt](command-raw-ppt) |
@@ -118,4 +128,4 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Validate document | [command-validate](command-validate) |
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

@@ -23,7 +23,7 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `glow` | - | Text glow color (hex) |
 | `reflection` | `false` | Text reflection |
 | `fill` | - | Shape fill (hex) or `none` |
-| `gradient` | - | Gradient fill (e.g., `C1-C2`, `radial:C1-C2-center`) |
+| `gradient` | - | Gradient fill (see Gradient Format below) |
 | `line` | - | Border color |
 | `lineWidth` | - | Border width |
 | `lineDash` | - | `solid`, `sysDot`, `sysDash`, `dash`, `dashDot`, `lgDash`, `lgDashDot`, `lgDashDotDot`, `dot`, `sysDashDot`, `sysDashDotDot` |
@@ -44,7 +44,7 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `superscript` | `false` | Superscript text |
 | `subscript` | `false` | Subscript text |
 | `textFill` / `textGradient` | - | Gradient fill on text (e.g., `C1-C2`) |
-| `geometry` / `path` | - | SVG-like custom geometry path |
+| `geometry` / `path` / `preset` | - | SVG-like custom geometry path or preset shape name |
 | `flipH` | `false` | Flip horizontally |
 | `flipV` | `false` | Flip vertically |
 | `softEdge` | - | Soft edge radius (points) or `none` |
@@ -62,6 +62,32 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `spaceBefore` | - | Space before paragraph (pt) |
 | `spaceAfter` | - | Space after paragraph (pt) |
 | `animation` | - | Animation (see [Shape-Set](ppt-shape-set) for format) |
+| `motionPath` | - | Motion path animation (see [Shape-Set](ppt-shape-set) for format) |
+
+## Gradient Format
+
+| Format | Example | Description |
+|--------|---------|-------------|
+| Simple | `C1-C2` | Two-color linear gradient |
+| With angle | `C1-C2-angle` | Linear gradient with angle |
+| Custom stops | `C1@30-C2@70` | Custom stop positions (percent) |
+| Semicolon linear | `LINEAR;C1;C2;angle` | Explicit linear gradient |
+| Semicolon radial | `RADIAL;C1;C2` | Radial gradient |
+| Semicolon path | `PATH;C1;C2` | Path gradient |
+
+## Animation Format
+
+Format: `EFFECT[-DIRECTION][-DURATION][-TRIGGER][-delay=N][-easein=N][-easeout=N]` or `none`
+
+Segments after the effect name are identified by content (not position):
+- **Direction:** `left`, `right`, `up`, `down`
+- **Duration:** milliseconds (default `400`)
+- **Trigger:** `click` (default for 1st), `after` (default for subsequent), `with`
+- **delay=N:** Delay in ms
+- **easein=N:** Ease-in percentage
+- **easeout=N:** Ease-out percentage
+
+Example: `animation=flyIn-left-300-after-delay=200-easein=50`
 
 ## Shape Presets
 
@@ -79,6 +105,12 @@ officecli add slides.pptx /slide[1] --type shape --prop text="Important" --prop 
 # Shape with gradient
 officecli add slides.pptx /slide[1] --type shape --prop text="Gradient" --prop x=2cm --prop y=10cm --prop width=10cm --prop height=5cm --prop gradient=4472C4-1A1A2E
 
+# Shape with custom gradient stops
+officecli add slides.pptx /slide[1] --type shape --prop fill=none --prop "gradient=FF0000@0-00FF00@50-0000FF@100" --prop x=2cm --prop y=2cm --prop width=10cm --prop height=5cm
+
+# Shape with animation (new format)
+officecli add slides.pptx /slide[1] --type shape --prop text="Animated" --prop x=5cm --prop y=5cm --prop width=10cm --prop height=5cm --prop animation=flyIn-left-300-after-delay=200-easein=50
+
 # Ellipse shape
 officecli add slides.pptx /slide[1] --type shape --prop preset=ellipse --prop fill=FF6600 --prop x=15cm --prop y=5cm --prop width=5cm --prop height=5cm
 
@@ -87,4 +119,4 @@ officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nIt
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

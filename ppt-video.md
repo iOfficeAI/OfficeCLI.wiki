@@ -17,4 +17,4 @@ officecli remove slides.pptx /slide[1]/audio[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

@@ -155,4 +155,4 @@ With `--json`, issues are returned as a structured object with a count and an ar
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

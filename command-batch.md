@@ -201,7 +201,9 @@ officecli batch report.docx --input commands.json --stop-on-error
 
 - All commands in a batch share a single open/save cycle, making batch mode significantly faster than individual commands.
 - If `--stop-on-error` is not set, all commands execute regardless of individual failures.
+- Returns **non-zero exit code** when any command fails (even without `--stop-on-error`).
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
+- Add commands accept `path` as fallback when `parent` is not set.
 - When using resident mode (`open`), each batch item is forwarded individually to the resident process.
 
 ## See Also
@@ -210,4 +212,4 @@ officecli batch report.docx --input commands.json --stop-on-error
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

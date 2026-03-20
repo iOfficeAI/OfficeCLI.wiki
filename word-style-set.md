@@ -19,6 +19,8 @@ Modify an existing style definition.
 | `alignment` | - | `left`, `center`, `right`, `justify` |
 | `spaceBefore` | - | Space before paragraph (integer) |
 | `spaceAfter` | - | Space after paragraph (integer) |
+| `underline` | - | Underline style (`single`, `double`, `true`/`false`/`none`) |
+| `strike` | - | Strikethrough (bool). Alias: `strikethrough` |
 
 ## Examples
 
@@ -27,4 +29,4 @@ officecli set report.docx /styles/Heading1 --prop font=Arial --prop size=16 --pr
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

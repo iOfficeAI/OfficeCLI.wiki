@@ -49,7 +49,7 @@ Returned attributes when getting table, row, and cell elements.
 
 | Key | Type | Description |
 |-----|------|-------------|
-| `shd` | string | Cell shading fill color |
+| `shd` | string | Cell shading fill color. Alias: `fill` |
 | `width` | integer | Cell width (twips) |
 | `valign` | string | Vertical alignment (`top`, `center`, `bottom`) |
 | `vmerge` | string | Vertical merge (`restart` or `continue`) |
@@ -65,6 +65,14 @@ Returned attributes when getting table, row, and cell elements.
 | `textDirection` | string | Text direction (`lrTb`, `tbRl`, `btLr`) |
 | `nowrap` | boolean | No text wrapping |
 | `alignment` | string | Cell horizontal alignment |
+| `font` | string | First-run font family name |
+| `size` | string | First-run font size (with `pt` suffix) |
+| `bold` | boolean | First-run bold formatting |
+| `italic` | boolean | First-run italic formatting |
+| `color` | string | First-run font color (hex) |
+| `underline` | string | First-run underline style |
+| `strike` | boolean | First-run strikethrough |
+| `highlight` | string | First-run highlight color name |
 
 ## Example
 
@@ -109,4 +117,4 @@ officecli get report.docx /body/tbl[1]/tr[1]/tc[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.7*
+*Based on OfficeCli v1.0.9*

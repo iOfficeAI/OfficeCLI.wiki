@@ -4,9 +4,9 @@ This wiki was generated based on OfficeCli source code.
 
 ## Current Version
 
-- **Version:** v1.0.7
-- **Commit:** 98c7d57
-- **Date:** 2026-03-19
+- **Version:** v1.0.9
+- **Commit:** 7c79c83
+- **Date:** 2026-03-20
 
 ## Source File → Wiki Page Mapping
 
@@ -75,13 +75,15 @@ When updating the wiki after a new release, use this mapping to determine which 
 | `Handlers/Pptx/PowerPointHandler.Hyperlinks.cs` | `ppt-shape-set.md` (link property) |
 | `Handlers/Pptx/PowerPointHandler.Chart.cs` | `ppt-chart-*.md` |
 | `Handlers/Pptx/PowerPointHandler.Effects.cs` | `ppt-shape-set.md` (effects) |
+| `Handlers/Pptx/PowerPointHandler.Theme.cs` | `ppt-theme.md`, `ppt-morph-check.md` |
+| `Handlers/Pptx/PowerPointHandler.Align.cs` | `ppt-slide-set.md` (align/distribute) |
 | `Handlers/Pptx/PowerPointHandler.Helpers.cs` | Shared logic |
 
 ## Update Workflow
 
 ```bash
 # 1. Check what changed between versions
-git diff v1.0.7..v1.0.7 --name-only -- src/
+git diff v1.0.9..v1.0.9 --name-only -- src/
 
 # 2. Look up affected wiki pages in this mapping
 
