@@ -96,4 +96,4 @@ officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop path=phot
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

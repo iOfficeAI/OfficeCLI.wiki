@@ -1,6 +1,6 @@
 # Agent Navigation Guide
 
-Quick reference for AI agents to find the right OfficeCli wiki page.
+Quick reference for AI agents to find the right OfficeCLI wiki page.
 
 ## Decision Tree
 
@@ -130,4 +130,4 @@ Quick reference for AI agents to find the right OfficeCli wiki page.
 | Validate document | [command-validate](command-validate) |
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

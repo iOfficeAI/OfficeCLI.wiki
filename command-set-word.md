@@ -25,4 +25,4 @@ Settable elements in Word documents.
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

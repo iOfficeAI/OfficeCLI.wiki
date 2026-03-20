@@ -1,6 +1,6 @@
-# OfficeCli Command Reference
+# OfficeCLI Command Reference
 
-OfficeCli is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system. It operates on OpenXML format files without requiring Microsoft Office.
+OfficeCLI is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system. It operates on OpenXML format files without requiring Microsoft Office.
 
 ## Supported Formats
 
@@ -58,7 +58,7 @@ officecli batch report.docx --input commands.json
 
 ## Path System
 
-OfficeCli uses a DOM-like path system to address document elements. Paths are hierarchical with 1-based indexing (XPath convention).
+OfficeCLI uses a DOM-like path system to address document elements. Paths are hierarchical with 1-based indexing (XPath convention).
 
 See format-specific references: [Word](word-reference), [Excel](excel-reference), [PowerPoint](powerpoint-reference).
 
@@ -77,7 +77,7 @@ See format-specific references: [Word](word-reference), [Excel](excel-reference)
 ## Units and Values
 
 ### Dimension Units
-OfficeCli accepts dimensions with unit suffixes. Without a suffix, values are interpreted as EMU (English Metric Units).
+OfficeCLI accepts dimensions with unit suffixes. Without a suffix, values are interpreted as EMU (English Metric Units).
 
 | Unit | Suffix | EMU Equivalent |
 |------|--------|---------------|
@@ -113,7 +113,7 @@ See format-specific references: [Word](word-reference), [Excel](excel-reference)
 
 ## Format-Specific Help
 
-OfficeCli provides built-in help for each format:
+OfficeCLI provides built-in help for each format:
 
 ```
 officecli docx [view|get|query|set|add|raw]
@@ -122,4 +122,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

@@ -52,4 +52,4 @@ officecli add report.docx /body --from /body/p[1] --index 5
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

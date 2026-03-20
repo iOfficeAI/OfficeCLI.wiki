@@ -1,6 +1,6 @@
 # Wiki Version
 
-This wiki was generated based on OfficeCli source code.
+This wiki was generated based on OfficeCLI source code.
 
 ## Current Version
 

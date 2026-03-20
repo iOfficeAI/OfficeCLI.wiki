@@ -1,6 +1,6 @@
-# OfficeCli Wiki
+# OfficeCLI Wiki
 
-OfficeCli is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system.
+OfficeCLI is a command-line tool for reading, creating, and modifying Office documents (`.docx`, `.xlsx`, `.pptx`) using a DOM-like path system.
 
 ## Quick Navigation
 
@@ -43,4 +43,4 @@ OfficeCli is a command-line tool for reading, creating, and modifying Office doc
 - [Version](version) - Wiki version and source mapping ([JSON](version.json))
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

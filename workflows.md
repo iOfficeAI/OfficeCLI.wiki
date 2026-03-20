@@ -1,6 +1,6 @@
 # End-to-End Workflow Examples
 
-Real-world workflows showing complete sequences of OfficeCli commands. Each workflow builds a document from scratch or performs a multi-step operation.
+Real-world workflows showing complete sequences of OfficeCLI commands. Each workflow builds a document from scratch or performs a multi-step operation.
 
 ## 1. Create a Word Report from Scratch
 
@@ -437,4 +437,4 @@ Resident mode also provides automatic fallback: if the resident process is not r
 **See also:** [open / close](command-open), [batch](command-batch), [Command Reference](command-reference)
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

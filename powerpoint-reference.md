@@ -1,6 +1,6 @@
 # PowerPoint (.pptx) Reference
 
-Complete reference for OfficeCli operations on PowerPoint documents.
+Complete reference for OfficeCLI operations on PowerPoint documents.
 
 ## Elements
 
@@ -52,4 +52,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

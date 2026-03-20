@@ -33,4 +33,4 @@ officecli remove report.docx /body/tbl[1]/tr[3]
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

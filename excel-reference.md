@@ -1,6 +1,6 @@
 # Excel (.xlsx) Reference
 
-Complete reference for OfficeCli operations on Excel documents.
+Complete reference for OfficeCLI operations on Excel documents.
 
 ## Elements
 
@@ -63,4 +63,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

@@ -1,8 +1,8 @@
 # Examples
 
-Real-world examples from the OfficeCli examples directory. Each demonstrates a complete scenario with production-quality output.
+Real-world examples from the OfficeCLI examples directory. Each demonstrates a complete scenario with production-quality output.
 
-Source: [examples/](https://github.com/nicepkg/OfficeCli/tree/main/examples)
+Source: [examples/](https://github.com/nicepkg/OfficeCLI/tree/main/examples)
 
 ---
 
@@ -159,7 +159,7 @@ officecli set animations.pptx /slide[1] --prop background=radial:0D1B2A-1B4F72-b
 officecli set animations.pptx '/slide[1]/placeholder[centertitle]' \
   --prop text="Animation Showcase" --prop color=FFFFFF --prop size=48
 officecli set animations.pptx '/slide[1]/placeholder[subtitle]' \
-  --prop text="Every animation effect in OfficeCli" --prop color=85C1E9 --prop size=22
+  --prop text="Every animation effect in OfficeCLI" --prop color=85C1E9 --prop size=22
 officecli set animations.pptx /slide[1] --prop transition=fade
 
 # Entrance animations slide
@@ -348,4 +348,4 @@ See: [command-raw-word](command-raw-word)
 | `gen-video-pptx.py` | PowerPoint | Video/audio embedding (Python) |
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

@@ -1,6 +1,6 @@
 # Word (.docx) Reference
 
-Complete reference for OfficeCli operations on Word documents.
+Complete reference for OfficeCLI operations on Word documents.
 
 ## Elements
 
@@ -63,4 +63,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*

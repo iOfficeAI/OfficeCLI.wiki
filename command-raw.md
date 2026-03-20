@@ -69,4 +69,4 @@ Creates a new part (chart, header, footer) and returns `relId` + `partPath` for 
 - [get](command-get) - Inspect structure before modifying
 
 ---
-*Based on OfficeCli v1.0.10*
+*Based on OfficeCLI v1.0.10*
