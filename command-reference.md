@@ -180,4 +180,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.13*
+*Based on OfficeCLI v1.0.14*

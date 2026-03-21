@@ -21,4 +21,4 @@ officecli add slides.pptx /slide[2] --type notes --prop text="Key points: revenu
 ```
 
 ---
-*Based on OfficeCLI v1.0.13*
+*Based on OfficeCLI v1.0.14*

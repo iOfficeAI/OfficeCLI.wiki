@@ -40,6 +40,7 @@ Displays document content in one of five modes. Read-only.
 | `outline` | `o` | Hierarchical document structure |
 | `stats` | `s` | Statistics (style distribution, font usage, etc.) |
 | `issues` | `i` | Detected formatting/content/structure problems |
+| `html` | `h` | HTML preview (PowerPoint only) — opens in browser |
 
 ## Output Format
 
@@ -155,4 +156,4 @@ With `--json`, issues are returned as a structured object with a count and an ar
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCLI v1.0.13*
+*Based on OfficeCLI v1.0.14*

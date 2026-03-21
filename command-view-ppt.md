@@ -91,6 +91,28 @@ Format Issues ({count}):
 - `Structure` — Missing titles
 - `Format` — Inconsistent fonts, missing alt text on pictures
 
+## html
+
+Renders slides as an HTML preview and opens in the default browser. Supports shapes, text, images, tables, custom geometry, 3D effects, gradients, and slide navigation.
+
+**Behavior:**
+- Without `--json`: writes HTML to a temp file and opens it in the browser. Outputs the file path to stdout.
+- With `--json`: outputs the raw HTML string to stdout (for piping to other tools).
+- Supports `--start`/`--end` to limit which slides are rendered.
+
+```bash
+# Open HTML preview in browser
+officecli view slides.pptx html
+
+# Preview slides 1-3 only
+officecli view slides.pptx html --start 1 --end 3
+
+# Get raw HTML for integration
+officecli view slides.pptx html --json
+```
+
+**Note:** HTML preview is only available for `.pptx` files.
+
 ## Examples
 
 ```bash
@@ -101,6 +123,7 @@ officecli view slides.pptx outline
 officecli view slides.pptx stats
 officecli view slides.pptx issues
 officecli view slides.pptx issues --type format
+officecli view slides.pptx html
 officecli view slides.pptx text --json
 ```
 
@@ -110,4 +133,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.13*
+*Based on OfficeCLI v1.0.14*
