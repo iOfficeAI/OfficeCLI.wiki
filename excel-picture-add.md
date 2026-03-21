@@ -24,4 +24,4 @@ officecli add data.xlsx /Sheet1 --type picture --prop path=photo.jpg --prop x=0 
 ```
 
 ---
-*Based on OfficeCLI v1.0.11*
+*Based on OfficeCLI v1.0.12*

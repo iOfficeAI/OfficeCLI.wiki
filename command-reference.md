@@ -28,6 +28,23 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [validate](command-validate) | Validate document against OpenXML schema | No | [details](command-validate) |
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
 
+## Built-in Help (Three-Layer Navigation)
+
+OfficeCLI has a built-in help system that loads content directly from the wiki. Navigate from broad overview to specific property detail:
+
+```bash
+# Layer 1: All elements for a format+verb
+officecli pptx set
+
+# Layer 2: One element in detail
+officecli pptx set shape
+
+# Layer 3: Specific property format and examples
+officecli pptx set shape.fill
+```
+
+Replace `pptx` with `docx` or `xlsx`. Commands: `view`, `get`, `query`, `set`, `add`, `raw`.
+
 ## Global Options
 
 | Option | Type | Default | Description |
@@ -159,4 +176,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.11*
+*Based on OfficeCLI v1.0.12*

@@ -126,4 +126,4 @@ officecli query report.docx "run[color~=dark]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.11*
+*Based on OfficeCLI v1.0.12*

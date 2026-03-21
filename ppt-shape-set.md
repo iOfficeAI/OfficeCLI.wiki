@@ -157,4 +157,4 @@ officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop align=center
 ```
 
 ---
-*Based on OfficeCLI v1.0.11*
+*Based on OfficeCLI v1.0.12*
