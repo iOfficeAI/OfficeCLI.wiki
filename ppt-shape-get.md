@@ -27,7 +27,7 @@ Returned attributes when getting a shape node.
 | `italic` | boolean | Italic text |
 | `underline` | string | Underline style (e.g., `sng`, `dbl`) |
 | `strike` | boolean | Strikethrough text |
-| `color` | string | Font color (hex) |
+| `color` | string | Font color (hex, e.g. `#FF0000`) |
 | `link` | string | Hyperlink URL |
 | `line` | string | Outline color (hex) |
 | `lineWidth` | number | Outline width (pt) |
@@ -59,9 +59,9 @@ Returned attributes when getting a shape node.
 | `bevel` | string | Top bevel preset |
 | `bevelBottom` | string | Bottom bevel preset |
 | `softEdge` | number | Soft edge radius (points) |
-| `lineSpacing` | number | Line spacing (pt or %) |
-| `spaceBefore` | number | Space before paragraph (pt) |
-| `spaceAfter` | number | Space after paragraph (pt) |
+| `lineSpacing` | string | Line spacing: `"1.5x"` (percent) or `"18pt"` (fixed points) |
+| `spaceBefore` | string | Space before paragraph (e.g. `"12pt"`) |
+| `spaceAfter` | string | Space after paragraph (e.g. `"6pt"`) |
 
 > **Note:** When shape-level effects (`shadow`, `glow`, `reflection`, `softEdge`) are empty (e.g., for `fill=none` shapes), get reads text-level effects as a fallback.
 
@@ -95,7 +95,7 @@ officecli get slides.pptx /slide[1]/shape[1]
   color: #FFFFFF
   align: center
   valign: middle
-  shadow: 000000
+  shadow: #000000
 ```
 
 ## Placeholder
@@ -137,4 +137,4 @@ officecli get slides.pptx /slide[1]/placeholder[0]
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

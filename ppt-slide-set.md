@@ -48,6 +48,10 @@ Morph: `morph` (byObject), `morph-byWord`, `morph-byChar`
 
 > **Note:** Morph transitions auto-prefix shape names with `!!` to enable morph matching between slides.
 
+> **Office 2010+ transitions:** `vortex`, `switch`, `flip`, `ripple`, `glitter`, `prism`, `flash`, and `honeycomb` are wrapped in `mc:AlternateContent` for compatibility with older PowerPoint versions.
+
+> **`switch` / `flip` directions:** These transitions accept `left` or `right` direction (e.g. `transition=switch-left`, `transition=flip-right`).
+
 Directions: `left`, `right`, `up`, `down`, `in`, `out`, `horizontal`, `vertical`
 
 Speed: `slow`, `medium`, `fast`, or milliseconds
@@ -74,6 +78,12 @@ officecli set slides.pptx /slide[2] --prop transition=morph
 officecli set slides.pptx /slide[2] --prop transition=morph-byWord
 officecli set slides.pptx /slide[2] --prop transition=morph-byChar
 
+# Set switch transition with direction
+officecli set slides.pptx /slide[1] --prop transition=switch-left
+
+# Set morph with advance timing
+officecli set slides.pptx /slide[2] --prop transition=morph --prop advanceTime=3000 --prop advanceClick=true
+
 # Set auto-advance
 officecli set slides.pptx /slide[1] --prop advanceTime=5000 --prop advanceClick=true
 
@@ -88,4 +98,4 @@ officecli set slides.pptx /slide[1] --prop distribute=horizontal --prop targets=
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

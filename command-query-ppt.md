@@ -28,13 +28,22 @@ Query selectors for PowerPoint documents.
 | `title` | shapes | Is title shape (bool) |
 | `alt` | pictures | Has alt text (bool) |
 
-## Generic Attribute Filtering
+## Filter Operators
 
-| Syntax | Description |
-|--------|-------------|
-| `[key=value]` | Attribute equals value |
-| `[key!=value]` | Attribute not equal (`\!=` accepted for zsh compatibility) |
-| `[key~=value]` | Attribute contains value |
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `=` | Exact match | `[style=Heading1]` |
+| `!=` | Not equal | `[font!=Arial]` |
+| `~=` | Contains text | `[text~=quarterly]` |
+| `>=` | Greater or equal (numeric) | `[size>=24pt]` |
+| `<=` | Less or equal (numeric) | `[size<=12pt]` |
+
+Notes:
+- Can combine: `shape[fill=FF0000][size>=24pt]`
+- Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
+- Dimension-aware: compares `2cm` vs `1in` correctly
+- Special keys `text` and `type` match node content and type
+- `\!=` accepted for zsh compatibility
 
 ## Pseudo-Selectors
 
@@ -84,6 +93,12 @@ officecli query slides.pptx "group"
 # Generic attribute filtering
 officecli query slides.pptx 'shape[fill=#4472C4]'
 officecli query slides.pptx 'shape[name~=Title]'
+
+# Shapes wider than 10cm
+officecli query slides.pptx "shape[width>=10cm]"
+
+# Shapes containing "Summary" in text
+officecli query slides.pptx "shape[text~=Summary]"
 ```
 
 ## See Also
@@ -92,4 +107,4 @@ officecli query slides.pptx 'shape[name~=Title]'
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

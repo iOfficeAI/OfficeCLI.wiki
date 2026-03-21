@@ -17,10 +17,10 @@ Get cell values, formatting, and row/column properties.
 | `font.italic` / `italic` | boolean | Italic text |
 | `font.strike` | boolean | Strikethrough text |
 | `font.underline` | string | Underline style |
-| `font.color` | string | Font color (hex RGB) |
+| `font.color` | string | Font color (`#RRGGBB`) |
 | `font.size` | string | Font size with pt suffix (e.g., `"12pt"`) |
 | `font.name` | string | Font family name |
-| `fill` | string | Background fill color (hex RGB), or gradient as `"gradient;C1;C2;deg"` |
+| `fill` | string | Background fill color (`#RRGGBB`), or gradient as `"gradient;#C1;#C2;deg"` |
 | `border.left` | string | Left border style |
 | `border.right` | string | Right border style |
 | `border.top` | string | Top border style |
@@ -70,7 +70,7 @@ officecli get data.xlsx /Sheet1/A1
   font.bold: true
   font.size: 12pt
   font.name: Calibri
-  font.color: 333333
+  font.color: #333333
 ```
 
 ```bash
@@ -102,4 +102,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

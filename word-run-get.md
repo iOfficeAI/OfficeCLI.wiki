@@ -30,6 +30,11 @@ Returned attributes when getting a run element within a paragraph.
 | `subscript` | boolean | Subscript vertical alignment |
 | `shading` | string | Shading fill color. Alias: `shd` |
 | `link` | string | Hyperlink URL |
+| `textOutline` | string | Text outline (e.g. `"0.5pt;#FF0000"`) |
+| `textFill` | string | Text fill: `"#C1;#C2;ANGLE"`, `"radial:#C1;#C2"`, or `"#COLOR"` |
+| `w14shadow` | string | Text shadow color (e.g. `"#000000"`) |
+| `w14glow` | string | Text glow (e.g. `"#4472C4;6"`) |
+| `w14reflection` | string | Text reflection style: `tight`, `half`, `full` |
 
 ## Example
 
@@ -42,9 +47,9 @@ officecli get report.docx /body/p[1]/r[1]
   font: Calibri
   size: 56
   bold: true
-  color: 1F3864
+  color: #1F3864
   underline: single
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

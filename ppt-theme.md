@@ -14,18 +14,18 @@ Access and modify the presentation theme colors and fonts.
 | Key | Type | Description |
 |-----|------|-------------|
 | `name` | string | Theme name |
-| `dk1` | string | Dark 1 color (hex) |
-| `dk2` | string | Dark 2 color (hex) |
-| `lt1` | string | Light 1 color (hex) |
-| `lt2` | string | Light 2 color (hex) |
-| `accent1` | string | Accent 1 color (hex) |
-| `accent2` | string | Accent 2 color (hex) |
-| `accent3` | string | Accent 3 color (hex) |
-| `accent4` | string | Accent 4 color (hex) |
-| `accent5` | string | Accent 5 color (hex) |
-| `accent6` | string | Accent 6 color (hex) |
-| `hyperlink` | string | Hyperlink color (hex) |
-| `followedhyperlink` | string | Followed hyperlink color (hex) |
+| `dk1` | string | Dark 1 color (`#RRGGBB`) |
+| `dk2` | string | Dark 2 color (`#RRGGBB`) |
+| `lt1` | string | Light 1 color (`#RRGGBB`) |
+| `lt2` | string | Light 2 color (`#RRGGBB`) |
+| `accent1` | string | Accent 1 color (`#RRGGBB`) |
+| `accent2` | string | Accent 2 color (`#RRGGBB`) |
+| `accent3` | string | Accent 3 color (`#RRGGBB`) |
+| `accent4` | string | Accent 4 color (`#RRGGBB`) |
+| `accent5` | string | Accent 5 color (`#RRGGBB`) |
+| `accent6` | string | Accent 6 color (`#RRGGBB`) |
+| `hyperlink` | string | Hyperlink color (`#RRGGBB`) |
+| `followedhyperlink` | string | Followed hyperlink color (`#RRGGBB`) |
 | `headingFont` | string | Heading font family |
 | `bodyFont` | string | Body font family |
 
@@ -63,4 +63,4 @@ officecli set pres.pptx /theme --prop hyperlink=0563C1
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

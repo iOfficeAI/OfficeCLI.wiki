@@ -93,7 +93,7 @@ Example: `--prop width=2.54cm` is equivalent to `--prop width=914400`
 Word document properties like indents, margins, and spacing use twips (1/20th of a point). 1 inch = 1440 twips.
 
 ### Color Values
-- Hex RGB without `#` prefix: `FF0000` (red), `00FF00` (green)
+- Hex RGB: `#FF0000` (red), `#00FF00` (green)
 - Theme colors (PowerPoint): `accent1`-`accent6`, `dk1`, `dk2`, `lt1`, `lt2`, `tx1`, `tx2`, `bg1`, `bg2`, `hlink`, `folhlink`
 - Named colors (Word highlight): `yellow`, `green`, `cyan`, `magenta`, `blue`, `red`, `darkBlue`, `darkCyan`, `darkGreen`, `darkMagenta`, `darkRed`, `darkYellow`, `darkGray`, `lightGray`, `black`
 
@@ -111,6 +111,43 @@ The `set` and `add` commands use `--prop key=value` pairs. Property keys are **c
 
 See format-specific references: [Word](word-reference), [Excel](excel-reference), [PowerPoint](powerpoint-reference).
 
+## Color Format
+
+### Output
+
+All hex color values now include the `#` prefix: `#FF0000` (was `FF0000`).
+
+- Gradient format: `gradient;#C1;#C2;angle` or `linear;#C1;#C2;angle`
+- Scheme colors (`accent1`) and special values (`none`, `auto`) are unchanged
+
+### Input
+
+Colors accept multiple formats:
+
+- **Hex**: `FF0000`, `#FF0000`, `F00` (3-char shorthand)
+- **Named colors**: `red`, `green`, `blue`, `white`, `black`, `yellow`, `cyan`, `magenta`, `orange`, `purple`, `pink`, `brown`, `gray`/`grey`, `silver`, `gold`, `navy`, `teal`, `maroon`, `olive`, `lime`, `coral`, `salmon`, `tomato`, `crimson`, `indigo`, `violet`, `turquoise`, `tan`, `khaki`, `beige`, `ivory`, `lavender`, `plum`, `orchid`, `chocolate`, `sienna`, `peru`, `wheat`, `linen`, `skyblue`, `steelblue`, `slategray`, `darkred`, `darkgreen`, `darkblue`, `darkcyan`, `darkmagenta`, `darkorange`, `darkviolet`, `deeppink`, `deepskyblue`, `lightgray`, `lightgreen`, `lightblue`, `lightyellow`, `lightpink`, `lightcoral`, `darkgray`, `dimgray`
+- **RGB function**: `rgb(255,0,0)` (components 0-255)
+
+### Selector Matching
+
+`#FF0000` matches `FF0000` (prefix is normalized for comparison).
+
+## Spacing Format
+
+### Output
+
+All spacing values include a unit suffix:
+
+- `spaceBefore` / `spaceAfter`: `12pt` (was raw internal values)
+- `lineSpacing`: `1.5x` (multiplier) or `18pt` (fixed)
+
+### Input
+
+Accepts unit-qualified strings:
+
+- `spaceBefore` / `spaceAfter`: `12pt`, `0.5cm`, `0.5in`, bare number (backward compatible)
+- `lineSpacing`: `1.5x` (multiplier), `150%` (= 1.5x), `18pt` (fixed), `0.5cm` / `0.5in` (fixed), bare number (backward compatible)
+
 ## Format-Specific Help
 
 OfficeCLI provides built-in help for each format:
@@ -122,4 +159,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

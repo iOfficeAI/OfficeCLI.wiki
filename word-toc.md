@@ -15,4 +15,4 @@ officecli set report.docx /toc[1] --prop levels=1-4 --prop hyperlinks=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

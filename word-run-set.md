@@ -32,6 +32,13 @@ Modify run character formatting, text content, and inline features.
 | `alt` | text | Alt text (for embedded images) |
 | `width`, `height` | EMU | Image size (embedded images) |
 | `path`/`src` | file path | Replace image file (for runs containing images) |
+| `textOutline` | `"WIDTHpt;COLOR"` (e.g. `"0.5pt;FF0000"`), `none` | Text outline (Word 2010+) |
+| `textFill` | `"C1;C2[;ANGLE]"` (linear gradient), `"radial:C1;C2"`, or solid `COLOR` | Text fill gradient (Word 2010+) |
+| `w14shadow` | `"COLOR[;BLUR[;ANGLE[;DIST[;OPACITY]]]]"`, `none` | Text shadow (Word 2010+) |
+| `w14glow` | `"COLOR[;RADIUS[;OPACITY]]"`, `none` | Text glow (Word 2010+) |
+| `w14reflection` | `tight`, `half`/`true`, `full`, `none` | Text reflection (Word 2010+) |
+
+> **w14 Text Effects:** Separator is `;` (preferred) or `-` (legacy fallback). Use `none` or `false` to remove an effect.
 
 ## Examples
 
@@ -44,7 +51,19 @@ officecli set report.docx /body/p[1]/r[1] --prop link=https://example.com
 
 # Replace an embedded image
 officecli set report.docx /body/p[3]/r[1] --prop path=new-logo.png
+
+# Add text outline
+officecli set report.docx /body/p[1]/r[1] --prop textOutline="0.5pt;FF0000"
+
+# Add text gradient fill
+officecli set report.docx /body/p[1]/r[1] --prop textFill="FF0000;0000FF;90"
+
+# Add text glow
+officecli set report.docx /body/p[1]/r[1] --prop w14glow="4472C4;6;50"
+
+# Remove text effects
+officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shadow=none
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

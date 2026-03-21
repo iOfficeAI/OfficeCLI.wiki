@@ -30,10 +30,20 @@ Query selectors for Excel documents.
 
 ## Filter Operators
 
-| Operator | Description |
-|----------|-------------|
-| `=` | Equals |
-| `!=` | Not equals (also `\!=` for zsh compatibility) |
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `=` | Exact match | `[style=Heading1]` |
+| `!=` | Not equal | `[font!=Arial]` |
+| `~=` | Contains text | `[text~=quarterly]` |
+| `>=` | Greater or equal (numeric) | `[size>=24pt]` |
+| `<=` | Less or equal (numeric) | `[size<=12pt]` |
+
+Notes:
+- Can combine: `cell[font.bold=true][font.size>=14pt]`
+- Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
+- Dimension-aware: compares `2cm` vs `1in` correctly
+- Special keys `text` and `type` match node content and type
+- `\!=` accepted for zsh compatibility
 
 ## Pseudo-Selectors
 
@@ -93,6 +103,12 @@ officecli query data.xlsx "cell[numberformat=0.00]"
 
 # Not-equal filter
 officecli query data.xlsx "cell[type!=String]"
+
+# Cells with font size >= 14pt
+officecli query data.xlsx "cell[font.size>=14pt]"
+
+# Cells with gradient fill
+officecli query data.xlsx "cell[fill~=gradient]"
 ```
 
 ## See Also
@@ -101,4 +117,4 @@ officecli query data.xlsx "cell[type!=String]"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

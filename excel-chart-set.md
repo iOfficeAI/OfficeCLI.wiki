@@ -73,4 +73,4 @@ officecli set data.xlsx /Sheet1/chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

@@ -10,9 +10,9 @@ Returned attributes when getting a paragraph element.
 |-----|------|-------------|
 | `style` | string | Paragraph style name |
 | `alignment` | string | Alignment (`left`, `center`, `right`, `both`). Alias: `align` |
-| `spaceBefore` | integer | Space before paragraph (twips) |
-| `spaceAfter` | integer | Space after paragraph (twips) |
-| `lineSpacing` | integer | Line spacing value |
+| `spaceBefore` | string | Space before paragraph (e.g. `"12pt"`) |
+| `spaceAfter` | string | Space after paragraph (e.g. `"12pt"`) |
+| `lineSpacing` | string | Line spacing: `"1.5x"` (auto/multiplier) or `"18pt"` (exact/atLeast) |
 | `firstlineindent` | integer | First line indent (twips) |
 | `leftindent` | integer | Left indent (twips) |
 | `rightindent` | integer | Right indent (twips) |
@@ -37,7 +37,7 @@ Returned attributes when getting a paragraph element.
 | `size` | string | First-run font size (with `pt` suffix, e.g. `12pt`) |
 | `bold` | boolean | First-run bold formatting |
 | `italic` | boolean | First-run italic formatting |
-| `color` | string | First-run font color (hex) |
+| `color` | string | First-run font color (hex, e.g. `#FF0000`) |
 | `underline` | string | First-run underline style |
 | `strike` | boolean | First-run strikethrough |
 
@@ -55,13 +55,13 @@ officecli get report.docx /body/p[1]
 /body/p[1] (Paragraph) (2 children)
   style: Heading1
   alignment: center
-  spaceAfter: 240
+  spaceAfter: 12pt
   keepNext: true
   keepLines: true
   font: Calibri Light
   size: 16pt
   bold: true
-  color: 1F3864
+  color: #1F3864
 ```
 
 ```bash
@@ -80,4 +80,4 @@ officecli get report.docx /body/p[5]
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

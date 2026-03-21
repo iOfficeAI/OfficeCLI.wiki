@@ -30,6 +30,23 @@ Query selectors for Word documents.
 | `numLevel` / `ilvl` | Numbering level |
 | `listStyle` | List style |
 
+## Filter Operators
+
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `=` | Exact match | `[style=Heading1]` |
+| `!=` | Not equal | `[font!=Arial]` |
+| `~=` | Contains text | `[text~=quarterly]` |
+| `>=` | Greater or equal (numeric) | `[size>=24pt]` |
+| `<=` | Less or equal (numeric) | `[size<=12pt]` |
+
+Notes:
+- Can combine: `paragraph[style=Heading1][size>=14pt]`
+- Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
+- Dimension-aware: compares `2cm` vs `1in` correctly
+- Special keys `text` and `type` match node content and type
+- `\!=` accepted for zsh compatibility
+
 ## Field Attributes
 
 | Attribute | Description |
@@ -95,6 +112,12 @@ officecli query report.docx "sdt"
 
 # Fields containing specific instruction text
 officecli query report.docx 'field:contains("DATE")'
+
+# Paragraphs with font size >= 14pt
+officecli query report.docx "paragraph[size>=14pt]"
+
+# Runs with color containing "dark"
+officecli query report.docx "run[color~=dark]"
 ```
 
 ## See Also
@@ -103,4 +126,4 @@ officecli query report.docx 'field:contains("DATE")'
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

@@ -29,10 +29,20 @@ Searches the document for elements matching a CSS-like selector expression. Retu
 
 ### Attribute Filters
 
-| Syntax | Description |
-|--------|-------------|
-| `[attr=value]` | Attribute equals value |
-| `[attr!=value]` | Attribute not equal to value |
+| Operator | Meaning | Example |
+|----------|---------|---------|
+| `=` | Exact match | `[style=Heading1]` |
+| `!=` | Not equal | `[font!=Arial]` |
+| `~=` | Contains text | `[text~=quarterly]` |
+| `>=` | Greater or equal (numeric) | `[size>=24pt]` |
+| `<=` | Less or equal (numeric) | `[size<=12pt]` |
+
+Notes:
+- Can combine: `shape[fill=FF0000][size>=24pt]`
+- Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
+- Dimension-aware: compares `2cm` vs `1in` correctly
+- Special keys `text` and `type` match node content and type
+- `\!=` accepted for zsh compatibility
 
 ### Child Selector
 
@@ -129,4 +139,4 @@ Each element in the `Results` array is a DocumentNode with the same fields as de
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*

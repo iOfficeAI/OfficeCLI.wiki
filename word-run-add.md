@@ -24,6 +24,11 @@ Add an inline text segment with character formatting to a paragraph.
 | `imprint` | - | Imprint (bool) |
 | `noproof` | - | No spell check (bool) |
 | `rtl` | - | Right-to-left (bool) |
+| `textOutline` | - | Text outline: `"WIDTHpt;COLOR"`, `none` (Word 2010+) |
+| `textFill` | - | Text fill gradient: `"C1;C2[;ANGLE]"`, `"radial:C1;C2"`, or solid `COLOR` (Word 2010+) |
+| `w14shadow` | - | Text shadow: `"COLOR[;BLUR[;ANGLE[;DIST[;OPACITY]]]]"`, `none` (Word 2010+) |
+| `w14glow` | - | Text glow: `"COLOR[;RADIUS[;OPACITY]]"`, `none` (Word 2010+) |
+| `w14reflection` | - | Text reflection: `tight`, `half`, `full`, `none` (Word 2010+) |
 
 ## Examples
 
@@ -36,4 +41,4 @@ officecli add report.docx /body/p[1] --type run --prop text="2" --prop superscri
 ```
 
 ---
-*Based on OfficeCLI v1.0.10*
+*Based on OfficeCLI v1.0.11*
