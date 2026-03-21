@@ -48,4 +48,4 @@ officecli add report.docx /body --type paragraph --prop text="Notice" --prop ali
 ```
 
 ---
-*Based on OfficeCLI v1.0.12*
+*Based on OfficeCLI v1.0.13*

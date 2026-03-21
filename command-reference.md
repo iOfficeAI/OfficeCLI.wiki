@@ -45,6 +45,10 @@ officecli pptx set shape.fill
 
 Replace `pptx` with `docx` or `xlsx`. Commands: `view`, `get`, `query`, `set`, `add`, `raw`.
 
+## Auto-Update
+
+OfficeCLI performs a daily background version check (at most once per 24 hours). If a newer version is available, a notification is displayed after command output. The check is non-blocking and does not affect command execution. Update info is cached locally.
+
 ## Global Options
 
 | Option | Type | Default | Description |
@@ -176,4 +180,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.12*
+*Based on OfficeCLI v1.0.13*
