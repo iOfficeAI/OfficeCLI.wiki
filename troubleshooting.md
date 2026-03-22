@@ -14,9 +14,9 @@ Common errors and solutions for OfficeCLI.
 **Cause:** The specified path doesn't exist in the document.
 **Solution:** Use `officecli get file /path --depth 2` to explore available children. Remember that indices are 1-based (e.g., `/Sheet1/row[1]` is the first row).
 
-### "Unsupported property: {key}"
+### "Unsupported property: {key} (valid props: ...)"
 **Cause:** The property is not supported for this element type.
-**Solution:** Check the element's `-set` or `-add` page for supported properties. Note that property keys are case-insensitive.
+**Solution:** The error message now includes a list of valid properties for the element. Use the suggested property names directly. Property keys are case-insensitive. For the full property reference, check the element's `-set` or `-add` wiki page.
 
 ### "Either --type or --from must be specified"
 **Cause:** The `add` command requires a `--type` flag to know what kind of element to create.
@@ -89,4 +89,4 @@ Common errors and solutions for OfficeCLI.
 - Dimensions accept unit suffixes: `2cm`, `1in`, `12pt`
 
 ---
-*Based on OfficeCLI v1.0.15*
+*Based on OfficeCLI v1.0.16*

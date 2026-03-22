@@ -37,4 +37,4 @@ officecli add slides.pptx /slide[1] --type picture --prop path=photo.jpg --prop 
 ```
 
 ---
-*Based on OfficeCLI v1.0.15*
+*Based on OfficeCLI v1.0.16*

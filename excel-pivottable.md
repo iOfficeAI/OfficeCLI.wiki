@@ -36,4 +36,4 @@ officecli remove data.xlsx /Sheet1/pivottable[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.15*
+*Based on OfficeCLI v1.0.16*

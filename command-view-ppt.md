@@ -93,7 +93,7 @@ Format Issues ({count}):
 
 ## html
 
-Renders slides as an HTML preview and opens in the default browser. Supports shapes, text, images, tables, custom geometry, 3D effects, gradients, and slide navigation.
+Renders slides as an HTML preview and opens in the default browser. Supports shapes, text, images, tables, charts (inline SVG with 3D rendering), custom geometry, 3D effects, gradients, and slide navigation.
 
 **Behavior:**
 - Without `--json`: writes HTML to a temp file and opens it in the browser. Outputs the file path to stdout.
@@ -135,4 +135,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.15*
+*Based on OfficeCLI v1.0.16*
