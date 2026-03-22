@@ -129,4 +129,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

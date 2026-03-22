@@ -32,6 +32,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [swap](command-swap) | Swap two elements' positions |
 | [validate](command-validate) | Validate against OpenXML schema |
 | [batch](command-batch) | Execute multiple commands atomically |
+| [watch / unwatch](command-watch) | Live HTML preview with auto-refresh (PPT) |
 
 ### Guides
 
@@ -43,4 +44,4 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 - [Version](version) - Wiki version and source mapping ([JSON](version.json))
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

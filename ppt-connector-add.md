@@ -8,14 +8,15 @@ Add connector lines between shapes or as standalone lines on a slide.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `x`, `y` | `2000000`, `3000000` | Start position (EMU; ~5.6cm, ~8.3cm) |
+| `x` / `left`, `y` / `top` | `2000000`, `3000000` | Start position (EMU; ~5.6cm, ~8.3cm) |
 | `width`, `height` | `4000000`, `0` | Extent in EMU (~11.1cm, 0) |
 | `name` | `Connector {N}` | Connector name |
 | `preset` | `straight` | `straight`, `elbow`, `curve` |
-| `line` | `000000` | Line color |
-| `lineWidth` | `1pt` | Line width |
-| `lineColor` / `linecolor` | - | Line color (hex RGB) |
+| `line` / `color` / `line.color` | `000000` | Line color |
+| `lineWidth` / `line.width` | `1pt` | Line width |
 | `lineDash` / `linedash` | `solid` | Line dash style |
+| `headEnd` / `headend` | - | Arrow head: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
+| `tailEnd` / `tailend` | - | Arrow tail: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `rotation` | `0` | Rotation (degrees) |
 | `startShape` | - | Connected start shape ID |
 | `endShape` | - | Connected end shape ID |
@@ -46,7 +47,13 @@ officecli add slides.pptx /slide[1] --type connector --prop preset=curve --prop 
 
 # Connector with dash style and color
 officecli add slides.pptx /slide[1] --type connector --prop x=2cm --prop y=5cm --prop width=10cm --prop height=0 --prop lineColor=4472C4 --prop lineDash=dash --prop rotation=45
+
+# Arrow connector (head and tail)
+officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=3cm --prop width=8cm --prop height=0 --prop tailEnd=triangle
+
+# Double arrow
+officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=5cm --prop width=8cm --prop height=0 --prop headEnd=triangle --prop tailEnd=triangle
 ```
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

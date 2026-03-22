@@ -111,7 +111,9 @@ officecli view slides.pptx html --start 1 --end 3
 officecli view slides.pptx html --json
 ```
 
-**Note:** HTML preview is only available for `.pptx` files.
+**Note:** HTML preview is only available for `.pptx` files. Equations are rendered using KaTeX.
+
+For a **live preview** that auto-refreshes on every change, use the [`watch`](command-watch) command instead.
 
 ## Examples
 
@@ -133,4 +135,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

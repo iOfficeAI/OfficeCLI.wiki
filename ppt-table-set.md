@@ -62,14 +62,22 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop height=1cm
 | `border.tr2bl` | color and width | Diagonal border (top-right to bottom-left) |
 | `hmerge` | bool | Horizontal merge continuation |
 | `vmerge` | bool | Vertical merge continuation |
+| `merge.right` | integer | Merge this cell with N cells to the right (sets gridSpan + hMerge on neighbors) |
+| `merge.down` | integer | Merge this cell with N cells below (sets rowSpan + vMerge on neighbors) |
 
 ```bash
 # Style header cell
 officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop text="Header" --prop bold=true --prop fill=4472C4 --prop color=FFFFFF --prop align=center
 
-# Merge cells horizontally
+# Merge cells horizontally (the easy way)
+officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop merge.right=2
+
+# Merge cells vertically
+officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop merge.down=3
+
+# Manual merge (low-level)
 officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

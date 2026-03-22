@@ -34,4 +34,4 @@ officecli add pres.pptx /slide[1] --type slidezoom --prop target=5 --prop return
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

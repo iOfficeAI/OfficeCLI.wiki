@@ -107,4 +107,4 @@ officecli query slides.pptx "shape[text~=Summary]"
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

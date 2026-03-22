@@ -62,4 +62,4 @@ officecli get slides.pptx /slide[1]/shape[1] --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

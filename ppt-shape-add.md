@@ -10,7 +10,7 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 |----------|---------|-------------|
 | `text` | (empty) | Text content (supports `\n` for line breaks) |
 | `name` | `TextBox {N}` | Shape name |
-| `x`, `y` | - | Position (EMU or units: `cm`, `in`, `pt`, `px`) |
+| `x` / `left`, `y` / `top` | - | Position (EMU or units: `cm`, `in`, `pt`, `px`) |
 | `width`, `height` | - | Size (EMU or units) |
 | `font` | `Calibri` | Font family |
 | `size` | `11` | Font size (pt) |
@@ -24,8 +24,8 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `reflection` | `false` | Text reflection |
 | `fill` | - | Shape fill (hex) or `none` |
 | `gradient` | - | Gradient fill (see Gradient Format below) |
-| `line` | - | Border color |
-| `lineWidth` | - | Border width |
+| `line` / `border` / `border.color` | - | Border color |
+| `lineWidth` / `border.width` | - | Border width |
 | `lineDash` | - | `solid`, `sysDot`, `sysDash`, `dash`, `dashDot`, `lgDash`, `lgDashDot`, `lgDashDotDot`, `dot`, `sysDashDot`, `sysDashDotDot` |
 | `preset` | `rect` | Shape geometry |
 | `align` | - | `left`, `center`, `right`, `justify` |
@@ -125,4 +125,4 @@ officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nIt
 ```
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

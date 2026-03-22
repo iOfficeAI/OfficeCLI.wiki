@@ -117,4 +117,4 @@ officecli query data.xlsx "cell[fill~=gradient]"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*

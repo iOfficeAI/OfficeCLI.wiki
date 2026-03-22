@@ -13,8 +13,9 @@ Insert images on a slide with positioning and alt text.
 | `alt` | filename | Alt text for accessibility |
 | `width` | `6in` | Width (EMU or units) |
 | `height` | `4in` | Height (EMU or units) |
-| `x` | centered | Left position (EMU or units) |
-| `y` | centered | Top position (EMU or units) |
+| `x` / `left` | centered | Left position (EMU or units) |
+| `y` / `top` | centered | Top position (EMU or units) |
+| `geometry` / `shape` | `rect` | Clip shape geometry (e.g., `roundRect`, `ellipse`, `heart`) |
 
 ## Examples
 
@@ -27,7 +28,13 @@ officecli add slides.pptx /slide[1] --type picture --prop path=logo.png --prop x
 
 # Add named picture
 officecli add slides.pptx /slide[1] --type picture --prop path=/tmp/chart.png --prop name="Chart Screenshot" --prop x=2cm --prop y=4cm --prop width=20cm --prop height=12cm
+
+# Add picture clipped to a circle
+officecli add slides.pptx /slide[1] --type picture --prop path=avatar.jpg --prop geometry=ellipse --prop width=5cm --prop height=5cm
+
+# Add picture clipped to rounded rectangle
+officecli add slides.pptx /slide[1] --type picture --prop path=photo.jpg --prop shape=roundRect --prop width=10cm --prop height=8cm
 ```
 
 ---
-*Based on OfficeCLI v1.0.14*
+*Based on OfficeCLI v1.0.15*
