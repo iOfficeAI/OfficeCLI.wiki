@@ -8,7 +8,7 @@ Insert images on a slide with positioning and alt text.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `path` | **(required)** | Image file path |
+| `path` | **(required)** | Image source: local file path, `data:image/png;base64,...` data URI, or `https://...` HTTP URL |
 | `name` | `Picture {N}` | Picture name |
 | `alt` | filename | Alt text for accessibility |
 | `width` | `6in` | Width (EMU or units) |
@@ -34,7 +34,15 @@ officecli add slides.pptx /slide[1] --type picture --prop path=avatar.jpg --prop
 
 # Add picture clipped to rounded rectangle
 officecli add slides.pptx /slide[1] --type picture --prop path=photo.jpg --prop shape=roundRect --prop width=10cm --prop height=8cm
+
+# Add picture from base64 data URI
+officecli add slides.pptx /slide[1] --type picture --prop "path=data:image/png;base64,iVBORw0KGgo..." --prop width=10cm --prop height=8cm
+
+# Add picture from HTTP URL
+officecli add slides.pptx /slide[1] --type picture --prop path=https://example.com/logo.png --prop width=5cm --prop height=5cm
 ```
 
+> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
+
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

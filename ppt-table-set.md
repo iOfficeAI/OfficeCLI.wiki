@@ -28,9 +28,13 @@ officecli set slides.pptx /slide[1]/table[1] --prop style=medium2 --prop width=2
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `height` | EMU or units | Row height |
+| `c1`, `c2`, `c3`, ... | text | Set text of cell by 1-based index |
 
 ```bash
 officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop height=1cm
+
+# Set cell text using c1/c2/c3 shorthand
+officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop c1="Name" --prop c2="Value" --prop c3="Description"
 ```
 
 ## Cell Properties
@@ -80,4 +84,4 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

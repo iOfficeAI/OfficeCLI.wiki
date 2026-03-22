@@ -4,9 +4,9 @@ This wiki was generated based on OfficeCLI source code.
 
 ## Current Version
 
-- **Version:** v1.0.16
-- **Commit:** 051503d
-- **Date:** 2026-03-22
+- **Version:** v1.0.17
+- **Commit:** a68beca
+- **Date:** 2026-03-23
 
 ## Source File → Wiki Page Mapping
 
@@ -83,7 +83,7 @@ When updating the wiki after a new release, use this mapping to determine which 
 
 ```bash
 # 1. Check what changed between versions
-git diff v1.0.16..v1.0.16 --name-only -- src/
+git diff v1.0.17..v1.0.17 --name-only -- src/
 
 # 2. Look up affected wiki pages in this mapping
 

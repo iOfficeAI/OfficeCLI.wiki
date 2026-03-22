@@ -24,4 +24,4 @@ officecli add data.xlsx /Sheet1 --type table --prop ref=A1:C5 --prop name="Summa
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

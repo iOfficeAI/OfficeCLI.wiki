@@ -71,4 +71,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

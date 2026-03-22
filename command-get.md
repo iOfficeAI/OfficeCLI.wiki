@@ -55,11 +55,13 @@ Example:
 
 ### JSON Output (`--json`)
 
-With `--json`, the output is a single DocumentNode object serialized as JSON. Children are nested recursively up to the requested `--depth`.
+With `--json`, the output is wrapped in a standard envelope:
 
 ```json
 {
-  "Path": "/body/p[1]",
+  "success": true,
+  "data": {
+    "Path": "/body/p[1]",
   "Type": "Paragraph",
   "Text": "paragraph text",
   "Preview": null,
@@ -85,8 +87,11 @@ With `--json`, the output is a single DocumentNode object serialized as JSON. Ch
       "Children": []
     }
   ]
+  }
 }
 ```
+
+On error, the envelope returns `"success": false` with structured error details (see [JSON Error Envelope](command-reference)).
 
 ### DocumentNode Fields
 
@@ -130,4 +135,4 @@ For each node:
 - [set](command-set) - Modify element properties
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

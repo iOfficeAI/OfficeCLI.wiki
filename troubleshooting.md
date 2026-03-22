@@ -81,12 +81,15 @@ Common errors and solutions for OfficeCLI.
 ## Tips
 
 - Always `get` before `set` to verify the path exists
-- Use `--json` for programmatic parsing
+- Use `--json` for programmatic parsing — all commands return a `{ "success": true/false, ... }` envelope
+- On error with `--json`, check `error.code` and `error.suggestion` for machine-readable details
 - Use batch mode for multiple changes (atomic, faster)
 - Use resident mode for interactive workflows
 - Path indices are 1-based, `--index` parameter is 0-based
 - Colors are hex without `#`: `FF0000` not `#FF0000`
 - Dimensions accept unit suffixes: `2cm`, `1in`, `12pt`
+- Image `path`/`src` accepts local files, `data:image/...;base64,...` data URIs, or `https://...` URLs
+- Use `officecli mcp <target>` to register as MCP server in AI clients
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

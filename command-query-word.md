@@ -34,6 +34,7 @@ Query selectors for Word documents.
 
 | Operator | Meaning | Example |
 |----------|---------|---------|
+| `[attr]` | Exists (present and non-empty) | `[numId]` |
 | `=` | Exact match | `[style=Heading1]` |
 | `!=` | Not equal | `[font!=Arial]` |
 | `~=` | Contains text | `[text~=quarterly]` |
@@ -46,6 +47,7 @@ Notes:
 - Dimension-aware: compares `2cm` vs `1in` correctly
 - Special keys `text` and `type` match node content and type
 - `\!=` accepted for zsh compatibility
+- Malformed selectors (unclosed brackets, empty `[]`, invalid operators) now throw an error with suggestions instead of silently returning empty results
 
 ## Field Attributes
 
@@ -118,6 +120,9 @@ officecli query report.docx "paragraph[size>=14pt]"
 
 # Runs with color containing "dark"
 officecli query report.docx "run[color~=dark]"
+
+# Paragraphs that have a numbering ID (i.e., are in a list)
+officecli query report.docx "paragraph[numid]"
 ```
 
 ## See Also
@@ -126,4 +131,4 @@ officecli query report.docx "run[color~=dark]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

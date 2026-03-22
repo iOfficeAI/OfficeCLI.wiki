@@ -29,6 +29,36 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
 | [watch](command-watch) | Live HTML preview with auto-refresh (PPT) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
+| [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
+
+## JSON Envelope (`--json`)
+
+All commands with `--json` return a unified envelope format:
+
+**Success:**
+```json
+{ "success": true, "data": { ... }, "warnings": [...] }
+```
+
+**Success (text result):**
+```json
+{ "success": true, "message": "Updated /slide[1]/shape[1]: bold=true" }
+```
+
+**Error:**
+```json
+{
+  "success": false,
+  "error": {
+    "error": "Slide 50 not found (total: 8)",
+    "code": "not_found",
+    "suggestion": "Valid Slide index range: 1-8",
+    "validValues": null
+  }
+}
+```
+
+**Error codes:** `not_found`, `invalid_value`, `unsupported_property`, `invalid_path`, `unsupported_type`, `missing_property`, `file_not_found`, `file_locked`, `invalid_selector`
 
 ## CLI Configuration
 
@@ -189,4 +219,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

@@ -54,16 +54,21 @@ These modes output the raw content as a plain text string. The exact layout depe
 
 #### JSON Output (`--json`)
 
-With `--json`, the content is wrapped in a JSON object:
+With `--json`, output is wrapped in a standard envelope. `stats`, `outline`, and `text` modes return **structured data** instead of plain text:
+
+- **`text --json`**: Array of slides/sheets/paragraphs with text arrays
+- **`outline --json`**: Array of structural objects (slide titles, shape counts, etc.)
+- **`stats --json`**: Object with numeric fields (counts, distributions)
+- **`annotated --json`**: Plain text in `Content` field (legacy format)
 
 ```json
 {
-  "View": "text",
-  "Content": "Line 1\nLine 2\nLine 3..."
+  "success": true,
+  "data": { ... }
 }
 ```
 
-The `View` field indicates the mode used, and `Content` contains the full rendered text as a single string.
+For `annotated` mode, data is a `ViewResult` object: `{ "View": "annotated", "Content": "..." }`.
 
 ### Issues Mode
 
@@ -103,12 +108,14 @@ Format Issues (2):
 
 #### Issues JSON Output (`--json`)
 
-With `--json`, issues are returned as a structured object with a count and an array of issue details.
+With `--json`, issues are wrapped in the standard envelope:
 
 ```json
 {
-  "Count": 3,
-  "Issues": [
+  "success": true,
+  "data": {
+    "Count": 3,
+    "Issues": [
     {
       "Id": "S1",
       "Type": "Structure",
@@ -127,7 +134,8 @@ With `--json`, issues are returned as a structured object with a count and an ar
       "Context": "This text uses 13pt",
       "Suggestion": "Use standard font size (11pt or 12pt)"
     }
-  ]
+    ]
+  }
 }
 ```
 
@@ -156,4 +164,4 @@ With `--json`, issues are returned as a structured object with a count and an ar
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

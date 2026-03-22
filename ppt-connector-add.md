@@ -56,4 +56,4 @@ officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=5cm -
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

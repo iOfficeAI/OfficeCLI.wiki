@@ -32,6 +32,7 @@ Query selectors for PowerPoint documents.
 
 | Operator | Meaning | Example |
 |----------|---------|---------|
+| `[attr]` | Exists (present and non-empty) | `[link]` |
 | `=` | Exact match | `[style=Heading1]` |
 | `!=` | Not equal | `[font!=Arial]` |
 | `~=` | Contains text | `[text~=quarterly]` |
@@ -44,6 +45,7 @@ Notes:
 - Dimension-aware: compares `2cm` vs `1in` correctly
 - Special keys `text` and `type` match node content and type
 - `\!=` accepted for zsh compatibility
+- Malformed selectors (unclosed brackets, empty `[]`, invalid operators) now throw an error with suggestions instead of silently returning empty results
 
 ## Pseudo-Selectors
 
@@ -99,6 +101,9 @@ officecli query slides.pptx "shape[width>=10cm]"
 
 # Shapes containing "Summary" in text
 officecli query slides.pptx "shape[text~=Summary]"
+
+# Shapes that have a hyperlink
+officecli query slides.pptx "shape[link]"
 ```
 
 ## See Also
@@ -107,4 +112,4 @@ officecli query slides.pptx "shape[text~=Summary]"
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

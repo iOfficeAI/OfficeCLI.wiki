@@ -40,4 +40,4 @@ officecli add data.xlsx /Sheet1 --type row --index 3 --prop cols=5
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

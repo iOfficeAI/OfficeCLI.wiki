@@ -32,6 +32,7 @@ Query selectors for Excel documents.
 
 | Operator | Meaning | Example |
 |----------|---------|---------|
+| `[attr]` | Exists (present and non-empty) | `[formula]` |
 | `=` | Exact match | `[style=Heading1]` |
 | `!=` | Not equal | `[font!=Arial]` |
 | `~=` | Contains text | `[text~=quarterly]` |
@@ -44,6 +45,7 @@ Notes:
 - Dimension-aware: compares `2cm` vs `1in` correctly
 - Special keys `text` and `type` match node content and type
 - `\!=` accepted for zsh compatibility
+- Malformed selectors (unclosed brackets, empty `[]`, invalid operators) now throw an error with suggestions instead of silently returning empty results
 
 ## Pseudo-Selectors
 
@@ -109,6 +111,9 @@ officecli query data.xlsx "cell[font.size>=14pt]"
 
 # Cells with gradient fill
 officecli query data.xlsx "cell[fill~=gradient]"
+
+# Cells that have a formula
+officecli query data.xlsx "cell[formula]"
 ```
 
 ## See Also
@@ -117,4 +122,4 @@ officecli query data.xlsx "cell[fill~=gradient]"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*

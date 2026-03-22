@@ -41,11 +41,15 @@ officecli set report.docx /body/tbl[1] --prop "border.all=single;4;000000;0"
 | `height` | twips | Height (at-least) |
 | `height.exact` | twips | Height (exact) |
 | `header` | bool | Repeat as header |
+| `c1`, `c2`, `c3`, ... | text | Set text of cell by 1-based index |
 
 ### Examples
 
 ```bash
 officecli set report.docx /body/tbl[1]/tr[1] --prop header=true --prop height=400
+
+# Set cell text using c1/c2/c3 shorthand
+officecli set report.docx /body/tbl[1]/tr[1] --prop c1="Name" --prop c2="Value"
 ```
 
 ---
@@ -96,4 +100,4 @@ officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop path=phot
 ```
 
 ---
-*Based on OfficeCLI v1.0.16*
+*Based on OfficeCLI v1.0.17*
