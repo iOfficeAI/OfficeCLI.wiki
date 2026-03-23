@@ -93,22 +93,25 @@ Format Issues ({count}):
 
 ## html
 
-Renders slides as an HTML preview and opens in the default browser. Supports shapes, text, images, tables, charts (inline SVG with 3D rendering), custom geometry, 3D effects, gradients, and slide navigation.
+Renders slides as HTML. Supports shapes, text, images, tables, charts (inline SVG with 3D rendering), custom geometry, 3D effects, gradients, and slide navigation.
 
 **Behavior:**
-- Without `--json`: writes HTML to a temp file and opens it in the browser. Outputs the file path to stdout.
-- With `--json`: outputs the raw HTML string to stdout (for piping to other tools).
+- Default: outputs raw HTML to stdout.
+- With `--browser`: writes HTML to a temp file, opens it in the default browser, and prints the temp file path.
 - Supports `--start`/`--end` to limit which slides are rendered.
 
 ```bash
-# Open HTML preview in browser
+# Output HTML to stdout (default)
 officecli view slides.pptx html
+
+# Open HTML preview in browser
+officecli view slides.pptx html --browser
 
 # Preview slides 1-3 only
 officecli view slides.pptx html --start 1 --end 3
 
-# Get raw HTML for integration
-officecli view slides.pptx html --json
+# Pipe HTML to a file
+officecli view slides.pptx html > preview.html
 ```
 
 **Note:** HTML preview is only available for `.pptx` files. Equations are rendered using KaTeX.
@@ -135,4 +138,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

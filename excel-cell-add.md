@@ -30,14 +30,41 @@ officecli add data.xlsx /Sheet1 --type cell --prop ref=C1 --prop value=100 --pro
 
 ### Row add
 
+Inserts a row at the specified index. Existing rows at or below the index automatically shift downward. Merge cells, conditional formatting, data validations, AutoFilter references, and named ranges are all updated.
+
 | Property | Default | Description |
 |----------|---------|-------------|
 | `cols` | | Number of empty cells to create in the row |
+
+Use `--index N` to specify insertion position (1-based). Omit to append.
 
 ```bash
 officecli add data.xlsx /Sheet1 --type row --index 3
 officecli add data.xlsx /Sheet1 --type row --index 3 --prop cols=5
 ```
 
+### Column add
+
+Inserts a column at the specified position. Existing columns at or after the insert position shift right. Merge cells and named ranges are updated.
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `width` | | Column width (characters) |
+
+Use `--index N` (1-based number) or `--prop name=C` (column letter) to specify the insert position. Both forms are equivalent.
+
+```bash
+# Insert column at position 3 (shifts existing column C → D)
+officecli add data.xlsx /Sheet1 --type col --index 3
+
+# Insert column by letter name
+officecli add data.xlsx /Sheet1 --type col --prop name=C
+
+# Insert column with custom width
+officecli add data.xlsx /Sheet1 --type col --index 2 --prop width=20
+```
+
+> **Note:** Excel's native path notation (`Sheet1!A1`, `Sheet1!A:A`, `Sheet1!1:1`) is also accepted as an alias for the DOM-style paths (`/Sheet1/A1`, `/Sheet1/col[A]`, `/Sheet1/row[1]`).
+
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

@@ -44,7 +44,11 @@ officecli query data.xlsx "Sheet2!cell[formula=true]"
 
 ```bash
 officecli remove data.xlsx /Sheet1/A1
+officecli remove data.xlsx /Sheet1/row[3]
+officecli remove data.xlsx /Sheet1/col[B]
 ```
 
+When removing a row or column, a warning is printed if other cells have formulas that reference the deleted row/column (cells that will become `#REF!`) or that reference shifted rows/columns. See [remove](command-remove) for warning format.
+
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

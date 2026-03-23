@@ -30,6 +30,7 @@ Displays document content in one of five modes. Read-only.
 | `--limit` | int | No | - | Maximum number of results |
 | `--cols` | string | No | - | Column filter, comma-separated (Excel only, e.g., `A,B,C`) |
 | `--json` | bool | No | `false` | Output as structured JSON |
+| `--browser` | bool | No | `false` | Open HTML output in default browser (html mode only) |
 
 ## View Modes
 
@@ -40,7 +41,7 @@ Displays document content in one of five modes. Read-only.
 | `outline` | `o` | Hierarchical document structure |
 | `stats` | `s` | Statistics (style distribution, font usage, etc.) |
 | `issues` | `i` | Detected formatting/content/structure problems |
-| `html` | `h` | HTML preview (PowerPoint only) — opens in browser |
+| `html` | `h` | HTML preview (PowerPoint only) — outputs to stdout by default, or opens in browser with `--browser` |
 
 ## Output Format
 
@@ -164,4 +165,4 @@ With `--json`, issues are wrapped in the standard envelope:
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

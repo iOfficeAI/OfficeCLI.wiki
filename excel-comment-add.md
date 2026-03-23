@@ -20,4 +20,4 @@ officecli add data.xlsx /Sheet1 --type comment --prop ref=B2 --prop text="Needs 
 ```
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

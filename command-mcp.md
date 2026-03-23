@@ -76,4 +76,4 @@ The MCP server exposes 11 tools, each accepting a `file` argument plus tool-spec
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

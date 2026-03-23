@@ -19,6 +19,20 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add) |
 | [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set) |
 
+## Path Notation
+
+Excel-native path notation is accepted as an alias for DOM-style paths:
+
+| Excel Notation | DOM Path | Description |
+|----------------|----------|-------------|
+| `Sheet1!A1` | `/Sheet1/A1` | Single cell |
+| `Sheet1!A1:D10` | `/Sheet1/A1:D10` | Cell range |
+| `Sheet1!row[2]` | `/Sheet1/row[2]` | Row by index |
+| `Sheet1!1:1` | `/Sheet1/row[1]` | Whole row (N:N notation) |
+| `Sheet1!A:A` | `/Sheet1/col[A]` | Whole column (Col:Col notation) |
+
+Both notations work in all commands (`get`, `set`, `add`, `remove`, `query`).
+
 ## Workbook Root
 
 **Path:** `/`
@@ -63,4 +77,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

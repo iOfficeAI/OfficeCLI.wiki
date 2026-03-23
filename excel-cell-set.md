@@ -40,6 +40,8 @@ Modify cell content, style, and row/column properties.
 
 **Gradient fill:** Use `fill=FF0000-0000FF` for a linear gradient (default angle 0), `fill=FF0000-0000FF-90` to specify angle in degrees, or `fill=radial:FF0000-0000FF` for a radial gradient.
 
+**Theme colors:** `font.color` and `fill` accept theme color names as input and return them on readback: `lt1`, `dk1`, `lt2`, `dk2`, `accent1`–`accent6`, `hlink`, `folHlink`.
+
 **Border styles:** `thin`, `medium`, `thick`, `double`, `dashed`, `dotted`, `dashDot`, `dashDotDot`, `hair`, `mediumDashed`, `mediumDashDot`, `mediumDashDotDot`, `slantDashDot`, `none`
 
 **Number formats:** `general`, `0`, `0.00`, `#,##0`, `#,##0.00`, `0%`, `0.00%`, or custom format codes
@@ -60,6 +62,8 @@ officecli set data.xlsx /Sheet1/A1 --prop fill=radial:FF0000-0000FF
 
 ## Range set
 
+Style and content properties (bold, color, font size, etc.) are applied to **every cell** in the range individually. Range-level properties (`merge`, `height`, `width`) apply to the range as a whole.
+
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `merge` | bool | `true` = merge, `false` = unmerge |
@@ -67,6 +71,9 @@ officecli set data.xlsx /Sheet1/A1 --prop fill=radial:FF0000-0000FF
 ```bash
 officecli set data.xlsx /Sheet1/A1:D1 --prop merge=true
 officecli set data.xlsx /Sheet1/A1:D1 --prop merge=false
+
+# Apply formatting to every cell in range
+officecli set data.xlsx /Sheet1/A1:D10 --prop bold=true --prop font.color=FF0000
 ```
 
 ## Row set
@@ -94,4 +101,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*

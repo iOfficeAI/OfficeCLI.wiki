@@ -63,6 +63,15 @@ officecli remove slides.pptx /slide[1]/chart[1]
 
 - Removing an element shifts subsequent indices. For example, after removing `/body/p[2]`, the former `/body/p[3]` becomes `/body/p[2]`.
 - When removing multiple elements, work from highest index to lowest to avoid index shifting issues, or use [batch](command-batch) mode.
+- **Excel row/column formula warnings:** When removing an Excel row or column (`/Sheet1/row[N]` or `/Sheet1/col[A]`), the command prints a warning if other cells are affected by the deletion:
+  - Cells whose formulas will become `#REF!` (directly referenced the deleted row/column)
+  - Cells with formulas that reference shifted rows/columns (formula text is unchanged but references moved)
+
+  Example warning output:
+  ```
+  Removed /Sheet1/row[5]
+  Warning: 3 formula cell(s) affected — 1 cell(s) will become #REF!: B10; 2 cell(s) reference shifted rows/cols (formula text unchanged): A15, C20
+  ```
 
 ## See Also
 
@@ -71,4 +80,4 @@ officecli remove slides.pptx /slide[1]/chart[1]
 - [move](command-move) - Move elements
 
 ---
-*Based on OfficeCLI v1.0.17*
+*Based on OfficeCLI v1.0.18*
