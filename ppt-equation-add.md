@@ -24,4 +24,4 @@ officecli add slides.pptx /slide[1] --type equation --prop "formula=x = (-b +/- 
 ```
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

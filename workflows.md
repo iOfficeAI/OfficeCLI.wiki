@@ -437,4 +437,4 @@ Resident mode also provides automatic fallback: if the resident process is not r
 **See also:** [open / close](command-open), [batch](command-batch), [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

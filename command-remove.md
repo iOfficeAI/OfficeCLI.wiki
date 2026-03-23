@@ -80,4 +80,4 @@ officecli remove slides.pptx /slide[1]/chart[1]
 - [move](command-move) - Move elements
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

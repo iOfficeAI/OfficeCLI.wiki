@@ -29,6 +29,7 @@ Starts an HTTP server that serves a live HTML preview of a PowerPoint document. 
 - Any `set`, `add`, `remove`, `move`, or `raw-set` command on the same file triggers an incremental refresh.
 - Press `Ctrl+C` to stop the server, or use `unwatch` from another terminal.
 - Works with both direct mode and resident mode.
+- **Idle timeout:** Automatically shuts down after 5 minutes of inactivity (no connected clients and no file changes). This prevents orphaned watch servers from running indefinitely.
 
 ### Examples
 
@@ -71,4 +72,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

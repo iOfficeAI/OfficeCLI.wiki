@@ -212,4 +212,4 @@ officecli batch report.docx --input commands.json --stop-on-error
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

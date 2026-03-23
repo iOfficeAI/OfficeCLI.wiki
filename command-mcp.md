@@ -47,10 +47,10 @@ officecli mcp uninstall claude
 
 ## Exposed Tools
 
-The MCP server exposes 11 tools, each accepting a `file` argument plus tool-specific parameters:
+The MCP server exposes a **single unified `officecli` tool** with a `command` parameter for routing:
 
-| Tool | Description | Key Parameters |
-|------|-------------|----------------|
+| `command` value | Description | Key Parameters |
+|-----------------|-------------|----------------|
 | `create` | Create blank document | `file`, `type` |
 | `view` | View content | `file`, `mode` (text/annotated/outline/stats/issues/html), `start`, `end`, `maxLines`, `cols` |
 | `get` | Get element by path | `file`, `path`, `depth` |
@@ -62,6 +62,19 @@ The MCP server exposes 11 tools, each accepting a `file` argument plus tool-spec
 | `validate` | Validate document | `file` |
 | `batch` | Batch operations | `file`, `commands` (JSON array) |
 | `raw` | Raw XML operations | `file`, `part`, `xpath`, `action`, `xml` |
+| `help` | Get format reference | `format` (`xlsx`, `pptx`, `docx`) |
+
+All commands share the same tool — `command` is the only required parameter. All other parameters are optional and depend on the command.
+
+### help command
+
+Returns a strategy guide and format-specific property reference for the specified document format:
+
+```json
+{ "command": "help", "format": "xlsx" }
+{ "command": "help", "format": "pptx" }
+{ "command": "help", "format": "docx" }
+```
 
 ## Notes
 
@@ -72,8 +85,9 @@ The MCP server exposes 11 tools, each accepting a `file` argument plus tool-spec
 ## See Also
 
 - [Command Reference](command-reference) - All commands
+- [skills](command-skills) - Install skill definitions for agent clients
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

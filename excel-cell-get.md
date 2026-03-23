@@ -40,6 +40,16 @@ Get cell values, formatting, and row/column properties.
 | `numFmtId` | number | Number format ID |
 | `numberformat` | string | Number format string (built-in IDs resolved to format strings) |
 | `merge` | string | Merge range if cell is part of a merged area |
+| `mergeAnchor` | boolean | `true` if this cell is the top-left anchor of a merged range |
+| `richtext` | boolean | `true` if cell contains multiple runs with different formatting |
+| `cachedValue` | any | Last calculated value for formula cells |
+| `uncalculated` | boolean | `true` if formula cell has no cached value yet |
+| `locked` | boolean | Cell locked when sheet is protected (only present when `ApplyProtection=true`) |
+| `formulahidden` | boolean | Formula hidden in formula bar when protected (only present when `ApplyProtection=true`) |
+| `superscript` | boolean | Superscript text |
+| `subscript` | boolean | Subscript text |
+| `arrayformula` | boolean | `true` if cell contains an array formula |
+| `arrayref` | string | Array formula reference range (e.g., `A1:B10`) |
 
 ## Row Attributes
 
@@ -55,6 +65,25 @@ Get cell values, formatting, and row/column properties.
 | `width` | number | Column width |
 | `hidden` | boolean | Whether the column is hidden |
 | `customWidth` | boolean | Whether a custom width is set |
+
+## Rich Text Run Attributes
+
+When `richtext=true`, individual runs are accessible at `/Sheet1/A1/run[N]`:
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `text` | string | Run text content |
+| `bold`, `italic`, `strike` | boolean | Text style flags |
+| `underline` | string | Underline style |
+| `superscript`, `subscript` | boolean | Vertical alignment |
+| `size` | string | Font size (e.g., `"12pt"`) |
+| `color` | string | Font color (`#RRGGBB`) |
+| `font` | string | Font family name |
+
+```bash
+officecli get data.xlsx /Sheet1/A1/run[1]
+officecli get data.xlsx /Sheet1/A1/run[2]
+```
 
 ## Examples
 
@@ -102,4 +131,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

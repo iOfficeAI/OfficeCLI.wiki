@@ -25,6 +25,9 @@ Modify cell content, style, and row/column properties.
 | `font.strike` / `strike` | bool | Strikethrough |
 | `font.underline` / `underline` | `true`, `false`, `single`, `double` | Underline |
 | `font.color` | hex RGB | Font color |
+| `superscript` / `font.superscript` | bool | Superscript text |
+| `subscript` / `font.subscript` | bool | Subscript text |
+| `vertalign` | `superscript`, `subscript` | Vertical text alignment |
 | `fill` / `bgcolor` | hex RGB, gradient | Background fill (see below) |
 | `numFmt` / `numberFormat` | format code | Number format (e.g., `0%`, `#,##0.00`) |
 | `alignment.horizontal` / `halign` | `left`, `center`, `right`, `justify` | Horizontal alignment |
@@ -58,6 +61,51 @@ officecli set data.xlsx /Sheet1/A1 --prop rotation=45 --prop indent=2
 officecli set data.xlsx /Sheet1/A1 --prop shrinkToFit=true
 officecli set data.xlsx /Sheet1/A1 --prop fill=FF0000-0000FF-90
 officecli set data.xlsx /Sheet1/A1 --prop fill=radial:FF0000-0000FF
+```
+
+## Cell Protection
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `locked` | bool | Lock cell when sheet is protected (default: `true`) |
+| `formulahidden` | bool | Hide formula in formula bar when sheet is protected (default: `false`) |
+
+Protection only takes effect when the sheet itself is protected (see [Sheet set](excel-sheet-add)).
+
+```bash
+officecli set data.xlsx /Sheet1/A1 --prop locked=false
+officecli set data.xlsx /Sheet1/B1 --prop locked=true --prop formulahidden=true
+```
+
+## Rich Text Runs
+
+Individual text runs within a cell can be set by path:
+
+**Path:** `/{SheetName}/A1/run[N]` (1-based)
+
+| Property | Description |
+|----------|-------------|
+| `text` / `value` | Run text content |
+| `bold`, `italic`, `strike` | Text style |
+| `underline` | `true`, `false`, `single`, `double` |
+| `superscript`, `subscript` | Vertical alignment |
+| `size` | Font size (pt) |
+| `color` | Font color (hex) |
+| `font` | Font family name |
+
+```bash
+officecli set data.xlsx /Sheet1/A1/run[1] --prop bold=true --prop color=FF0000
+officecli set data.xlsx /Sheet1/A1/run[2] --prop superscript=true
+```
+
+## Array Formulas
+
+| Property | Description |
+|----------|-------------|
+| `arrayformula` | Array formula expression (e.g., `{=SUM(A2:A10*B2:B10)}`) |
+
+```bash
+officecli set data.xlsx /Sheet1/A1 --prop "arrayformula={=SUM(A2:A10*B2:B10)}"
 ```
 
 ## Range set
@@ -101,4 +149,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

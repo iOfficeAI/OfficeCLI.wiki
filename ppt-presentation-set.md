@@ -29,4 +29,4 @@ officecli set slides.pptx / --prop slideSize=4:3
 ```
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

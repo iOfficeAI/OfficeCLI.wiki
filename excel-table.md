@@ -31,4 +31,4 @@ officecli remove data.xlsx /Sheet1/table[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*

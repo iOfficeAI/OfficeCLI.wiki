@@ -30,6 +30,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [watch](command-watch) | Live HTML preview with auto-refresh (PPT) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
 | [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
+| [skills](command-skills) | Install skill definitions for AI agent clients | No | [details](command-skills) |
 
 ## JSON Envelope (`--json`)
 
@@ -83,6 +84,10 @@ officecli pptx set shape.fill
 ```
 
 Replace `pptx` with `docx` or `xlsx`. Commands: `view`, `get`, `query`, `set`, `add`, `raw`.
+
+## Auto-Fix XML Encoding
+
+When opening a file fails due to an unsupported XML encoding declaration (e.g., files created by python-pptx with `encoding="ascii"`), OfficeCLI automatically rewrites all XML declarations to `encoding="UTF-8"` and retries. No manual intervention is required.
 
 ## Auto-Update
 
@@ -148,6 +153,8 @@ OfficeCLI accepts dimensions with unit suffixes. Without a suffix, values are in
 | Pixels | `px` | 9,525 |
 
 Example: `--prop width=2.54cm` is equivalent to `--prop width=914400`
+
+**Negative values** are accepted for position properties (`x`, `y`, `left`, `top`) to place elements outside slide boundaries or to the left/above the slide origin.
 
 ### Twips (Word-specific)
 Word document properties like indents, margins, and spacing use twips (1/20th of a point). 1 inch = 1440 twips.
@@ -219,4 +226,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.18*
+*Based on OfficeCLI v1.0.19*
