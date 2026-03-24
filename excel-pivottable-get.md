@@ -53,4 +53,4 @@ officecli get data.xlsx /Sheet1/pivottable[1] --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

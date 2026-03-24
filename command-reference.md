@@ -97,7 +97,7 @@ OfficeCLI performs a daily background version check (at most once per 24 hours).
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `--json` | bool | `false` | Output as structured JSON instead of plain text. Available on: `view`, `get`, `query`, `validate`, `batch`. |
+| `--json` | bool | `false` | Output as structured JSON instead of plain text. Available on: `create`, `open`, `close`, `view`, `get`, `query`, `validate`, `batch`. |
 
 ## Operating Modes
 
@@ -226,4 +226,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

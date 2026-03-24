@@ -2,7 +2,7 @@
 
 Insert document fields (page numbers, dates, etc.).
 
-**Type:** `field`, also `pagenum`/`pagenumber`/`numpages`/`date`
+**Type:** `field` (with `fieldType` property), also shorthand types: `pagenum`/`pagenumber`/`numpages`/`date`/`author`/`title`/`subject`/`filename`/`time`
 
 **Parent:** `/body/p[N]` or `/body`
 
@@ -10,7 +10,8 @@ Insert document fields (page numbers, dates, etc.).
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `instruction` | (required for `field`) | Field code (e.g. `" PAGE "`, `" NUMPAGES "`, `" DATE \\@ \"yyyy-MM-dd\" "`) |
+| `fieldType` / `type` | - | Field type: `page`/`pagenum`, `numpages`, `date`, `author`, `title`, `subject`, `filename`, `time` |
+| `instruction` | (required if no fieldType) | Field code (e.g. `" PAGE "`, `" NUMPAGES "`, `" DATE \\@ \"yyyy-MM-dd\" "`) |
 | `text` | `"1"` | Placeholder display text |
 | `font` | - | Font family |
 | `size` | - | Font size (pt) |
@@ -36,6 +37,11 @@ officecli add report.docx /body/p[1] --type date
 # Insert date field with custom format
 officecli add report.docx /body/p[1] --type field --prop instruction=" DATE \\@ \"yyyy-MM-dd\" " --prop text="2026-01-01"
 
+# Insert author, title, subject fields
+officecli add report.docx /body/p[1] --type field --prop fieldType=author
+officecli add report.docx /body/p[1] --type field --prop fieldType=title
+officecli add report.docx /body/p[1] --type field --prop fieldType=filename
+
 # Insert field at body level (creates paragraph)
 officecli add report.docx /body --type pagenum --prop alignment=center
 
@@ -44,4 +50,4 @@ officecli add report.docx /body/p[1] --type field --prop instruction=" PAGE " --
 ```
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

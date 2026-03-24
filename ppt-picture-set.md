@@ -17,6 +17,9 @@ Modify picture properties including position, size, alt text, cropping, and imag
 | `cropTop` | percentage | Crop top |
 | `cropRight` | percentage | Crop right |
 | `cropBottom` | percentage | Crop bottom |
+| `rotation` | degrees | Rotation angle (supports decimal) |
+| `opacity` | 0.0-1.0 or 0-100 | Picture opacity (auto-scales) |
+| `name` | text | Picture name |
 
 ## Examples
 
@@ -35,4 +38,4 @@ officecli set slides.pptx /slide[1]/picture[1] --prop x=5cm --prop y=3cm --prop 
 ```
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

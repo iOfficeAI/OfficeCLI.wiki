@@ -28,6 +28,7 @@ The created document contains the minimal required structure:
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
 | `--type` | string | No | inferred from extension | Document type: `docx`, `xlsx`, or `pptx` |
+| `--json` | bool | No | `false` | Output result as JSON envelope |
 
 ## Examples
 
@@ -57,4 +58,4 @@ officecli create report --type docx
 - [open / close](command-open)
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

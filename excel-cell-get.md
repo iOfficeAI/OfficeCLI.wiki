@@ -37,6 +37,9 @@ Get cell values, formatting, and row/column properties.
 | `alignment.horizontal` | string | Horizontal alignment |
 | `halign` | string | Horizontal alignment (alias) |
 | `alignment.vertical` / `valign` | string | Vertical alignment |
+| `alignment.textRotation` | number | Text rotation angle |
+| `alignment.indent` | number | Indent level |
+| `alignment.shrinkToFit` | boolean | Shrink text to fit cell |
 | `numFmtId` | number | Number format ID |
 | `numberformat` | string | Number format string (built-in IDs resolved to format strings) |
 | `merge` | string | Merge range if cell is part of a merged area |
@@ -131,4 +134,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

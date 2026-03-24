@@ -15,6 +15,7 @@ Add connector lines between shapes or as standalone lines on a slide.
 | `line` / `color` / `line.color` | `000000` | Line color |
 | `lineWidth` / `line.width` | `1pt` | Line width |
 | `lineDash` / `linedash` | `solid` | Line dash style |
+| `fill` | hex RGB | Connector fill color |
 | `headEnd` / `headend` | - | Arrow head: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `tailEnd` / `tailend` | - | Arrow tail: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `rotation` | `0` | Rotation (degrees) |
@@ -56,4 +57,4 @@ officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=5cm -
 ```
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

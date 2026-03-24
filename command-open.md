@@ -27,6 +27,12 @@ Stops the resident process for the specified file, saving any pending changes. A
 |------|------|:--------:|---------|-------------|
 | `file` | FileInfo | Yes | - | Office document path (`.docx`, `.xlsx`, `.pptx`) |
 
+## Options
+
+| Name | Type | Required | Default | Description |
+|------|------|:--------:|---------|-------------|
+| `--json` | bool | No | `false` | Output result as JSON envelope |
+
 ## Resident Mode Details
 
 ### Named Pipe Communication
@@ -80,4 +86,4 @@ officecli close data.xlsx
 - [batch](command-batch) - Alternative for multi-command workflows
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

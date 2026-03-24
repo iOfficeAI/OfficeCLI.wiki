@@ -10,7 +10,7 @@ Modify presentation-level properties such as slide dimensions and aspect ratio.
 |----------|-------------|---------|
 | `slideWidth` | Slide width (EMU or units) | `10`, `24cm` |
 | `slideHeight` | Slide height (EMU or units) | `7.5`, `13.5cm` |
-| `slideSize` | Preset aspect ratio | `16:9`, `4:3`, `16:10`, `a4` |
+| `slideSize` | Preset aspect ratio | `16:9`, `4:3`, `16:10`, `a4`, `a3`, `letter`, `b4`, `b5`, `35mm`, `overhead`, `banner`, `ledger`, `widescreen` |
 
 ## Examples
 
@@ -29,4 +29,4 @@ officecli set slides.pptx / --prop slideSize=4:3
 ```
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*

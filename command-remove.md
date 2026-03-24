@@ -49,6 +49,22 @@ officecli remove data.xlsx /namedrange[1]
 # Remove a data validation
 officecli remove data.xlsx /Sheet1/validation[1]
 
+# Remove conditional formatting
+officecli remove data.xlsx /Sheet1/cf[1]
+
+# Remove a comment
+officecli remove data.xlsx /Sheet1/comment[1]
+
+# Remove a shape or picture from a sheet
+officecli remove data.xlsx /Sheet1/shape[1]
+officecli remove data.xlsx /Sheet1/picture[1]
+
+# Remove a rich text run from a cell
+officecli remove data.xlsx /Sheet1/A1/run[2]
+
+# Remove a PowerPoint notes slide
+officecli remove slides.pptx /slide[1]/notes
+
 # Remove a PowerPoint slide
 officecli remove slides.pptx /slide[3]
 
@@ -80,4 +96,4 @@ officecli remove slides.pptx /slide[1]/chart[1]
 - [move](command-move) - Move elements
 
 ---
-*Based on OfficeCLI v1.0.19*
+*Based on OfficeCLI v1.0.20*
