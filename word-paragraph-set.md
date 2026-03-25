@@ -17,12 +17,12 @@ Modify paragraph formatting, style, indentation, spacing, and borders.
 | `italic` | bool | Apply italic to all runs |
 | `color` | hex color | Apply color to all runs |
 | `underline` | underline style | Apply underline to all runs |
-| `strike` | bool | Apply strikethrough to all runs |
+| `strike`/`strikethrough` | bool | Apply strikethrough to all runs |
 | `highlight` | highlight color | Apply highlight to all runs |
 | `vertAlign` | `superscript`/`super`, `subscript`/`sub`, `baseline` | Vertical alignment on runs |
 | `smallCaps` | bool | Small capitals |
 | `firstLineIndent` | decimal (inches, x480) | First line indent |
-| `leftIndent`/`indentLeft` | integer (twips) | Left indent |
+| `leftIndent`/`indentLeft`/`indent` | integer (twips) | Left indent |
 | `rightIndent`/`indentRight` | integer (twips) | Right indent |
 | `hangingIndent`/`hanging` | integer (twips) | Hanging indent |
 | `spaceBefore` | integer | Space before |
@@ -57,4 +57,4 @@ officecli set report.docx /body/p[3] --prop listStyle=bullet
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

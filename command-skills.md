@@ -25,7 +25,13 @@ Installs an OfficeCLI `SKILL.md` reference file into the skills directory of the
 | Claude Code | `claude`, `claude-code` | `~/.claude/skills/officecli/` |
 | GitHub Copilot | `copilot`, `github-copilot` | `~/.copilot/skills/officecli/` |
 | OpenAI Codex | `codex`, `openai-codex` | `~/.agents/skills/officecli/` |
-| All clients | `all` | All locations above |
+| Cursor | `cursor` | `~/.cursor/skills/officecli/` |
+| Windsurf | `windsurf` | `~/.windsurf/skills/officecli/` |
+| MiniMax CLI | `minimax` | `~/.minimax/skills/officecli/` |
+| OpenClaw | `openclaw` | `~/.openclaw/skills/officecli/` |
+| NanoBot | `nanobot` | `~/.nanobot/workspace/skills/officecli/` |
+| ZeroClaw | `zeroclaw` | `~/.zeroclaw/workspace/skills/officecli/` |
+| All clients | `all` | Auto-detects installed tools and installs to all |
 
 ## Examples
 
@@ -46,6 +52,7 @@ officecli skills all
 ## Notes
 
 - The installed `SKILL.md` contains a strategy guide and format-specific property reference for the agent to use when generating OfficeCLI commands.
+- On first install, OfficeCLI automatically detects installed AI tools and installs skills. Subsequent upgrades skip auto-installation to preserve custom modifications.
 - For AI protocol-level integration (MCP), see [mcp](command-mcp) instead.
 
 ## See Also
@@ -54,4 +61,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

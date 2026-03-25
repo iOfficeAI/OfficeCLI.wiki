@@ -69,7 +69,7 @@ officecli set report.docx /body/tbl[1]/tr[1] --prop c1="Name" --prop c2="Value"
 | `valign` | `top`, `center`, `bottom` | Vertical alignment |
 | `width` | twips | Cell width |
 | `vmerge` | `restart`, `continue` | Vertical merge |
-| `gridSpan` | integer | Columns spanned |
+| `gridSpan`/`colspan` | integer | Columns spanned |
 | `padding`, `padding.top/bottom/left/right` | twips | Margins |
 | `textDirection`/`textDir` | `btlr`/`vertical`, `tbrl`/`vertical-rl`, `lrtb`/`horizontal` | Text direction |
 | `nowrap` | bool | No wrap |
@@ -100,4 +100,4 @@ officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop path=phot
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

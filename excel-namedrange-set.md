@@ -21,4 +21,4 @@ officecli set data.xlsx /namedrange[SalesRange] --prop comment="Updated sales da
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

@@ -15,11 +15,12 @@ Add a paragraph to the document body, headers, footers, or table cells.
 | `listStyle` | - | `bullet`, `numbered`, `none` |
 | `start` | - | List start number |
 | `numId`, `numLevel` | - | Numbering definition |
+| `listLevel`/`level` | - | List nesting level (0-based) |
 | `firstLineIndent` | - | First line indent (inches) |
-| `leftIndent`/`indentLeft`, `rightIndent`/`indentRight`, `hangingIndent` | - | Indents (twips) |
+| `leftIndent`/`indentLeft`/`indent`, `rightIndent`/`indentRight`, `hangingIndent` | - | Indents (twips) |
 | `spaceBefore`, `spaceAfter`, `lineSpacing` | - | Spacing |
 | `shading`/`shd` | - | Background (`fill` or `val;fill` or `val;fill;color`) |
-| `underline`, `strike`, `highlight` | - | Text decoration |
+| `underline`, `strike`/`strikethrough`, `highlight` | - | Text decoration |
 | `caps`, `smallCaps` | - | Capitalization |
 | `superscript`, `subscript` | - | Vertical alignment |
 | `keepNext`, `keepLines`, `pageBreakBefore`, `widowControl` | - | Flow control |
@@ -48,4 +49,4 @@ officecli add report.docx /body --type paragraph --prop text="Notice" --prop ali
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

@@ -26,4 +26,4 @@ officecli remove data.xlsx /namedrange[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

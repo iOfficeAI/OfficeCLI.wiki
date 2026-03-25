@@ -9,8 +9,8 @@ Modify section page layout, orientation, and margins.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `type` | `continuous`, `evenPage`/`even`, `oddPage`/`odd`, `nextPage`/`next` | Break type. Invalid values throw an error. |
-| `pageWidth` | twips | Width |
-| `pageHeight` | twips | Height |
+| `pageWidth` | twips or units (`cm`, `in`, `pt`) | Width (e.g., `21cm`, `8.5in`) |
+| `pageHeight` | twips or units (`cm`, `in`, `pt`) | Height (e.g., `29.7cm`, `11in`) |
 | `orientation` | `landscape`, `portrait` | Orientation. Setting `landscape` auto-swaps width/height if misaligned. |
 | `marginTop/Bottom/Left/Right` | twips | Margins |
 | `columns`/`cols`/`col` | `"3"` or `"3,720"` | Column count, or count with space (twips) |
@@ -20,7 +20,14 @@ Modify section page layout, orientation, and margins.
 ## Examples
 
 ```bash
+# Set landscape with twips
 officecli set report.docx /section[2] --prop orientation=landscape --prop pageWidth=15840 --prop pageHeight=12240
+
+# Set A4 with unit suffixes
+officecli set report.docx /section[1] --prop pageWidth=21cm --prop pageHeight=29.7cm
+
+# Set US Letter with inches
+officecli set report.docx /section[1] --prop pageWidth=8.5in --prop pageHeight=11in
 
 # Set 3 equal columns
 officecli set report.docx /section[1] --prop columns=3
@@ -36,4 +43,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

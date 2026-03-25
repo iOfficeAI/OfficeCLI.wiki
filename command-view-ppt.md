@@ -93,7 +93,7 @@ Format Issues ({count}):
 
 ## html
 
-Renders slides as HTML. Supports shapes, text, images, tables, charts (inline SVG with 3D rendering), custom geometry, 3D effects, gradients, and slide navigation.
+Renders slides as HTML. Supports shapes, text, images, tables, charts (inline SVG with 3D rendering), custom geometry, 3D effects, gradients, 3D models (via Three.js), zoom objects, and slide navigation.
 
 **Behavior:**
 - Default: outputs raw HTML to stdout.
@@ -138,4 +138,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*

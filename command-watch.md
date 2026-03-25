@@ -63,7 +63,7 @@ officecli unwatch slides.pptx
 
 - Only available for `.pptx` files.
 - Equations are rendered using KaTeX.
-- The preview includes slide navigation UI, connector arrowheads, custom geometry, 3D effects, and gradients.
+- The preview includes slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (rendered via Three.js), and zoom objects.
 
 ## See Also
 
@@ -72,4 +72,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.20*
+*Based on OfficeCLI v1.0.21*
