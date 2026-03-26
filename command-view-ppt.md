@@ -118,6 +118,33 @@ officecli view slides.pptx html > preview.html
 
 For a **live preview** that auto-refreshes on every change, use the [`watch`](command-watch) command instead.
 
+## svg
+
+Native SVG rendering of slides. Generates self-contained SVG (1920x1080) with no external dependencies.
+
+**Supports:** shapes, connectors, pictures, tables, groups, gradients, shadows, glow, soft edges, text formatting (bold, italic, underline, strikethrough, bullets), math formulas (native MathML), charts, custom geometry, special shapes.
+
+**Behavior:**
+- Default: outputs SVG to stdout.
+- With `--browser`: opens SVG in default browser.
+- Supports `--start`/`--end` to select slides.
+
+```bash
+# Output SVG to stdout
+officecli view slides.pptx svg
+
+# Open in browser
+officecli view slides.pptx svg --browser
+
+# Render specific slide
+officecli view slides.pptx svg --start 3 --end 3
+
+# Pipe to file
+officecli view slides.pptx svg > slide.svg
+```
+
+**Note:** Math formulas are rendered as native MathML within SVG (no JavaScript or CDN required).
+
 ## Examples
 
 ```bash
@@ -129,6 +156,7 @@ officecli view slides.pptx stats
 officecli view slides.pptx issues
 officecli view slides.pptx issues --type format
 officecli view slides.pptx html
+officecli view slides.pptx svg
 officecli view slides.pptx text --json
 ```
 
@@ -138,4 +166,4 @@ officecli view slides.pptx text --json
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

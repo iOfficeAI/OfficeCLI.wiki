@@ -29,6 +29,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
 | [watch](command-watch) | Live HTML preview with auto-refresh (PPT) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
+| [merge](command-merge) | Template merge with `{{key}}` placeholders | Yes | [details](command-merge) |
 | [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
 | [skills](command-skills) | Install skill definitions for AI agent clients | No | [details](command-skills) |
 
@@ -88,6 +89,32 @@ Replace `pptx` with `docx` or `xlsx`. Commands: `view`, `get`, `query`, `set`, `
 ## Auto-Fix XML Encoding
 
 When opening a file fails due to an unsupported XML encoding declaration (e.g., files created by python-pptx with `encoding="ascii"`), OfficeCLI automatically rewrites all XML declarations to `encoding="UTF-8"` and retries. No manual intervention is required.
+
+## Property Auto-Correction
+
+When a property name is misspelled by exactly 1 character (Levenshtein distance 1), OfficeCLI auto-corrects it and issues a warning:
+
+```
+Auto-corrected 'valu' to 'value'
+```
+
+Additionally, bare `key=value` arguments (without `--prop`) are detected and flagged:
+
+```
+Bare property 'text=Hello' ignored. Did you mean: --prop text=Hello
+```
+
+## CSV Import
+
+Import CSV/TSV data into an Excel sheet:
+
+```bash
+officecli add data.xlsx /Sheet1 --type csv --prop data="Name,Age\nAlice,30\nBob,25" --prop hasHeader=true --prop startCell=A1
+```
+
+- Auto-detects data types: numbers, dates (ISO 8601), booleans, formulas
+- `hasHeader=true`: sets AutoFilter on header row and freezes pane below
+- Delimiter: comma (default), or tab for TSV
 
 ## Auto-Update
 
@@ -226,4 +253,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

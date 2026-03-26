@@ -43,4 +43,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

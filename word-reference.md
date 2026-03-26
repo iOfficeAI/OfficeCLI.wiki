@@ -26,6 +26,30 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
 | [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
 
+## Track Changes
+
+Accept or reject all tracked changes in a document:
+
+```bash
+# Accept all changes (apply insertions, remove deletions)
+officecli set report.docx / --prop accept-changes=all
+
+# Reject all changes (remove insertions, restore deletions)
+officecli set report.docx / --prop reject-changes=all
+```
+
+Handles: insertions, deletions, formatting changes, section/table/paragraph property changes, move markers.
+
+## Hyperlink Set
+
+Modify hyperlink target and display text:
+
+```bash
+officecli set report.docx /body/p[1]/hyperlink[1] --prop url=https://example.com --prop text="Click here"
+```
+
+Properties: `url`/`link`/`href` (target URI), `text` (display text).
+
 ## Raw XML Parts
 
 For low-level operations using the `raw` and `raw-set` commands:
@@ -63,4 +87,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

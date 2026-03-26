@@ -22,4 +22,4 @@ officecli add report.docx /body/p[1] --type equation --prop "formula=\\frac{a}{b
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

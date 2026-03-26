@@ -22,7 +22,7 @@ Modify cell content, style, and row/column properties.
 | `font.size` | number (pt) | Font size |
 | `font.bold` / `bold` | bool | Bold |
 | `font.italic` / `italic` | bool | Italic |
-| `font.strike` / `strike` | bool | Strikethrough |
+| `font.strike` / `strike` / `font.strikethrough` | bool | Strikethrough |
 | `font.underline` / `underline` | `true`, `false`, `single`, `double` | Underline |
 | `font.color` | hex RGB | Font color |
 | `superscript` / `font.superscript` | bool | Superscript text |
@@ -149,4 +149,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

@@ -6,7 +6,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 
 | Element | Path | Operations |
 |---------|------|------------|
-| [Presentation](ppt-presentation) | `/` | [set](ppt-presentation-set) |
+| [Presentation](ppt-presentation) | `/` | [set](ppt-presentation-set), get |
 | [Slide](ppt-slide) | `/slide[N]` | [add](ppt-slide-add), [set](ppt-slide-set) |
 | [Shape](ppt-shape) | `/slide[N]/shape[M]` | [add](ppt-shape-add), [set](ppt-shape-set) |
 | [Placeholder](ppt-placeholder) | `/slide[N]/placeholder[X]` | set (same as Shape) |
@@ -53,4 +53,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

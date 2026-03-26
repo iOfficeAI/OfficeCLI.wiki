@@ -16,7 +16,8 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Shape / Textbox](excel-shape) | `/{SheetName}/shape[N]` | [add](excel-shape-add) |
 | [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set) |
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
-| [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add) |
+| [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add), remove |
+| [Sparkline](excel-sparkline) | `/{SheetName}/sparkline[N]` | [add](excel-sparkline-add), set, remove |
 | [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set) |
 
 ## Path Notation
@@ -37,9 +38,25 @@ Both notations work in all commands (`get`, `set`, `add`, `remove`, `query`).
 
 **Path:** `/`
 
+### Document Properties
+
+| Property | Description |
+|----------|-------------|
+| `title` | Document title |
+| `author` / `creator` | Author name |
+| `subject` | Subject |
+| `description` | Description |
+| `category` | Category |
+| `keywords` | Keywords |
+| `lastmodifiedby` | Last modified by |
+| `revision` | Revision number |
+| `created` | Creation date |
+| `modified` | Last modified date |
+
 ```bash
 officecli get data.xlsx /
 officecli get data.xlsx / --depth 2
+officecli set data.xlsx / --prop title="Q4 Report" --prop author="John Doe"
 ```
 
 ## View Modes
@@ -77,4 +94,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

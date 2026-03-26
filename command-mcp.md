@@ -62,6 +62,7 @@ The MCP server exposes a **single unified `officecli` tool** with a `command` pa
 | `validate` | Validate document | `file` |
 | `batch` | Batch operations | `file`, `commands` (JSON array) |
 | `raw` | Raw XML operations | `file`, `part`, `xpath`, `action`, `xml` |
+| `merge` | Template merge | `file`, `output`, `data` (JSON object) |
 | `help` | Get format reference | `format` (`xlsx`, `pptx`, `docx`) |
 
 All commands share the same tool — `command` is the only required parameter. All other parameters are optional and depend on the command.
@@ -90,4 +91,4 @@ Returns a strategy guide and format-specific property reference for the specifie
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

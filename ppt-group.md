@@ -42,4 +42,4 @@ officecli get slides.pptx /slide[1]/group[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

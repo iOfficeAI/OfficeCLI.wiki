@@ -23,6 +23,8 @@ Addable element types in Excel documents.
 | `pivottable` | `pivot` | `/{SheetName}` | [Excel-PivotTable-Add](excel-pivottable-add) |
 | `shape` | - | `/{SheetName}` | [Excel-Shape-Add](excel-shape-add) |
 | `textbox` | - | `/{SheetName}` | [Excel-Shape-Add](excel-shape-add) |
+| `sparkline` | - | `/{SheetName}` | [Excel-Sparkline-Add](excel-sparkline-add) |
+| `csv` | `tsv` | `/{SheetName}` | Import CSV/TSV data (see [Command Reference](command-reference)) |
 
 ## See Also
 
@@ -30,4 +32,4 @@ Addable element types in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*

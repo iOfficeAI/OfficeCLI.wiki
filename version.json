@@ -1,7 +1,7 @@
 {
-  "version": "1.0.21",
-  "commit": "72678c8",
-  "date": "2026-03-25",
+  "version": "1.0.22",
+  "commit": "3abd853",
+  "date": "2026-03-26",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],
     "src/officecli/BlankDocCreator.cs": ["command-create.md"],
@@ -55,6 +55,12 @@
     "src/officecli/Handlers/Pptx/PowerPointHandler.Theme.cs": ["ppt-theme.md", "ppt-morph-check.md"],
     "src/officecli/Handlers/Pptx/PowerPointHandler.Align.cs": ["ppt-slide-set.md"],
     "src/officecli/Handlers/Pptx/PowerPointHandler.Helpers.cs": ["ppt-*.md"],
-    "src/officecli/Core/ParseHelpers.cs": ["troubleshooting.md"]
+    "src/officecli/Core/ParseHelpers.cs": ["troubleshooting.md"],
+    "src/officecli/Core/TemplateMerger.cs": ["command-merge.md"],
+    "src/officecli/Handlers/Excel/ExcelHandler.Import.cs": ["command-add-excel.md", "command-reference.md"],
+    "src/officecli/Handlers/Pptx/PowerPointHandler.SvgPreview.cs": ["command-view-ppt.md"],
+    "src/officecli/Core/McpServer.cs": ["command-mcp.md"],
+    "src/officecli/Core/SkillInstaller.cs": ["command-skills.md"],
+    "src/officecli/Handlers/Word/WordHandler.Mutations.cs": ["word-reference.md"]
   }
 }

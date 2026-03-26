@@ -12,7 +12,8 @@ Add an embedded chart for data visualization.
 | `title` | | Chart title |
 | `data` | | Inline data: `Series1:1,2,3;Series2:4,5,6` |
 | `series1`, `series2`, ... | | Named series: `Name:val1,val2,val3` |
-| `categories` | | Category labels (comma-separated, e.g., `Q1,Q2,Q3,Q4`) |
+| `categories` | | Category labels (comma-separated, e.g., `Q1,Q2,Q3,Q4`), or cell range (e.g., `Sheet1!A2:A13`) |
+| `series1.name`, `series1.values`, `series1.categories` | | Dotted syntax: series name, values as cell range (e.g., `Sheet1!B2:B13`), per-series categories |
 | `colors` | | Color palette (comma-separated hex RGB) |
 | `x` | `0` | Horizontal position |
 | `y` | `0` | Vertical position |
@@ -104,6 +105,14 @@ officecli add data.xlsx /Sheet1 --type chart \
   --prop comboSplit=1 \
   --prop dataLabels=true
 
+# Chart with cell range references (dotted syntax)
+officecli add data.xlsx /Sheet1 --type chart \
+  --prop chartType=column \
+  --prop title="Monthly Sales" \
+  --prop series1.name="Revenue" \
+  --prop series1.values="Sheet1!B2:B13" \
+  --prop series1.categories="Sheet1!A2:A13"
+
 # Bubble chart
 officecli add data.xlsx /Sheet1 --type chart \
   --prop chartType=bubble \
@@ -129,4 +138,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.21*
+*Based on OfficeCLI v1.0.22*
