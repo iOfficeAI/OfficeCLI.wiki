@@ -51,6 +51,36 @@ Modify chart properties including title, legend, data labels, and position.
 | `overlap` | -100 to 100 | Bar overlap |
 | `view3d`/`camera`/`perspective` | `"rotX,rotY,perspective"` | 3D rotation e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | `"C1-C2[:angle]"` | Area gradient fill |
+| `referenceLine`/`refLine` | value or `"value:color:width:dash"` | Reference/target line |
+| `colorRule`/`conditionalColor` | rule expression | Conditional coloring |
+| `smooth` | bool | Smooth line curves (line/scatter) |
+| `showMarker`/`showMarkers` | bool | Toggle markers |
+| `dataTable` | bool | Show data table below chart |
+| `roundedCorners` | bool | Rounded corners |
+| `preset`/`theme` | preset name | Chart style preset |
+| `plotArea.x/y/w/h` | decimal (0-1) | Manual layout of plot area |
+| `title.x/y/w/h` | decimal (0-1) | Manual layout of title |
+| `legend.x/y/w/h` | decimal (0-1) | Manual layout of legend |
+| `legend.overlay` | bool | Legend overlays chart |
+| `dataLabel{N}.text` | string | Custom data label text |
+| `dataLabel{N}.x/y/w/h` | decimal (0-1) | Manual data label layout |
+| `dataLabels.separator` | string | Label separator |
+| `dataLabels.numFmt` | format code | Label number format |
+| `series{N}.name` | string | Update series name |
+| `series{N}.values` | comma-separated | Update series values |
+| `axisLine`/`axis.line` | `"color:width:dash"` | Value axis line |
+| `catAxisLine` | `"color:width:dash"` | Category axis line |
+| `axisVisible`/`axis.visible` | bool | Hide/show axes |
+| `majorTickMark` | tick style | Major tick marks |
+| `minorTickMark` | tick style | Minor tick marks |
+| `tickLabelPos` | position | Tick label position |
+| `axisOrientation`/`axisReverse` | bool | Reverse axis |
+| `logBase`/`logScale` | number | Log scale base |
+| `dispUnits`/`displayUnits` | unit keyword | Display units |
+| `point{N}.color` | hex color | Data point color |
+| `invertIfNeg` | bool | Invert negative bars |
+| `explosion`/`explode` | 0-400 | Pie explosion |
+| `errBars`/`errorBars` | type | Error bars |
 | `name` | text | Chart element name |
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
@@ -78,4 +108,4 @@ officecli set slides.pptx /slide[1]/chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

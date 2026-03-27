@@ -51,6 +51,36 @@ Modify chart title, legend, and other properties.
 | `overlap` | - | Bar overlap (-100 to 100) |
 | `view3d`/`camera`/`perspective` | - | 3D rotation: `"rotX,rotY,perspective"` e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | - | Area gradient fill: `"C1-C2[:angle]"` |
+| `referenceLine`/`refLine` | - | Reference line: value or `"value:color:width:dash"` |
+| `colorRule`/`conditionalColor` | - | Conditional coloring rule |
+| `smooth` | - | Smooth line curves (line/scatter) |
+| `showMarker`/`showMarkers` | - | Toggle markers on line charts |
+| `dataTable` | - | Show data table below chart |
+| `roundedCorners` | - | Rounded corners on chart area |
+| `preset`/`theme` | - | Chart style preset |
+| `plotArea.x/y/w/h` | - | Manual layout of plot area (0-1) |
+| `title.x/y/w/h` | - | Manual layout of chart title (0-1) |
+| `legend.x/y/w/h` | - | Manual layout of legend (0-1) |
+| `legend.overlay` | - | Legend overlays chart area |
+| `dataLabel{N}.text` | - | Custom text for data label N |
+| `dataLabel{N}.x/y/w/h` | - | Manual layout of data label N |
+| `dataLabels.separator` | - | Label separator |
+| `dataLabels.numFmt` | - | Label number format |
+| `series{N}.name` | - | Update series name |
+| `series{N}.values` | - | Update series values |
+| `axisLine`/`axis.line` | - | Value axis line: `"color:width:dash"` |
+| `catAxisLine` | - | Category axis line: `"color:width:dash"` |
+| `axisVisible`/`axis.visible` | - | Hide/show axes |
+| `majorTickMark`/`majorTick` | - | Major tick style |
+| `minorTickMark`/`minorTick` | - | Minor tick style |
+| `tickLabelPos` | - | Tick label position |
+| `axisOrientation`/`axisReverse` | - | Reverse axis direction |
+| `logBase`/`logScale` | - | Logarithmic scale base |
+| `dispUnits`/`displayUnits` | - | Display units |
+| `point{N}.color` | - | Individual data point color |
+| `invertIfNeg` | - | Invert bars for negative values |
+| `explosion`/`explode` | - | Pie slice explosion |
+| `errBars`/`errorBars` | - | Error bars |
 
 ## Examples
 
@@ -74,4 +104,4 @@ officecli set report.docx /chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

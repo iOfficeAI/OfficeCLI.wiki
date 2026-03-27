@@ -71,6 +71,12 @@ Add charts to a slide with data, series, and styling.
 | `radar` | `spider` |
 | `stock` | `ohlc` |
 | `combo` | Mixed chart types via `comboSplit` |
+| `waterfall` | `wf` |
+| `funnel` | |
+| `treemap` | |
+| `sunburst` | |
+| `histogram` | |
+| `boxWhisker` | |
 
 ## Examples
 
@@ -95,4 +101,4 @@ officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop c
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

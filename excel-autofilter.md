@@ -26,4 +26,4 @@ officecli set data.xlsx /Sheet1/autofilter --prop range=A1:G100
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

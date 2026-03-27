@@ -35,4 +35,4 @@ officecli remove slides.pptx /slide[1]/table[1]/tr[3]
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

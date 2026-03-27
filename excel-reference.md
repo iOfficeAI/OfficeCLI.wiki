@@ -9,12 +9,12 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Sheet](excel-sheet) | `/{SheetName}` | [add](excel-sheet-add) |
 | [Cell](excel-cell) | `/{SheetName}/A1` | [add](excel-cell-add), [set](excel-cell-set) |
 | [Validation](excel-validation) | `/{SheetName}/validation[N]` | [add](excel-validation-add), [set](excel-validation-set) |
-| [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set) |
+| [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set), remove |
 | [Comment](excel-comment) | `/{SheetName}/comment[N]` | [add](excel-comment-add) |
 | [Named Range](excel-namedrange) | `/namedrange[Name]` | [add](excel-namedrange-add), [set](excel-namedrange-set) |
 | [Picture](excel-picture) | `/{SheetName}/picture[N]` | [add](excel-picture-add), [set](excel-picture-set) |
 | [Shape / Textbox](excel-shape) | `/{SheetName}/shape[N]` | [add](excel-shape-add) |
-| [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set) |
+| [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set), remove |
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
 | [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add), remove |
 | [Sparkline](excel-sparkline) | `/{SheetName}/sparkline[N]` | [add](excel-sparkline-add), set, remove |
@@ -94,4 +94,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

@@ -21,10 +21,22 @@ Complete reference for OfficeCLI operations on Word documents.
 | [TOC](word-toc) | `/toc[N]` | [add](word-toc-add), remove |
 | [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
 | [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
-| [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set) |
+| [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set), remove |
 | [Field](word-field) | (inline) | [add](word-field-add) |
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
 | [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
+
+## Path Aliases
+
+Human-friendly path names are accepted as aliases:
+
+| Alias | Short Form | Example |
+|-------|-----------|---------|
+| `paragraph` | `p` | `/body/paragraph[1]` = `/body/p[1]` |
+| `run` | `r` | `/body/p[1]/run[1]` = `/body/p[1]/r[1]` |
+| `table` | `tbl` | `/body/table[1]` = `/body/tbl[1]` |
+| `row` | `tr` | `/body/tbl[1]/row[1]` = `/body/tbl[1]/tr[1]` |
+| `cell` | `tc` | `/body/tbl[1]/tr[1]/cell[1]` = `/body/tbl[1]/tr[1]/tc[1]` |
 
 ## Track Changes
 
@@ -87,4 +99,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

@@ -73,6 +73,22 @@ officecli remove slides.pptx /slide[1]/shape[2]
 
 # Remove a chart
 officecli remove slides.pptx /slide[1]/chart[1]
+
+# Remove an Excel chart
+officecli remove data.xlsx /Sheet1/chart[1]
+
+# Remove an Excel table (ListObject)
+officecli remove data.xlsx /Sheet1/table[1]
+
+# Remove a Word chart
+officecli remove report.docx /chart[1]
+
+# Remove a Word TOC
+officecli remove report.docx /toc[1]
+
+# Remove a footnote/endnote
+officecli remove report.docx /footnote[1]
+officecli remove report.docx /endnote[1]
 ```
 
 ## Notes
@@ -96,4 +112,4 @@ officecli remove slides.pptx /slide[1]/chart[1]
 - [move](command-move) - Move elements
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

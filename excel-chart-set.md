@@ -51,6 +51,39 @@ Modify an existing chart's properties.
 | `overlap` | -100 to 100 | Bar overlap |
 | `view3d`/`camera`/`perspective` | `"rotX,rotY,perspective"` | 3D rotation e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | `"C1-C2[:angle]"` | Area gradient fill |
+| `referenceLine`/`refLine` | value or `"value:color:width:dash"` | Reference/target line |
+| `colorRule`/`conditionalColor` | rule expression | Conditional coloring for data points |
+| `smooth` | bool | Smooth line curves (line/scatter) |
+| `showMarker`/`showMarkers` | bool | Toggle markers on line charts |
+| `dataTable` | bool | Show data table below chart |
+| `roundedCorners` | bool | Rounded corners on chart area |
+| `preset`/`theme` | preset name | Chart style preset |
+| `plotArea.x/y/w/h` | decimal (0-1) | Manual layout of plot area |
+| `title.x/y/w/h` | decimal (0-1) | Manual layout of chart title |
+| `legend.x/y/w/h` | decimal (0-1) | Manual layout of legend |
+| `legend.overlay` | bool | Legend overlays chart area |
+| `dataLabel{N}.text` | string | Custom text for data label N |
+| `dataLabel{N}.x/y/w/h` | decimal (0-1) | Manual layout of data label N |
+| `dataLabel{N}.delete` | bool | Hide/show individual data label |
+| `dataLabels.separator` | string | Label separator |
+| `dataLabels.numFmt` | format code | Label number format (e.g., `"0.0%"`) |
+| `series{N}.name` | string | Update series name |
+| `series{N}.values` | comma-separated or cell range | Update series values |
+| `axisLine`/`axis.line` | `"color:width:dash"` | Value axis line styling |
+| `catAxisLine` | `"color:width:dash"` | Category axis line styling |
+| `axisVisible`/`axis.visible` | bool | Hide/show axes |
+| `majorTickMark`/`majorTick` | tick style | Major tick mark style |
+| `minorTickMark`/`minorTick` | tick style | Minor tick mark style |
+| `tickLabelPos` | position | Tick label position |
+| `axisOrientation`/`axisReverse` | bool | Reverse axis direction |
+| `logBase`/`logScale` | number | Logarithmic scale base |
+| `dispUnits`/`displayUnits` | `thousands`, `millions`, etc. | Display units |
+| `point{N}.color` | hex color | Individual data point color |
+| `invertIfNeg` | bool | Invert bars for negative values |
+| `explosion`/`explode` | 0-400 | Pie slice explosion (%) |
+| `errBars`/`errorBars` | error bar type | Error bars |
+| `chartArea.border`/`chartBorder` | border format | Chart area border |
+| `plotArea.border`/`plotBorder` | border format | Plot area border |
 
 ## Examples
 
@@ -70,7 +103,22 @@ officecli set data.xlsx /Sheet1/chart[1] --prop view3d="15,20,30"
 
 # Series outline
 officecli set data.xlsx /Sheet1/chart[1] --prop series.outline="FFFFFF-0.5"
+
+# Manual layout
+officecli set data.xlsx /Sheet1/chart[1] --prop plotArea.x=0.1 --prop plotArea.y=0.15 --prop plotArea.w=0.8 --prop plotArea.h=0.7
+
+# Reference line
+officecli set data.xlsx /Sheet1/chart[1] --prop referenceLine="75:FF0000:1.5:dash"
+
+# Custom data label
+officecli set data.xlsx /Sheet1/chart[1] --prop dataLabel1.text="Peak" --prop dataLabel1.x=0.5 --prop dataLabel1.y=0.1
+
+# Update series name and values
+officecli set data.xlsx /Sheet1/chart[1] --prop series1.name="Revenue 2026" --prop series1.values="100,200,300,400"
+
+# Axis styling
+officecli set data.xlsx /Sheet1/chart[1] --prop axisLine="333333:1:solid" --prop majorTickMark=outside
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

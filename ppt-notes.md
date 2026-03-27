@@ -21,4 +21,4 @@ officecli set slides.pptx /slide[1] --prop notes="Updated speaker notes"
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

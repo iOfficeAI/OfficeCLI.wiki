@@ -53,6 +53,40 @@ Add an embedded chart for data visualization.
 | `overlap` | | Bar overlap (-100 to 100) |
 | `view3d`/`camera`/`perspective` | | 3D rotation: `"rotX,rotY,perspective"` e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | | Area gradient fill: `"C1-C2[:angle]"` |
+| `referenceLine`/`refLine` | | Reference line: value or `"value:color:width:dash"` |
+| `colorRule`/`conditionalColor` | | Conditional coloring rule for data points |
+| `increaseColor` | | Waterfall increase color (hex) |
+| `decreaseColor` | | Waterfall decrease color (hex) |
+| `totalColor` | | Waterfall total color (hex) |
+| `smooth` | `false` | Smooth line curves (line/scatter only) |
+| `showMarker`/`showMarkers` | | Toggle markers on line charts |
+| `dataTable` | `false` | Show data table below chart |
+| `roundedCorners` | `false` | Rounded corners on chart area |
+| `preset`/`theme` | | Chart style preset |
+| `plotArea.x/y/w/h` | | Manual layout of plot area |
+| `title.x/y/w/h` | | Manual layout of chart title |
+| `legend.x/y/w/h` | | Manual layout of legend |
+| `legend.overlay` | | Legend overlays chart area |
+| `dataLabel{N}.text` | | Custom text for data label N |
+| `dataLabel{N}.x/y/w/h` | | Manual layout of data label N |
+| `dataLabel{N}.delete` | | Hide/show individual data label N |
+| `dataLabels.separator` | | Label part separator |
+| `dataLabels.numFmt` | | Label number format (e.g., `"0.0%"`) |
+| `dataLabels.showLeaderLines` | | Toggle leader lines |
+| `axisLine`/`axis.line` | | Value axis line: `"color:width:dash"` |
+| `catAxisLine` | | Category axis line: `"color:width:dash"` |
+| `axisVisible`/`axis.visible` | | Hide/show axes |
+| `majorTickMark`/`majorTick` | | Major tick style |
+| `minorTickMark`/`minorTick` | | Minor tick style |
+| `tickLabelPos` | | Tick label position |
+| `axisOrientation`/`axisReverse` | | Reverse axis direction |
+| `logBase`/`logScale` | | Logarithmic scale base |
+| `dispUnits`/`displayUnits` | | Display units (thousands, millions) |
+| `point{N}.color` | | Individual data point color |
+| `invertIfNeg`/`invertIfNegative` | | Invert bars for negative values |
+| `explosion`/`explode` | | Pie slice explosion |
+| `errBars`/`errorBars` | | Error bars type |
+| `combotypes`/`combo.types` | | Per-series chart types in combo |
 
 ## Chart types
 
@@ -69,6 +103,12 @@ Add an embedded chart for data visualization.
 | `radar` | `radar`, `spider` |
 | `stock` | `stock`, `ohlc` |
 | `combo` | `combo` |
+| `waterfall` | `waterfall`, `wf` |
+| `funnel` | `funnel` |
+| `treemap` | `treemap` |
+| `sunburst` | `sunburst` |
+| `histogram` | `histogram` |
+| `boxWhisker` | `boxWhisker` |
 
 ## Examples
 
@@ -105,6 +145,20 @@ officecli add data.xlsx /Sheet1 --type chart \
   --prop comboSplit=1 \
   --prop dataLabels=true
 
+# Waterfall chart
+officecli add data.xlsx /Sheet1 --type chart \
+  --prop chartType=waterfall \
+  --prop title="P&L Waterfall" \
+  --prop data="Flow:Start:1000,Revenue:500,Costs:-300,Tax:-100,Net:1100" \
+  --prop increaseColor=70AD47 --prop decreaseColor=FF0000 --prop totalColor=4472C4
+
+# Funnel chart (extended cx:chart)
+officecli add data.xlsx /Sheet1 --type chart \
+  --prop chartType=funnel \
+  --prop title="Sales Funnel" \
+  --prop series1="Stage:1000,800,400,200,100" \
+  --prop categories="Leads,Qualified,Proposal,Negotiation,Won"
+
 # Chart with cell range references (dotted syntax)
 officecli add data.xlsx /Sheet1 --type chart \
   --prop chartType=column \
@@ -138,4 +192,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

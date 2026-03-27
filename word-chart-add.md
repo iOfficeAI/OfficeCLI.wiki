@@ -8,7 +8,7 @@ Add an embedded chart with configurable type, data series, categories, and styli
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `chartType`/`type` | `column` | `column`, `column3d`, `bar`, `bar3d`, `line`, `pie`, `doughnut`, `area`, `scatter`, `combo`, `bubble`, `radar`/`spider`, `stock`/`ohlc` + modifiers (`stacked`, `percentStacked`, `3d`) |
+| `chartType`/`type` | `column` | `column`, `column3d`, `bar`, `bar3d`, `line`, `pie`, `doughnut`, `area`, `scatter`, `combo`, `bubble`, `radar`/`spider`, `stock`/`ohlc`, `waterfall`/`wf`, `funnel`, `treemap`, `sunburst`, `histogram`, `boxWhisker` + modifiers (`stacked`, `percentStacked`, `3d`) |
 | `title` | - | Title |
 | `data` | - | `Series1:1,2,3;Series2:4,5,6` |
 | `series1`, `series2`, ... | - | Individual series (`Name:val1,val2`) |
@@ -67,4 +67,4 @@ officecli add report.docx /body --type chart --prop chartType=stock --prop categ
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*

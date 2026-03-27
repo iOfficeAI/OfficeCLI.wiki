@@ -125,4 +125,4 @@ officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nIt
 ```
 
 ---
-*Based on OfficeCLI v1.0.23*
+*Based on OfficeCLI v1.0.24*
