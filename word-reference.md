@@ -15,10 +15,10 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Section](word-section) | `/section[N]` | [add](word-section-add), [set](word-section-set) |
 | [Picture](word-picture) | (inline/floating) | [add](word-picture-add) |
 | [Bookmark](word-bookmark) | `/bookmark[Name]` | [add](word-bookmark-add), [set](word-bookmark-set) |
-| [Footnote/Endnote](word-footnote) | `/footnote[N]`, `/endnote[N]` | [add](word-footnote-add) |
+| [Footnote/Endnote](word-footnote) | `/footnote[N]`, `/endnote[N]` | [add](word-footnote-add), remove |
 | [Hyperlink](word-hyperlink) | (inline) | [add](word-hyperlink-add) |
 | [Comment](word-comment) | (attached) | [add](word-comment-add) |
-| [TOC](word-toc) | `/toc[N]` | [add](word-toc-add) |
+| [TOC](word-toc) | `/toc[N]` | [add](word-toc-add), remove |
 | [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
 | [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
 | [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set) |
@@ -87,4 +87,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

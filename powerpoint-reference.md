@@ -53,4 +53,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

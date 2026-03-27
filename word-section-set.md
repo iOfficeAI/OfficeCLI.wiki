@@ -17,6 +17,8 @@ Modify section page layout, orientation, and margins.
 | `colWidths` | alternating values | Custom column widths: `"width,space,width,space,..."` (twips) |
 | `separator`/`sep` | bool | Line between columns |
 
+**Note:** Get returns `pageWidth` and `pageHeight` as unit-qualified cm strings (e.g., `"21cm"`, `"29.7cm"`).
+
 ## Examples
 
 ```bash
@@ -43,4 +45,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

@@ -40,4 +40,4 @@ officecli set slides.pptx / --prop author="John Doe" --prop title="Q4 Review"
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

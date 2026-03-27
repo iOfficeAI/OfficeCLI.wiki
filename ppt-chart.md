@@ -30,4 +30,4 @@ officecli remove slides.pptx /slide[1]/chart[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

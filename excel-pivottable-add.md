@@ -64,4 +64,4 @@ officecli add data.xlsx /Sheet2 --type pivottable \
 - [add - Excel](command-add-excel) - All addable Excel elements
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

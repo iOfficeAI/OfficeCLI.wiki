@@ -32,6 +32,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [merge](command-merge) | Template merge with `{{key}}` placeholders | Yes | [details](command-merge) |
 | [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
 | [skills](command-skills) | Install skill definitions for AI agent clients | No | [details](command-skills) |
+| [install](command-install) | One-step setup: binary + skills + MCP | No | [details](command-install) |
 
 ## JSON Envelope (`--json`)
 
@@ -253,4 +254,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*

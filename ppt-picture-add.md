@@ -45,4 +45,4 @@ officecli add slides.pptx /slide[1] --type picture --prop path=https://example.c
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
 
 ---
-*Based on OfficeCLI v1.0.22*
+*Based on OfficeCLI v1.0.23*
