@@ -18,4 +18,4 @@ officecli add report.docx /body/p[1] --type bookmark --prop name=Introduction --
 ```
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

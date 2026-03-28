@@ -8,13 +8,13 @@ Live HTML preview server that auto-refreshes when the document changes.
 officecli watch <file> [--port N]
 ```
 
-Starts an HTTP server that serves a live HTML preview of a PowerPoint document. The preview automatically refreshes whenever the document is modified via any OfficeCLI command (`set`, `add`, `remove`, `move`, `raw-set`).
+Starts an HTTP server that serves a live HTML preview of an Office document. The preview automatically refreshes whenever the document is modified via any OfficeCLI command (`set`, `add`, `remove`, `move`, `raw-set`). Supports `.pptx`, `.docx`, and `.xlsx` files.
 
 ### Arguments
 
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
-| `file` | FileInfo | Yes | - | PowerPoint document path (`.pptx`) |
+| `file` | FileInfo | Yes | - | Office document path (`.pptx`, `.docx`, `.xlsx`) |
 
 ### Options
 
@@ -36,6 +36,12 @@ Starts an HTTP server that serves a live HTML preview of a PowerPoint document. 
 ```bash
 # Start live preview on default port
 officecli watch slides.pptx
+
+# Word document preview
+officecli watch report.docx
+
+# Excel spreadsheet preview
+officecli watch data.xlsx
 
 # Start on a custom port
 officecli watch slides.pptx --port 3000
@@ -61,9 +67,10 @@ officecli unwatch slides.pptx
 
 ## Notes
 
-- Only available for `.pptx` files.
-- Equations are rendered using KaTeX.
-- The preview includes slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (rendered via Three.js), and zoom objects.
+- Available for `.pptx`, `.docx`, and `.xlsx` files.
+- **PowerPoint:** Slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (Three.js), zoom objects. Equations via KaTeX.
+- **Word:** Full formatting with style inheritance, tables, images, footnotes/endnotes, charts (SVG), equations (KaTeX), headers/footers, page layout from OOXML.
+- **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG), sheet tabs, RTL/i18n support, formula evaluation.
 
 ## See Also
 
@@ -72,4 +79,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

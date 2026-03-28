@@ -59,6 +59,17 @@ officecli get data.xlsx / --depth 2
 officecli set data.xlsx / --prop title="Q4 Report" --prop author="John Doe"
 ```
 
+## Formula Evaluation
+
+OfficeCLI includes a built-in formula evaluator with 150+ functions. Formulas are automatically evaluated at write time and results cached in the workbook.
+
+**Supported categories:** Math (42), Trig (16), Statistical (15), Logical (11), Text (27), Lookup (6: VLOOKUP, HLOOKUP, INDEX, MATCH, OFFSET, INDIRECT), Date/Time (18), Financial (12: FV, PV, PMT, IRR, etc.), Info (12), Conditional aggregation (8: SUMIF, COUNTIF, AVERAGEIF, etc.), Conversion (12).
+
+```bash
+# Formula is auto-evaluated and result cached
+officecli set data.xlsx /Sheet1/B10 --prop formula="=SUM(B2:B9)"
+```
+
 ## View Modes
 
 | Mode | Description |
@@ -68,11 +79,13 @@ officecli set data.xlsx / --prop title="Q4 Report" --prop author="John Doe"
 | `outline` | Structural overview (sheets, tables, charts) |
 | `stats` | Summary statistics (row/column counts, data types) |
 | `issues` | Potential problems (empty sheets, broken formulas, missing refs) |
+| `html` | Interactive HTML with formatting, charts, sheet tabs |
 
 ```bash
-officecli view data.xlsx --mode text
-officecli view data.xlsx --mode stats
-officecli view data.xlsx --mode issues
+officecli view data.xlsx text
+officecli view data.xlsx stats
+officecli view data.xlsx issues
+officecli view data.xlsx html --browser
 ```
 
 ## Raw XML Parts
@@ -94,4 +107,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

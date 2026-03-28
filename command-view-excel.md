@@ -105,6 +105,22 @@ Detects formula errors. Each issue has:
 | `Message` | `Formula error: #REF!` (or `#VALUE!`, `#NAME?`, `#DIV/0!`) |
 | `Context` | The formula text (e.g., `=VLOOKUP(A3,Data!A:B,2)`) |
 
+### html
+
+Renders spreadsheets as interactive HTML with sheet tabs, formatting, charts, and formulas.
+
+**Supports:** cell formatting (fonts, colors, borders, alignment, number formats), merged cells, frozen panes, hidden rows/columns, conditional formatting colors, embedded charts (SVG), sheet tab navigation, RTL/i18n support, print CSS, accessibility (ARIA roles).
+
+**Behavior:**
+- Default: outputs raw HTML to stdout.
+- With `--browser`: opens in default browser.
+- Shows truncation warning when rows/cols exceed display limits.
+
+```bash
+officecli view data.xlsx html
+officecli view data.xlsx html --browser
+```
+
 ## Examples
 
 ```bash
@@ -133,6 +149,10 @@ officecli view data.xlsx stats
 # Quality check
 officecli view data.xlsx issues
 
+# HTML preview
+officecli view data.xlsx html
+officecli view data.xlsx html --browser
+
 # JSON output
 officecli view data.xlsx text --json
 ```
@@ -143,4 +163,4 @@ officecli view data.xlsx text --json
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

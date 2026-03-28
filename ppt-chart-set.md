@@ -108,4 +108,4 @@ officecli set slides.pptx /slide[1]/chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

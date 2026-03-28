@@ -1,6 +1,6 @@
 {
-  "version": "1.0.24",
-  "commit": "c783481",
+  "version": "1.0.25",
+  "commit": "e15394e",
   "date": "2026-03-28",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],

@@ -5,18 +5,31 @@ Install OfficeCLI skill definitions into AI agent clients.
 ## Synopsis
 
 ```bash
-officecli skills <target>
+officecli skills <subcommand> [args]
+officecli skills <target>          # Legacy: install base skill to specific agent
 ```
 
-## Description
+## Subcommands
 
-Installs an OfficeCLI `SKILL.md` reference file into the skills directory of the specified AI agent client. This enables agents to discover OfficeCLI capabilities and usage patterns.
+| Subcommand | Description |
+|------------|-------------|
+| `list` | Show all available skills with install status |
+| `install` | Install base SKILL.md to all detected agents |
+| `install <skill>` | Install a specific specialized skill |
+| `<target>` | Legacy: install base SKILL.md to a specific agent client |
 
-## Arguments
+## Specialized Skills
 
-| Name | Type | Required | Description |
-|------|------|:--------:|-------------|
-| `target` | string | Yes | AI client to install into (see below) |
+| Skill Name | Directory | Description |
+|------------|-----------|-------------|
+| `pptx` | `officecli-pptx` | PowerPoint document operations |
+| `word` / `docx` | `officecli-docx` | Word document operations |
+| `excel` / `xlsx` | `officecli-xlsx` | Excel spreadsheet operations |
+| `morph-ppt` | `officecli-morph-ppt` | Morph-animated presentations |
+| `pitch-deck` | `officecli-pitch-deck` | Investor/product pitch decks |
+| `academic-paper` | `officecli-academic-paper` | Academic papers with TOC/equations |
+| `data-dashboard` | `officecli-data-dashboard` | Data dashboards from tabular data |
+| `financial-model` | `officecli-financial-model` | Formula-driven financial models (3-statement, DCF, cap table) |
 
 ## Supported Targets
 
@@ -36,16 +49,23 @@ Installs an OfficeCLI `SKILL.md` reference file into the skills directory of the
 ## Examples
 
 ```bash
-# Install for Claude Code
+# List all available skills and install status
+officecli skills list
+
+# Install base skill to all detected agents
+officecli skills install
+
+# Install a specific specialized skill
+officecli skills install morph-ppt
+officecli skills install financial-model
+officecli skills install pitch-deck
+
+# Install for a specific agent client (legacy)
 officecli skills claude
-
-# Install for GitHub Copilot
 officecli skills copilot
-
-# Install for OpenAI Codex
 officecli skills codex
 
-# Install for all supported clients
+# Install for all supported clients (legacy)
 officecli skills all
 ```
 
@@ -61,4 +81,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*

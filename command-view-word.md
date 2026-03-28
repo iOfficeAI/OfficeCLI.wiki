@@ -131,6 +131,30 @@ Content Issues ({count}):
 
 **Issue types for `--type` filter:** `format`/`f`, `content`/`c`, `structure`/`s`
 
+## html
+
+Renders the document as a self-contained HTML page with full formatting fidelity.
+
+**Supports:** paragraph/run formatting with style inheritance, tables (including borderless layout tables with merged cells), images with crop, text boxes, shape groups, footnotes/endnotes (superscript links with back-navigation), embedded charts (SVG), math equations (KaTeX), headers/footers, page layout/margins from OOXML, tracked insertions, CJK fonts, theme colors.
+
+**Behavior:**
+- Default: outputs raw HTML to stdout.
+- With `--browser`: writes HTML to a temp file, opens it in the default browser.
+- Supports `--start`/`--end` to limit pages.
+
+```bash
+# Output HTML to stdout
+officecli view report.docx html
+
+# Open in browser
+officecli view report.docx html --browser
+
+# Pipe to file
+officecli view report.docx html > preview.html
+```
+
+For a **live preview** that auto-refreshes on every change, use the [`watch`](command-watch) command instead.
+
 ## Examples
 
 ```bash
@@ -142,6 +166,7 @@ officecli view report.docx outline
 officecli view report.docx stats
 officecli view report.docx issues
 officecli view report.docx issues --type format --limit 10
+officecli view report.docx html
 officecli view report.docx text --json
 ```
 
@@ -151,4 +176,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.24*
+*Based on OfficeCLI v1.0.25*
