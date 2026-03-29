@@ -27,6 +27,7 @@ Starts an HTTP server that serves a live HTML preview of an Office document. The
 - Opens `http://localhost:{port}` in the default browser automatically.
 - Monitors the document file and re-renders HTML on every modification.
 - Any `set`, `add`, `remove`, `move`, or `raw-set` command on the same file triggers an incremental refresh.
+- **Auto-scroll:** The preview automatically scrolls to the changed element after each update.
 - Press `Ctrl+C` to stop the server, or use `unwatch` from another terminal.
 - Works with both direct mode and resident mode.
 - **Idle timeout:** Automatically shuts down after 5 minutes of inactivity (no connected clients and no file changes). This prevents orphaned watch servers from running indefinitely.
@@ -69,7 +70,7 @@ officecli unwatch slides.pptx
 
 - Available for `.pptx`, `.docx`, and `.xlsx` files.
 - **PowerPoint:** Slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (Three.js), zoom objects. Equations via KaTeX.
-- **Word:** Full formatting with style inheritance, tables, images, footnotes/endnotes, charts (SVG), equations (KaTeX), headers/footers, page layout from OOXML.
+- **Word:** Full formatting with style inheritance, tables (floating, conditional formatting, theme borders), images (anchored, crop), drop caps, multi-column sections, footnotes/endnotes (numbering format), TOC, charts (SVG), equations (KaTeX), run borders/shading, CJK support, headers/footers, page layout from OOXML.
 - **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG), sheet tabs, RTL/i18n support, formula evaluation.
 
 ## See Also
@@ -79,4 +80,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.25*
+*Based on OfficeCLI v1.0.26*

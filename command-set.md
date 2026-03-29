@@ -37,6 +37,8 @@ Modifies one or more properties of the element at the specified path. Multiple p
 - Boolean values: `true`/`1`/`yes` (truthy), `false`/`0`/`no`/empty (falsy).
 - Color values: hex RGB without `#` prefix (e.g., `FF0000`).
 - Dimensions: EMU or with unit suffix (`cm`, `in`, `pt`, `px`).
+- **Query-selector paths (PPT/Excel):** You can use CSS-like selector paths in the `set` command to target elements by attribute, e.g., `officecli set slides.pptx "shape[name=Title]" --prop text="Hello"`.
+- **Auto-create styles (Word):** Setting properties on a non-existent `/styles/{StyleId}` path automatically creates the style.
 
 ## See Also
 
@@ -45,4 +47,4 @@ Modifies one or more properties of the element at the specified path. Multiple p
 - [add](command-add) - Add new elements
 
 ---
-*Based on OfficeCLI v1.0.25*
+*Based on OfficeCLI v1.0.26*

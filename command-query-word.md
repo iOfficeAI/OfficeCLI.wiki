@@ -18,6 +18,8 @@ Query selectors for Word documents.
 | `comment` | - | Comments |
 | `field` | - | Document fields |
 | `sdt` | `contentcontrol` | Structured Document Tags (content controls) |
+| `footnote` | - | Footnotes |
+| `endnote` | - | Endnotes |
 
 ## Paragraph Attributes
 
@@ -131,4 +133,4 @@ officecli query report.docx "paragraph[numid]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.25*
+*Based on OfficeCLI v1.0.26*
