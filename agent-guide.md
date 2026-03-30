@@ -77,6 +77,7 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Add field (page number, date) to Word | [word-field-add](word-field-add) |
 | Add page/column break to Word | [word-break-add](word-break-add) |
 | Add content control (SDT) to Word | [word-sdt-add](word-sdt-add) |
+| Add form field (text/checkbox/dropdown) to Word | [word-formfield](word-formfield) |
 | Add Excel sheet | [excel-sheet-add](excel-sheet-add) |
 | Add Excel cell with data | [excel-cell-add](excel-cell-add) |
 | Add Excel chart | [excel-chart-add](excel-chart-add) |
@@ -100,7 +101,8 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Format Word paragraph (style, bold, alignment) | [word-paragraph-set](word-paragraph-set) |
 | Format Word run (font, color, underline) | [word-run-set](word-run-set) |
 | Format Word table / row / cell | [word-table-set](word-table-set) |
-| Set Word document metadata | [word-document-set](word-document-set) |
+| Set Word document metadata / protection | [word-document-set](word-document-set) |
+| Fill / update Word form fields | [word-formfield](word-formfield) |
 | Set Word watermark text/color | [word-watermark-set](word-watermark-set) |
 | Format Excel cell (value, font, fill, border) | [excel-cell-set](excel-cell-set) |
 | Merge Excel cells | [excel-cell-set](excel-cell-set) |

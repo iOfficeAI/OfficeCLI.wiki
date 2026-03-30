@@ -59,5 +59,7 @@ officecli set report.docx / --prop protection=none
 > **Note:** Batch set via selector path is also supported:
 > `officecli set doc.docx 'paragraph[style=Heading1]' --prop font=Arial`
 
+> **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
+
 ---
 *Based on OfficeCLI v1.0.27*

@@ -8,7 +8,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 
 | Format | Reference | Elements |
 |--------|-----------|----------|
-| Word (.docx) | [Word Reference](word-reference) | [Paragraph](word-paragraph), [Table](word-table), [Picture](word-picture), [Chart](word-chart), [Watermark](word-watermark), ... |
+| Word (.docx) | [Word Reference](word-reference) | [Paragraph](word-paragraph), [Table](word-table), [Picture](word-picture), [Chart](word-chart), [Watermark](word-watermark), [Form Field](word-formfield), ... |
 | Excel (.xlsx) | [Excel Reference](excel-reference) | [Cell](excel-cell), [Sheet](excel-sheet), [Chart](excel-chart), [Table](excel-table), [Validation](excel-validation), ... |
 | PowerPoint (.pptx) | [PowerPoint Reference](powerpoint-reference) | [Slide](ppt-slide), [Shape](ppt-shape), [Chart](ppt-chart), [Table](ppt-table), [Picture](ppt-picture), ... |
 

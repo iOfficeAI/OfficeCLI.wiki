@@ -25,7 +25,7 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Field](word-field) | (inline) | [add](word-field-add) |
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
 | [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
-| Form Field | `/formfield[N]` or `/formfield[Name]` | add, set, get |
+| [Form Field](word-formfield) | `/formfield[N]` or `/formfield[Name]` | [add](word-formfield), [set](word-formfield), get |
 
 ## Path Aliases
 
