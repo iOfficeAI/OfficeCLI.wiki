@@ -107,4 +107,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

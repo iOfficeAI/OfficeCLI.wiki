@@ -23,4 +23,4 @@ Settable elements in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

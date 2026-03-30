@@ -1,6 +1,6 @@
 {
-  "version": "1.0.26",
-  "commit": "711af6a",
+  "version": "1.0.27",
+  "commit": "3b81f95",
   "date": "2026-03-30",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],
@@ -61,6 +61,8 @@
     "src/officecli/Handlers/Pptx/PowerPointHandler.SvgPreview.cs": ["command-view-ppt.md"],
     "src/officecli/Core/McpServer.cs": ["command-mcp.md"],
     "src/officecli/Core/SkillInstaller.cs": ["command-skills.md"],
-    "src/officecli/Handlers/Word/WordHandler.Mutations.cs": ["word-reference.md"]
+    "src/officecli/Handlers/Word/WordHandler.Mutations.cs": ["word-reference.md"],
+    "src/officecli/Handlers/Word/WordHandler.FormFields.cs": ["word-formfield.md"],
+    "src/officecli/Handlers/Word/WordHandler.View.cs": ["command-view-word.md"]
   }
 }

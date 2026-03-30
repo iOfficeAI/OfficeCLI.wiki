@@ -12,6 +12,8 @@ Plain text content with element paths.
 [/body/p[N]] • bulleted item (list prefix)
 [/body/tbl[N]] [Table: {rows} rows]
 [/body/oMathPara[N]] [Equation] readable math text
+[/body/p[N]] [sdt:TagName] content control text
+[/body/p[N]] [ff:fieldName|text|value]
 ... (showed {N} rows, {total} total, use --start/--end to view more)
 ```
 
@@ -176,4 +178,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

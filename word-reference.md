@@ -25,6 +25,7 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Field](word-field) | (inline) | [add](word-field-add) |
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
 | [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
+| Form Field | `/formfield[N]` or `/formfield[Name]` | add, set, get |
 
 ## Path Aliases
 
@@ -99,4 +100,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

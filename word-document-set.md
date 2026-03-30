@@ -25,6 +25,9 @@ Set document-level metadata and page setup properties.
 | `marginLeft` | integer (twips) | Left margin |
 | `marginRight` | integer (twips) | Right margin |
 
+| `protection` | `readOnly`, `comments`, `trackedChanges`, `forms`, `none` | Document protection mode |
+| `accept-changes` | `all` | Accept all tracked changes |
+| `reject-changes` | `all` | Reject all tracked changes |
 | `find` | text | Search text (used with `replace`) |
 | `replace` | text | Replacement text |
 | `scope` | `all` (default), `body`, `headers`, `footers` | Find/replace scope |
@@ -45,10 +48,16 @@ officecli set report.docx / --prop find="Draft" --prop replace="Final" --prop sc
 
 # Find and replace only in headers and footers
 officecli set report.docx / --prop find="CONFIDENTIAL" --prop replace="PUBLIC" --prop scope=headers
+
+# Protect document (only form fields editable)
+officecli set report.docx / --prop protection=forms
+
+# Remove protection
+officecli set report.docx / --prop protection=none
 ```
 
 > **Note:** Batch set via selector path is also supported:
 > `officecli set doc.docx 'paragraph[style=Heading1]' --prop font=Arial`
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

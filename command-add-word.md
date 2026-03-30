@@ -28,6 +28,7 @@ Addable element types in Word documents.
 | `field` | `pagenum`, `pagenumber`, `numpages`, `date` | `/body/p[N]`, `/body` | [Word-Field-Add](word-field-add) |
 | `pagebreak`/`break` | `columnbreak` | `/body/p[N]`, `/body` | [Word-Break-Add](word-break-add) |
 | `sdt` | `contentcontrol` | `/body`, `/body/p[N]` | [Word-SDT-Add](word-sdt-add) |
+| `formfield` | `ff` | `/body` | [Word-FormField](word-formfield) |
 
 ## See Also
 
@@ -35,4 +36,4 @@ Addable element types in Word documents.
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*

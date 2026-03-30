@@ -44,6 +44,7 @@ officecli skills <target>          # Legacy: install base skill to specific agen
 | OpenClaw | `openclaw` | `~/.openclaw/skills/officecli/` |
 | NanoBot | `nanobot` | `~/.nanobot/workspace/skills/officecli/` |
 | ZeroClaw | `zeroclaw` | `~/.zeroclaw/workspace/skills/officecli/` |
+| OpenCode | `opencode` | `~/.opencode/skills/officecli/` |
 | All clients | `all` | Auto-detects installed tools and installs to all |
 
 ## Examples
@@ -81,4 +82,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.26*
+*Based on OfficeCLI v1.0.27*
