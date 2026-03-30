@@ -124,5 +124,24 @@ officecli add slides.pptx /slide[1] --type shape --prop preset=ellipse --prop fi
 officecli add slides.pptx /slide[1] --type shape --prop "text=Item 1\nItem 2\nItem 3" --prop list=bullet --prop x=2cm --prop y=5cm --prop width=20cm --prop height=8cm
 ```
 
+## Output
+
+PPT Add and Set for spatial elements return coordinate info and overlap warnings:
+
+```
+Added shape at /slide[1]/shape[3]
+  x: 2cm  y: 5cm  width: 20cm  height: 8cm
+```
+
+If a new or repositioned element has the same (x, y) as an existing sibling:
+
+```
+Added shape at /slide[1]/shape[3]
+  x: 5cm  y: 5cm  width: 10cm  height: 5cm
+  WARNING: Same position as Title 1
+```
+
+This helps AI agents detect layout collisions and use distinct positions.
+
 ---
 *Based on OfficeCLI v1.0.27*

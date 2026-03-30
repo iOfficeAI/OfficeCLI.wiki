@@ -156,5 +156,15 @@ Set properties on a specific paragraph.
 officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop align=center
 ```
 
+## Output
+
+When setting position-related properties (`x`, `y`, `width`, `height`), the output includes coordinate info and overlap warnings:
+
+```
+Updated /slide[1]/shape[1]: x=5cm, y=5cm
+  x: 5cm  y: 5cm  width: 10cm  height: 5cm
+  WARNING: Same position as Title 1
+```
+
 ---
 *Based on OfficeCLI v1.0.27*
