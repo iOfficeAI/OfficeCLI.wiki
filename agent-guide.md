@@ -43,8 +43,15 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Task | Page |
 |---|---|
 | View Word text / structure / issues | [command-view-word](command-view-word) |
+| View Word as HTML (formatting, tables, images, equations, charts) | [command-view-word](command-view-word) |
 | View Excel data / formulas / stats | [command-view-excel](command-view-excel) |
+| View Excel as HTML (formatting, charts, sheet tabs, frozen panes) | [command-view-excel](command-view-excel) |
 | View PPT slides / shapes / issues | [command-view-ppt](command-view-ppt) |
+| View PPT as HTML (shapes, charts, 3D, equations) | [command-view-ppt](command-view-ppt) |
+| View PPT as SVG (native rendering, no JS) | [command-view-ppt](command-view-ppt) |
+| Live preview with auto-refresh (all formats) | [command-watch](command-watch) |
+
+**View modes:** `text`, `annotated`, `outline`, `stats`, `issues`, `html`, `svg` (PPT only)
 
 ### get - Read element details
 
@@ -59,77 +66,161 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Task | Page |
 |---|---|
 | Find Word paragraphs by style / runs by font / images without alt | [command-query-word](command-query-word) |
+| Find Word footnotes / endnotes | [command-query-word](command-query-word) |
 | Find Excel cells by value / formula / type | [command-query-excel](command-query-excel) |
 | Find PPT shapes by text / font / pictures without alt | [command-query-ppt](command-query-ppt) |
 
 ### add - Create new elements
 
+#### Word
+
 | Task | Page |
 |---|---|
-| Add text to Word | [word-paragraph-add](word-paragraph-add) |
-| Add table to Word | [word-table-add](word-table-add) |
-| Add image to Word | [word-picture-add](word-picture-add) |
-| Add equation to Word | [word-equation-add](word-equation-add) |
-| Add chart to Word | [word-chart-add](word-chart-add) |
-| Add watermark to Word | [word-watermark-add](word-watermark-add) |
-| Add header/footer to Word | [word-header-footer-add](word-header-footer-add) |
-| Add bookmark to Word | [word-bookmark-add](word-bookmark-add) |
-| Add field (page number, date) to Word | [word-field-add](word-field-add) |
-| Add page/column break to Word | [word-break-add](word-break-add) |
-| Add content control (SDT) to Word | [word-sdt-add](word-sdt-add) |
-| Add form field (text/checkbox/dropdown) to Word | [word-formfield](word-formfield) |
-| Add Excel sheet | [excel-sheet-add](excel-sheet-add) |
-| Add Excel cell with data | [excel-cell-add](excel-cell-add) |
-| Add Excel chart | [excel-chart-add](excel-chart-add) |
-| Add Excel table | [excel-table-add](excel-table-add) |
-| Add Excel validation | [excel-validation-add](excel-validation-add) |
-| Add Excel named range | [excel-namedrange-add](excel-namedrange-add) |
-| Add Excel pivot table | [excel-pivottable-add](excel-pivottable-add) |
-| Add Excel shape / textbox | [excel-shape-add](excel-shape-add) |
-| Add PPT slide | [ppt-slide-add](ppt-slide-add) |
-| Add PPT shape / textbox | [ppt-shape-add](ppt-shape-add) |
-| Add PPT chart | [ppt-chart-add](ppt-chart-add) |
-| Add PPT image | [ppt-picture-add](ppt-picture-add) |
-| Add PPT table | [ppt-table-add](ppt-table-add) |
-| Add PPT video / audio | [ppt-video-add](ppt-video-add) |
-| Add PPT zoom (slide zoom) | [ppt-zoom-add](ppt-zoom-add) |
+| Add paragraph (text, heading, list) | [word-paragraph-add](word-paragraph-add) |
+| Add text run with formatting | [word-run-add](word-run-add) |
+| Add table | [word-table-add](word-table-add) |
+| Add image (inline/floating) | [word-picture-add](word-picture-add) |
+| Add chart | [word-chart-add](word-chart-add) |
+| Add header / footer | [word-header-footer-add](word-header-footer-add) |
+| Add section break | [word-section-add](word-section-add) |
+| Add watermark | [word-watermark-add](word-watermark-add) |
+| Add bookmark | [word-bookmark-add](word-bookmark-add) |
+| Add footnote / endnote | [word-footnote-add](word-footnote-add) |
+| Add hyperlink | [word-hyperlink-add](word-hyperlink-add) |
+| Add comment | [word-comment-add](word-comment-add) |
+| Add table of contents | [word-toc-add](word-toc-add) |
+| Add equation (LaTeX) | [word-equation-add](word-equation-add) |
+| Add custom style | [word-style-add](word-style-add) |
+| Add field (page number, date) | [word-field-add](word-field-add) |
+| Add page / column break | [word-break-add](word-break-add) |
+| Add content control (SDT) | [word-sdt-add](word-sdt-add) |
+| Add form field (text/checkbox/dropdown) | [word-formfield](word-formfield) |
+
+#### Excel
+
+| Task | Page |
+|---|---|
+| Add sheet | [excel-sheet-add](excel-sheet-add) |
+| Add cell with data | [excel-cell-add](excel-cell-add) |
+| Add chart | [excel-chart-add](excel-chart-add) |
+| Add table (ListObject) | [excel-table-add](excel-table-add) |
+| Add data validation | [excel-validation-add](excel-validation-add) |
+| Add named range | [excel-namedrange-add](excel-namedrange-add) |
+| Add picture / image | [excel-picture-add](excel-picture-add) |
+| Add shape / textbox | [excel-shape-add](excel-shape-add) |
+| Add comment / note | [excel-comment-add](excel-comment-add) |
+| Add conditional formatting (data bar, color scale, icon set) | [excel-conditionalformatting-add](excel-conditionalformatting-add) |
+| Add autofilter | [excel-autofilter-add](excel-autofilter-add) |
+| Add sparkline (inline mini-chart) | [excel-sparkline-add](excel-sparkline-add) |
+| Add pivot table | [excel-pivottable-add](excel-pivottable-add) |
+| Import CSV / TSV data | [command-reference](command-reference) |
+
+#### PowerPoint
+
+| Task | Page |
+|---|---|
+| Add slide | [ppt-slide-add](ppt-slide-add) |
+| Add shape / textbox | [ppt-shape-add](ppt-shape-add) |
+| Add chart | [ppt-chart-add](ppt-chart-add) |
+| Add image | [ppt-picture-add](ppt-picture-add) |
+| Add table | [ppt-table-add](ppt-table-add) |
+| Add connector line | [ppt-connector-add](ppt-connector-add) |
+| Add group | [ppt-group-add](ppt-group-add) |
+| Add video / audio | [ppt-video-add](ppt-video-add) |
+| Add equation (LaTeX) | [ppt-equation-add](ppt-equation-add) |
+| Add speaker notes | [ppt-notes-add](ppt-notes-add) |
+| Add slide zoom | [ppt-zoom-add](ppt-zoom-add) |
+| Add 3D model (.glb) | [ppt-3dmodel-add](ppt-3dmodel-add) |
+| Add text run to shape | [ppt-run-add](ppt-run-add) |
+| Add paragraph to shape | [ppt-paragraph-add](ppt-paragraph-add) |
 
 ### set - Modify element properties
 
+#### Word
+
 | Task | Page |
 |---|---|
-| Format Word paragraph (style, bold, alignment) | [word-paragraph-set](word-paragraph-set) |
-| Format Word run (font, color, underline) | [word-run-set](word-run-set) |
-| Format Word table / row / cell | [word-table-set](word-table-set) |
-| Set Word document metadata / protection | [word-document-set](word-document-set) |
-| Fill / update Word form fields | [word-formfield](word-formfield) |
-| Set Word watermark text/color | [word-watermark-set](word-watermark-set) |
-| Format Excel cell (value, font, fill, border) | [excel-cell-set](excel-cell-set) |
-| Merge Excel cells | [excel-cell-set](excel-cell-set) |
-| Set Excel formula | [excel-cell-set](excel-cell-set) |
-| Freeze Excel panes | [excel-sheet](excel-sheet) |
-| Set PPT slide background / transition | [ppt-slide-set](ppt-slide-set) |
-| Format PPT shape (text, fill, animation) | [ppt-shape-set](ppt-shape-set) |
-| Set PPT slide size | [ppt-presentation-set](ppt-presentation-set) |
-| Set PPT picture crop / alt text | [ppt-picture-set](ppt-picture-set) |
-| Set PPT theme colors / fonts | [ppt-theme](ppt-theme) |
-| Align / distribute PPT shapes | [ppt-slide-set](ppt-slide-set) |
-| Set PPT connector line style | [ppt-connector](ppt-connector) |
-| Set PPT group position / size | [ppt-group](ppt-group) |
+| Format paragraph (style, bold, alignment, indent) | [word-paragraph-set](word-paragraph-set) |
+| Format run (font, color, underline, strike) | [word-run-set](word-run-set) |
+| Format table / row / cell | [word-table-set](word-table-set) |
+| Set document metadata / protection | [word-document-set](word-document-set) |
+| Accept / reject tracked changes | [word-document-set](word-document-set) |
+| Find and replace text | [word-document-set](word-document-set) |
+| Fill / update form fields | [word-formfield](word-formfield) |
+| Set watermark text / color | [word-watermark-set](word-watermark-set) |
+| Set header / footer content | [word-header-footer-set](word-header-footer-set) |
+| Set section margins / orientation / columns | [word-section-set](word-section-set) |
+| Set bookmark content | [word-bookmark-set](word-bookmark-set) |
+| Set hyperlink url / text | [word-reference](word-reference) |
+| Modify style definition (font, size, color, borders) | [word-style-set](word-style-set) |
+| Modify chart properties | [word-chart-set](word-chart-set) |
+
+#### Excel
+
+| Task | Page |
+|---|---|
+| Format cell (value, font, fill, border, formula) | [excel-cell-set](excel-cell-set) |
+| Merge / unmerge cells | [excel-cell-set](excel-cell-set) |
+| Freeze / unfreeze panes | [excel-sheet](excel-sheet) |
+| Modify chart properties | [excel-chart-set](excel-chart-set) |
+| Modify table properties | [excel-table-set](excel-table-set) |
+| Modify named range | [excel-namedrange-set](excel-namedrange-set) |
+| Modify picture properties | [excel-picture-set](excel-picture-set) |
+| Modify data validation | [excel-validation-set](excel-validation-set) |
+| Modify sparkline properties | [excel-sparkline](excel-sparkline) |
+| Modify pivot table | [excel-pivottable-set](excel-pivottable-set) |
+| Set document properties (title, author) | [excel-reference](excel-reference) |
+
+#### PowerPoint
+
+| Task | Page |
+|---|---|
+| Set slide background / transition / morph | [ppt-slide-set](ppt-slide-set) |
+| Format shape (text, fill, animation, effects) | [ppt-shape-set](ppt-shape-set) |
+| Set slide size / document properties | [ppt-presentation-set](ppt-presentation-set) |
+| Set picture crop / alt text | [ppt-picture-set](ppt-picture-set) |
+| Set theme colors / fonts | [ppt-theme](ppt-theme) |
+| Align / distribute shapes on slide | [ppt-slide-set](ppt-slide-set) |
+| Modify chart properties | [ppt-chart-set](ppt-chart-set) |
+| Modify table / row / cell | [ppt-table-set](ppt-table-set) |
+| Set connector line style | [ppt-connector](ppt-connector) |
+| Set group position / size | [ppt-group](ppt-group) |
+| Set video / audio properties | [ppt-video-set](ppt-video-set) |
 | Check morph compatibility | [ppt-morph-check](ppt-morph-check) |
 
-### remove / move / raw
+### Advanced features
+
+| Task | Page |
+|---|---|
+| Template merge (`{{key}}` placeholders) | [command-merge](command-merge) |
+| Import CSV / TSV into Excel | [command-reference](command-reference) |
+| Accept / reject Word tracked changes | [word-document-set](word-document-set) |
+| Protect Word document (forms, read-only) | [word-document-set](word-document-set) |
+| Excel formula evaluator (150+ functions, auto-eval) | [excel-reference](excel-reference) |
+| Set document properties (title, author, etc.) | [word-document-set](word-document-set), [excel-reference](excel-reference), [ppt-presentation-set](ppt-presentation-set) |
+| Property auto-correction (typo fix) | [command-reference](command-reference) |
+| Human-friendly path aliases (paragraph→p, table→tbl) | [word-reference](word-reference) |
+
+### remove / move / batch
 
 | Task | Page |
 |---|---|
 | Remove any element | [command-remove](command-remove) |
 | Move / reorder elements | [command-move](command-move) |
 | Swap two elements | [command-swap](command-swap) |
+| Batch multiple commands | [command-batch](command-batch) |
+| Validate document | [command-validate](command-validate) |
 | Raw XML for Word | [command-raw-word](command-raw-word) |
 | Raw XML for Excel | [command-raw-excel](command-raw-excel) |
 | Raw XML for PPT | [command-raw-ppt](command-raw-ppt) |
-| Batch multiple commands | [command-batch](command-batch) |
-| Validate document | [command-validate](command-validate) |
+
+### AI integration
+
+| Task | Page |
+|---|---|
+| Built-in MCP server for AI agents | [command-mcp](command-mcp) |
+| Install skill definitions for AI tools | [command-skills](command-skills) |
+| One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
 ---
 *Based on OfficeCLI v1.0.27*
