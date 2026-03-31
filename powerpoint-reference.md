@@ -18,12 +18,20 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Connector](ppt-connector) | via shape index | [add](ppt-connector-add), set, get |
 | [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add), set, get |
 | [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set) |
-| [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add) |
+| [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add), set |
+| Slide Master | `/slidemaster[N]` | get, set (name, shapes) |
+| Slide Layout | `/slidelayout[N]` | get, set (name, shapes) |
 | [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add), set, get |
 | [Run](ppt-run) | `/slide[N]/shape[M]/paragraph[P]/run[R]` | [add](ppt-run-add), set, get |
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
 | [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 | [3D Model](ppt-3dmodel) | `/slide[N]/model3d[M]` | [add](ppt-3dmodel-add), set, get, remove |
+
+## Path Shortcuts
+
+| Shorthand | Expands to | Description |
+|-----------|-----------|-------------|
+| `/slide[1]/table[1]/cell[2,3]` | `/slide[1]/table[1]/tr[2]/tc[3]` | Table cell by row,col |
 
 ## View Modes
 
@@ -53,4 +61,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

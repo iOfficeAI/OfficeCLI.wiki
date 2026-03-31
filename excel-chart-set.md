@@ -121,4 +121,4 @@ officecli set data.xlsx /Sheet1/chart[1] --prop axisLine="333333:1:solid" --prop
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

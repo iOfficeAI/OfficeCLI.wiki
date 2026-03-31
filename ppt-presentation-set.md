@@ -19,6 +19,8 @@ Modify presentation-level properties such as slide dimensions, aspect ratio, and
 | `keywords` | Keywords | `"Q4, revenue"` |
 | `lastmodifiedby` | Last modified by | `"Jane"` |
 | `revision` | Revision number | `"2"` |
+| `defaultFont` / `font` | Default theme font | `"Arial"` |
+| `find` + `replace` | Find and replace text across all slides | `find="old" replace="new"` |
 
 ## Examples
 
@@ -37,7 +39,13 @@ officecli set slides.pptx / --prop slideSize=4:3
 
 # Set document properties
 officecli set slides.pptx / --prop author="John Doe" --prop title="Q4 Review"
+
+# Set default font for entire presentation
+officecli set slides.pptx / --prop defaultFont=Arial
+
+# Find and replace text across all slides
+officecli set slides.pptx / --prop find="2025" --prop replace="2026"
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

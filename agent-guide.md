@@ -168,8 +168,12 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Modify picture properties | [excel-picture-set](excel-picture-set) |
 | Modify data validation | [excel-validation-set](excel-validation-set) |
 | Modify sparkline properties | [excel-sparkline](excel-sparkline) |
-| Modify pivot table | [excel-pivottable-set](excel-pivottable-set) |
+| Modify pivot table (rows, cols, values, filters) | [excel-pivottable-set](excel-pivottable-set) |
 | Set document properties (title, author) | [excel-reference](excel-reference) |
+| Find and replace text | [excel-reference](excel-reference) |
+| Column auto-fit | [excel-reference](excel-reference) |
+| Toggle gridlines / row-col headers | [excel-reference](excel-reference) |
+| Reorder sheets | [excel-reference](excel-reference) |
 
 #### PowerPoint
 
@@ -187,6 +191,11 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Set group position / size | [ppt-group](ppt-group) |
 | Set video / audio properties | [ppt-video-set](ppt-video-set) |
 | Check morph compatibility | [ppt-morph-check](ppt-morph-check) |
+| Change slide layout | [ppt-slide-set](ppt-slide-set) |
+| Set default font for presentation | [ppt-presentation-set](ppt-presentation-set) |
+| Find and replace text across slides | [ppt-presentation-set](ppt-presentation-set) |
+| Modify slide master / layout shapes | [powerpoint-reference](powerpoint-reference) |
+| Set equation formula | [powerpoint-reference](powerpoint-reference) |
 
 ### Advanced features
 
@@ -200,6 +209,11 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Set document properties (title, author, etc.) | [word-document-set](word-document-set), [excel-reference](excel-reference), [ppt-presentation-set](ppt-presentation-set) |
 | Property auto-correction (typo fix) | [command-reference](command-reference) |
 | Human-friendly path aliases (paragraph→p, table→tbl) | [word-reference](word-reference) |
+| Find and replace text (Word/Excel/PPT) | [word-document-set](word-document-set), [excel-reference](excel-reference), [ppt-presentation-set](ppt-presentation-set) |
+| CJK-aware text overflow check for PPT | [powerpoint-reference](powerpoint-reference) |
+| Batch with inline JSON (`--commands '[...]'`) | [command-batch](command-batch) |
+| Sheet index addressing (`/[1]`, `/[2]`) | [excel-reference](excel-reference) |
+| Chart data from cell range (`dataRange=Sheet1!A1:D5`) | [excel-chart-add](excel-chart-add) |
 
 ### remove / move / batch
 
@@ -223,4 +237,4 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

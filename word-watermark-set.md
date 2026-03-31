@@ -21,4 +21,4 @@ officecli set report.docx /watermark --prop text=APPROVED --prop color=00FF00
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

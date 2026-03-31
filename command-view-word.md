@@ -81,7 +81,7 @@ Style and font usage statistics.
 
 **Output format:**
 ```
-Paragraphs: {N} | Total Characters: {N}
+Paragraphs: {N} | Words: {N} | Total Characters: {N}
 
 Style Distribution:
   Normal: {count}
@@ -178,4 +178,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

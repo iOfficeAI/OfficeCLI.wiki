@@ -14,7 +14,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 
 | Command | Purpose | Modifies Document | Reference |
 |---------|---------|:-:|---|
-| [create](command-create) | Create a blank Office document | - | [details](command-create) |
+| [create](command-create) / `new` | Create a blank Office document | - | [details](command-create) |
 | [open](command-open) | Start resident process (keep document in memory) | No | [details](command-open) |
 | [close](command-open) | Stop resident process and save | Yes | [details](command-open) |
 | [view](command-view) | View document content in various modes | No | [details](command-view) |
@@ -254,4 +254,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

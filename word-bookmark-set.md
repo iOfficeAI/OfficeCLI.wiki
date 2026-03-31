@@ -18,4 +18,4 @@ officecli set report.docx "/bookmark[Introduction]" --prop text="Updated introdu
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

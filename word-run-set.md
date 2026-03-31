@@ -26,6 +26,7 @@ Modify run character formatting, text content, and inline features.
 | `outline`, `shadow`, `emboss`, `imprint` | bool | Text effects |
 | `noProof` | bool | No spell check |
 | `rtl` | bool | Right-to-left |
+| `charSpacing`/`letterSpacing`/`spacing` | pt (e.g., `2pt`) | Character spacing |
 | `shading`/`shd` | shading format | Background |
 | `link` | URL or `none` | Hyperlink |
 | `formula` | LaTeX string | Replace with inline math |
@@ -66,4 +67,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

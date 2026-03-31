@@ -30,4 +30,4 @@ officecli set report.docx /styles/Heading1 --prop font=Arial --prop size=16 --pr
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

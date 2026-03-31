@@ -6,7 +6,7 @@ Complete reference for OfficeCLI operations on Excel documents.
 
 | Element | Path | Operations |
 |---------|------|------------|
-| [Sheet](excel-sheet) | `/{SheetName}` | [add](excel-sheet-add) |
+| [Sheet](excel-sheet) | `/{SheetName}` or `/[N]` | [add](excel-sheet-add), move |
 | [Cell](excel-cell) | `/{SheetName}/A1` | [add](excel-cell-add), [set](excel-cell-set) |
 | [Validation](excel-validation) | `/{SheetName}/validation[N]` | [add](excel-validation-add), [set](excel-validation-set) |
 | [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set), remove |
@@ -33,6 +33,33 @@ Excel-native path notation is accepted as an alias for DOM-style paths:
 | `Sheet1!A:A` | `/Sheet1/col[A]` | Whole column (Col:Col notation) |
 
 Both notations work in all commands (`get`, `set`, `add`, `remove`, `query`).
+
+Sheets can also be addressed by 1-based index: `/[1]` resolves to the first sheet, `/[2]` to the second, etc.
+
+## Find & Replace
+
+```bash
+# Document-wide find and replace
+officecli set data.xlsx / --prop find="2025" --prop replace="2026"
+
+# Sheet-level find and replace
+officecli set data.xlsx /Sheet1 --prop find="Draft" --prop replace="Final"
+```
+
+## Sheet Operations
+
+```bash
+# Reorder sheet to position 1
+officecli move data.xlsx /Sheet2 --index 1
+
+# Column auto-fit (single column or all)
+officecli set data.xlsx /Sheet1/col[A] --prop autoFit=true
+officecli set data.xlsx /Sheet1 --prop autoFit=true
+
+# Toggle gridlines and row/column headers
+officecli set data.xlsx /Sheet1 --prop gridlines=false
+officecli set data.xlsx /Sheet1 --prop headings=false
+```
 
 ## Workbook Root
 
@@ -107,4 +134,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

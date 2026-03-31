@@ -11,6 +11,7 @@ Add an embedded chart for data visualization.
 | `chartType` | *(required)* | Chart type (see types below) |
 | `title` | | Chart title |
 | `data` | | Inline data: `Series1:1,2,3;Series2:4,5,6` |
+| `dataRange` | | Cell range reference (e.g., `Sheet1!A1:D5`), auto-reads headers and values |
 | `series1`, `series2`, ... | | Named series: `Name:val1,val2,val3` |
 | `categories` | | Category labels (comma-separated, e.g., `Q1,Q2,Q3,Q4`), or cell range (e.g., `Sheet1!A2:A13`) |
 | `series1.name`, `series1.values`, `series1.categories` | | Dotted syntax: series name, values as cell range (e.g., `Sheet1!B2:B13`), per-series categories |
@@ -192,4 +193,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

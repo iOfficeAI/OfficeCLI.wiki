@@ -5,14 +5,14 @@ Execute multiple commands in a single open/save cycle.
 ## Synopsis
 
 ```
-officecli batch <file> [--input <file>] [--stop-on-error] [--json]
+officecli batch <file> [--input <file>] [--commands '<json>'] [--stop-on-error] [--json]
 ```
 
 ## Description
 
 Executes a sequence of commands from a JSON array, opening the document once and saving once at the end. This is more efficient than running individual commands and ensures all changes are applied atomically.
 
-Commands are read from a JSON file (`--input`) or from stdin.
+Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or from stdin.
 
 ## Arguments
 
@@ -212,4 +212,4 @@ officecli batch report.docx --input commands.json --stop-on-error
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*

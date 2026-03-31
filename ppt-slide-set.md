@@ -13,6 +13,7 @@ Modify slide properties including background, transition, advance timing, and sp
 | `advanceTime` | milliseconds | Auto-advance delay |
 | `advanceClick` | bool | Advance on click |
 | `notes` | text | Speaker notes |
+| `layout` | layout name | Change slide layout (e.g., `Title and Content`, `titleOnly`, `blank`) |
 | `align` | alignment value | Align shapes on slide |
 | `distribute` | `horizontal`, `vertical` | Distribute shapes evenly |
 
@@ -98,4 +99,4 @@ officecli set slides.pptx /slide[1] --prop distribute=horizontal --prop targets=
 ```
 
 ---
-*Based on OfficeCLI v1.0.27*
+*Based on OfficeCLI v1.0.28*
