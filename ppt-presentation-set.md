@@ -21,6 +21,45 @@ Modify presentation-level properties such as slide dimensions, aspect ratio, and
 | `revision` | Revision number | `"2"` |
 | `defaultFont` / `font` | Default theme font | `"Arial"` |
 | `find` + `replace` | Find and replace text across all slides | `find="old" replace="new"` |
+| `firstSlideNum` | First slide number (default 1) | `2` |
+| `rtl` | Right-to-left layout | `true` / `false` |
+| `compatMode` | Compatibility mode | `true` / `false` |
+| `removePersonalInfo` | Remove personal info on save | `true` / `false` |
+
+### Show Properties
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| `show.loop` | Loop continuously | `true` / `false` |
+| `show.narration` | Play narration | `true` / `false` |
+| `show.animation` | Show animations | `true` / `false` |
+| `show.useTimings` | Use slide timings | `true` / `false` |
+
+### Printing Properties
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| `print.what` | Print output | `slides`, `handouts`, `notes`, `outline` |
+| `print.colorMode` | Color mode | `color`, `grayscale`, `blackAndWhite` |
+| `print.hiddenSlides` | Print hidden slides | `true` / `false` |
+| `print.scaleToFitPaper` | Scale to fit paper | `true` / `false` |
+| `print.frameSlides` | Frame slides | `true` / `false` |
+
+### Theme (all formats)
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| `theme.color.<slot>` | Theme color (dk1, lt1, accent1-6, hlink, folHlink) | `FF0000` |
+| `theme.font.major.latin` | Major (heading) Latin font | `Arial` |
+| `theme.font.minor.latin` | Minor (body) Latin font | `Calibri` |
+
+### Extended Properties (all formats)
+
+| Property | Description | Example |
+|----------|-------------|---------|
+| `extended.template` | Template name | `"Template.potx"` |
+| `extended.manager` | Manager | `"Jane"` |
+| `extended.company` | Company | `"Acme Corp"` |
 
 ## Examples
 
@@ -48,4 +87,4 @@ officecli set slides.pptx / --prop find="2025" --prop replace="2026"
 ```
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

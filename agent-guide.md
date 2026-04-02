@@ -214,6 +214,8 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Batch with inline JSON (`--commands '[...]'`) | [command-batch](command-batch) |
 | Sheet index addressing (`/[1]`, `/[2]`) | [excel-reference](excel-reference) |
 | Chart data from cell range (`dataRange=Sheet1!A1:D5`) | [excel-chart-add](excel-chart-add) |
+| Document-level settings (docDefaults, calc, print, show, theme) | [word-document-set](word-document-set), [ppt-presentation-set](ppt-presentation-set) |
+| Word HTML preview by page (`--page 1,3,5`) | [command-view-word](command-view-word) |
 
 ### remove / move / batch
 
@@ -237,4 +239,4 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

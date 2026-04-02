@@ -15,4 +15,4 @@ officecli query report.docx "equation"
 ```
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

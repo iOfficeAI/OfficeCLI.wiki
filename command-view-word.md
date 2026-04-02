@@ -137,12 +137,13 @@ Content Issues ({count}):
 
 Renders the document as a self-contained HTML page with full formatting fidelity.
 
-**Supports:** paragraph/run formatting with style inheritance, tables (including borderless layout tables, merged cells, floating tables with text wrapping, table style conditional formatting, theme border colors), images with crop and anchored positioning, text boxes, shape groups, drop caps, multi-column sections, footnotes/endnotes (configurable numbering format, pagination), TOC rendering, embedded charts (SVG), math equations (KaTeX), run borders/shading, headers/footers, page layout/margins from OOXML, tracked insertions, CJK fonts with visual punctuation, theme colors, font loading.
+**Supports:** paragraph/run formatting with style inheritance (font-metrics-based line-height per paragraph), tables (including borderless layout tables, merged cells, floating tables with text wrapping, table style conditional formatting, theme border colors), images with crop and anchored positioning, text boxes, shape groups, drop caps, multi-column sections, footnotes/endnotes (configurable numbering format, pagination, style-resolved font size), TOC rendering, embedded charts (SVG), math equations (KaTeX), run borders/shading, headers/footers, page layout/margins from OOXML, tracked insertions, CJK fonts with visual punctuation and auto-spacing, theme colors, font loading.
 
 **Behavior:**
 - Default: outputs raw HTML to stdout.
 - With `--browser`: writes HTML to a temp file, opens it in the default browser.
 - Supports `--start`/`--end` to limit pages.
+- Supports `--page` to select specific pages (e.g., `--page 1,3,5` or `--page 2-5`).
 
 ```bash
 # Output HTML to stdout
@@ -150,6 +151,10 @@ officecli view report.docx html
 
 # Open in browser
 officecli view report.docx html --browser
+
+# Render specific pages only
+officecli view report.docx html --page 1,3,5
+officecli view report.docx html --page 2-5
 
 # Pipe to file
 officecli view report.docx html > preview.html
@@ -178,4 +183,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

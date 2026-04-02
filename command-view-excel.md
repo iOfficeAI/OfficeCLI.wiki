@@ -109,7 +109,7 @@ Detects formula errors. Each issue has:
 
 Renders spreadsheets as interactive HTML with sheet tabs, formatting, charts, and formulas.
 
-**Supports:** cell formatting (fonts, colors, borders, alignment, number formats), merged cells, frozen panes, hidden rows/columns, conditional formatting colors, embedded charts (SVG), sheet tab navigation, RTL/i18n support, print CSS, accessibility (ARIA roles).
+**Supports:** cell formatting (fonts, colors, borders, alignment, number formats), merged cells, frozen panes, hidden rows/columns, conditional formatting colors, embedded charts (SVG), sheet tab navigation with tab colors, live formula evaluation (including cross-sheet references), RTL/i18n support, print CSS, accessibility (ARIA roles).
 
 **Behavior:**
 - Default: outputs raw HTML to stdout.
@@ -163,4 +163,4 @@ officecli view data.xlsx text --json
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

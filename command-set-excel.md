@@ -6,6 +6,7 @@ Settable elements in Excel documents.
 
 | Element | Path | Reference |
 |---------|------|-----------|
+| Workbook Root | `/` | [Excel-Workbook-Set](excel-workbook-set) |
 | Cell / Row / Column / Range | `/{Sheet}/A1` | [Excel-Cell-Set](excel-cell-set) |
 | Sheet | `/{SheetName}` | [Excel-Sheet](excel-sheet) |
 | Validation | `/{Sheet}/validation[N]` | [Excel-Validation-Set](excel-validation-set) |
@@ -23,4 +24,4 @@ Settable elements in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

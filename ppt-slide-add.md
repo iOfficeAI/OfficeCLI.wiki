@@ -44,4 +44,4 @@ officecli add slides.pptx / --type slide --prop layout=blank --prop transition=f
 ```
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*

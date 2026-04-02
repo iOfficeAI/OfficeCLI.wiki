@@ -21,6 +21,7 @@ Modify an existing style definition.
 | `spaceAfter` | - | Space after paragraph (integer) |
 | `underline` | - | Underline style (`single`, `double`, `true`/`false`/`none`) |
 | `strike` | - | Strikethrough (bool). Alias: `strikethrough` |
+| `lineSpacing` | - | Line spacing (`1.5x` for multiplier, `18pt` for fixed) |
 | `pbdr.*` | - | Paragraph borders (`style;size;color;space`). Supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
 
 ## Examples
@@ -30,4 +31,4 @@ officecli set report.docx /styles/Heading1 --prop font=Arial --prop size=16 --pr
 ```
 
 ---
-*Based on OfficeCLI v1.0.28*
+*Based on OfficeCLI v1.0.29*
