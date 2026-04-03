@@ -67,4 +67,4 @@ officecli add report.docx /body --type chart --prop chartType=stock --prop categ
 ```
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*

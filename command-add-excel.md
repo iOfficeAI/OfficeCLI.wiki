@@ -32,4 +32,4 @@ Addable element types in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*

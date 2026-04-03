@@ -28,6 +28,7 @@ Starts an HTTP server that serves a live HTML preview of an Office document. The
 - Monitors the document file and re-renders HTML on every modification.
 - Any `set`, `add`, `remove`, `move`, or `raw-set` command on the same file triggers an incremental refresh.
 - **Auto-scroll:** The preview automatically scrolls to the changed element after each update.
+- **Word paragraph-level diff:** Word watch mode uses paragraph-level diff instead of full DOM replacement, minimizing re-render and preserving scroll position accurately.
 - Press `Ctrl+C` to stop the server, or use `unwatch` from another terminal.
 - Works with both direct mode and resident mode.
 - **Idle timeout:** Automatically shuts down after 5 minutes of inactivity (no connected clients and no file changes). This prevents orphaned watch servers from running indefinitely.
@@ -80,4 +81,4 @@ officecli unwatch slides.pptx
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*

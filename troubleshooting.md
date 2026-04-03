@@ -92,4 +92,4 @@ Common errors and solutions for OfficeCLI.
 - Use `officecli mcp <target>` to register as MCP server in AI clients
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*

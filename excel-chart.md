@@ -25,4 +25,4 @@ officecli remove data.xlsx /Sheet1/chart[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*

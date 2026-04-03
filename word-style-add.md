@@ -23,4 +23,4 @@ officecli add report.docx /styles --type style --prop name="Custom Heading" --pr
 ```
 
 ---
-*Based on OfficeCLI v1.0.30*
+*Based on OfficeCLI v1.0.31*
