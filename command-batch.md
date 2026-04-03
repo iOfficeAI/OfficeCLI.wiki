@@ -5,12 +5,14 @@ Execute multiple commands in a single open/save cycle.
 ## Synopsis
 
 ```
-officecli batch <file> [--input <file>] [--commands '<json>'] [--stop-on-error] [--json]
+officecli batch <file> [--input <file>] [--commands '<json>'] [--force] [--json]
 ```
 
 ## Description
 
-Executes a sequence of commands from a JSON array, opening the document once and saving once at the end. This is more efficient than running individual commands and ensures all changes are applied atomically.
+Executes a sequence of commands from a JSON array, opening the document once and saving once at the end. This is more efficient than running individual commands.
+
+By default, execution stops on the first error so the caller (e.g. an AI agent) can inspect the failure and decide how to proceed. Succeeded commands' changes are still saved to disk. Use `--force` to continue executing all commands regardless of errors.
 
 Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or from stdin.
 
@@ -25,7 +27,8 @@ Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or f
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
 | `--input` | FileInfo | No | stdin | JSON file containing batch commands |
-| `--stop-on-error` | bool | No | `false` | Stop execution on first error. Default: continue all commands. |
+| `--commands` | string | No | - | Inline JSON array of batch commands (alternative to `--input` or stdin) |
+| `--force` | bool | No | `false` | Continue execution even if a command fails. Default: stop on first error. |
 | `--json` | bool | No | `false` | Output results as structured JSON |
 
 ## Input Format
@@ -34,7 +37,7 @@ The input is a JSON array of command objects. Each object has the following fiel
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `command` | string | Yes | Command name: `get`, `query`, `set`, `add`, `remove`, `move`, `view`, `raw`, `raw-set`, `validate` |
+| `command` | string | Yes | Command name: `get`, `query`, `set`, `add`, `remove`, `move`, `view`, `raw`, `raw-set`, `validate`. Alias: `op` |
 | `path` | string | No | DOM path (for get, set, remove, move) |
 | `parent` | string | No | Parent path (for add) |
 | `type` | string | No | Element type (for add) |
@@ -67,12 +70,23 @@ Each result is prefixed with its 1-based index:
 ### JSON Mode
 
 ```json
-[
-  { "success": true, "output": "..." },
-  { "success": true, "output": "..." },
-  { "success": false, "error": "error message" }
-]
+{
+  "results": [
+    { "index": 0, "success": true, "output": "..." },
+    { "index": 1, "success": true, "output": "..." },
+    { "index": 2, "success": false, "error": "error message" }
+  ],
+  "summary": {
+    "total": 3,
+    "executed": 3,
+    "succeeded": 2,
+    "failed": 1,
+    "skipped": 0
+  }
+}
 ```
+
+When `get` or `query` commands return structured data, the `output` field contains the parsed JSON object directly (not a double-encoded string).
 
 ## Examples
 
@@ -98,10 +112,10 @@ officecli batch report.docx --input commands.json
 officecli batch report.docx --input commands.json --json
 ```
 
-### Stop on first error
+### Continue on error
 
 ```bash
-officecli batch report.docx --input commands.json --stop-on-error
+officecli batch report.docx --input commands.json --force
 ```
 
 ### Complex batch example
@@ -200,8 +214,9 @@ officecli batch report.docx --input commands.json --stop-on-error
 ## Notes
 
 - All commands in a batch share a single open/save cycle, making batch mode significantly faster than individual commands.
-- If `--stop-on-error` is not set, all commands execute regardless of individual failures.
-- Returns **non-zero exit code** when any command fails (even without `--stop-on-error`).
+- By default, execution stops on the first error. Use `--force` to continue all commands regardless of failures.
+- Succeeded commands' changes are always saved to disk, even when a later command fails (partial save by design — `add` commands are not idempotent, so rollback would cause duplicates on retry).
+- Returns **non-zero exit code** when any command fails.
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
 - Add commands accept `path` as fallback when `parent` is not set.
 - When using resident mode (`open`), each batch item is forwarded individually to the resident process.
