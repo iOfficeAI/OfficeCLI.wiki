@@ -74,7 +74,7 @@ Each result is prefixed with its 1-based index:
   "results": [
     { "index": 0, "success": true, "output": "..." },
     { "index": 1, "success": true, "output": "..." },
-    { "index": 2, "success": false, "error": "error message" }
+    { "index": 2, "success": false, "error": "error message", "item": { "command": "set", "path": "/slide[999]", "props": { "title": "bad" } } }
   ],
   "summary": {
     "total": 3,
@@ -87,6 +87,27 @@ Each result is prefixed with its 1-based index:
 ```
 
 When `get` or `query` commands return structured data, the `output` field contains the parsed JSON object directly (not a double-encoded string).
+
+Failed results include the original batch item in the `item` field, so the caller can inspect the failing command and its parameters without having to correlate by index.
+
+### Large Output (spill-to-file)
+
+When the JSON output exceeds 8 KB, the full results are written to a temp file and a slim envelope is returned inline:
+
+```json
+{
+  "outputFile": "/tmp/officecli_batch_abc123.json",
+  "outputSize": 156234,
+  "results": [
+    { "index": 0, "success": true },
+    { "index": 1, "success": true },
+    { "index": 2, "success": false, "error": "Slide 999 not found", "item": { "command": "set", "path": "/slide[999]", "props": { "title": "bad" } } }
+  ],
+  "summary": { "total": 3, "executed": 3, "succeeded": 2, "failed": 1, "skipped": 0 }
+}
+```
+
+The temp file contains the full original JSON with all `output` fields. Error messages and the original `item` are always inline so the caller can act without reading the file.
 
 ## Examples
 
