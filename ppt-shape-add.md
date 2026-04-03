@@ -144,4 +144,4 @@ Added shape at /slide[1]/shape[3]
 This helps AI agents detect layout collisions and use distinct positions.
 
 ---
-*Based on OfficeCLI v1.0.29*
+*Based on OfficeCLI v1.0.30*

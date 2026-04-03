@@ -87,4 +87,4 @@ officecli set slides.pptx / --prop find="2025" --prop replace="2026"
 ```
 
 ---
-*Based on OfficeCLI v1.0.29*
+*Based on OfficeCLI v1.0.30*

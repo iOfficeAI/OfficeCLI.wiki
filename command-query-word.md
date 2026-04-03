@@ -20,6 +20,8 @@ Query selectors for Word documents.
 | `sdt` | `contentcontrol` | Structured Document Tags (content controls) |
 | `footnote` | - | Footnotes |
 | `endnote` | - | Endnotes |
+| `style` | - | Style definitions |
+| `hyperlink` | - | Hyperlinks (returns link, color, underline) |
 
 ## Paragraph Attributes
 
@@ -50,6 +52,8 @@ Notes:
 - Special keys `text` and `type` match node content and type
 - `\!=` accepted for zsh compatibility
 - Malformed selectors (unclosed brackets, empty `[]`, invalid operators) now throw an error with suggestions instead of silently returning empty results
+- `p[last()]` selects the last paragraph
+- Equation query also scans inside table cells for display and inline formulas
 
 ## Field Attributes
 
@@ -133,4 +137,4 @@ officecli query report.docx "paragraph[numid]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.29*
+*Based on OfficeCLI v1.0.30*

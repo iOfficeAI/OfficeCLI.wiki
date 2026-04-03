@@ -16,4 +16,4 @@ officecli query report.docx "image:no-alt"
 ```
 
 ---
-*Based on OfficeCLI v1.0.29*
+*Based on OfficeCLI v1.0.30*

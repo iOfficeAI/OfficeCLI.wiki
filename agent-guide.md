@@ -239,4 +239,4 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
 ---
-*Based on OfficeCLI v1.0.29*
+*Based on OfficeCLI v1.0.30*
