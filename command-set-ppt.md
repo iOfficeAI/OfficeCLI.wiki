@@ -20,13 +20,13 @@ Settable elements in PowerPoint documents.
 
 ```bash
 # Format matched text (auto-splits runs)
-officecli set slides.pptx '/slide[1]/shape[1]' --prop find=天气 --prop bold=true --prop color=red
+officecli set slides.pptx '/slide[1]/shape[1]' --prop find=TODO --prop bold=true --prop color=red
 
 # Regex (regex=true)
 officecli set slides.pptx '/slide[1]/shape[1]' --prop 'find=\d+%' --prop regex=true --prop color=red
 
 # Replace text
-officecli set slides.pptx / --prop find=旧版本 --prop replace=v2.0
+officecli set slides.pptx / --prop find=Draft --prop replace=Final
 
 # Replace + format
 officecli set slides.pptx '/slide[1]/shape[1]' --prop find=TODO --prop replace=DONE --prop bold=true

@@ -39,10 +39,10 @@ Insert a `run` at a text-matched position within a shape. Only inline insertion 
 
 ```bash
 # Insert run after matched text
-officecli add slides.pptx '/slide[1]/shape[1]' --type run --after find:天气 --prop text=（晴）
+officecli add slides.pptx '/slide[1]/shape[1]' --type run --after find:weather --prop "text= (sunny)"
 
 # Insert before matched text
-officecli add slides.pptx '/slide[1]/shape[1]' --type run --before find:天气 --prop text=【
+officecli add slides.pptx '/slide[1]/shape[1]' --type run --before find:weather --prop "text=["
 
 # Regex positioning
 officecli add slides.pptx '/slide[1]/shape[1]' --type run --after 'find:\d+' --prop regex=true --prop text=!

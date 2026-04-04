@@ -53,17 +53,17 @@ Insert elements at a text-matched position within a paragraph. Use `--after find
 ### Examples
 
 ```bash
-# Insert a run after the text "天气" in paragraph 1
-officecli add doc.docx '/body/p[1]' --type run --after find:天气 --prop text=（晴）
+# Insert a run after the text "weather" in paragraph 1
+officecli add doc.docx '/body/p[1]' --type run --after find:weather --prop "text= (sunny)"
 
-# Insert a run before the text "天气"
-officecli add doc.docx '/body/p[1]' --type run --before find:天气 --prop text=【
+# Insert a run before the text "weather"
+officecli add doc.docx '/body/p[1]' --type run --before find:weather --prop "text=["
 
 # Insert a table after a sentence (splits the paragraph)
-officecli add doc.docx '/body/p[1]' --type table --after find:第一句话。 --prop rows=2 --prop cols=2
+officecli add doc.docx '/body/p[1]' --type table --after "find:first sentence." --prop rows=2 --prop cols=2
 
 # Regex: insert after the first number sequence
-officecli add doc.docx '/body/p[1]' --type run --after 'find:\d+' --prop regex=true --prop text=（新高）
+officecli add doc.docx '/body/p[1]' --type run --after 'find:\d+' --prop regex=true --prop "text= (new high)"
 ```
 
 ## See Also

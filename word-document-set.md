@@ -121,11 +121,11 @@ officecli set report.docx '/header[1]' --prop find="Draft" --prop replace="Final
 
 # Find and format (apply formatting to matched text without replacing)
 officecli set report.docx / --prop find="IMPORTANT" --prop bold=true --prop color=FF0000
-officecli set report.docx '/body/p[1]' --prop find="天气" --prop highlight=yellow
+officecli set report.docx '/body/p[1]' --prop find="weather" --prop highlight=yellow
 
 # Find with regex (regex=true)
 officecli set report.docx / --prop 'find=\d+%' --prop regex=true --prop color=red
-officecli set report.docx / --prop 'find=\d{4}年\d{1,2}月' --prop regex=true --prop bold=true
+officecli set report.docx / --prop 'find=\d{4}-\d{2}-\d{2}' --prop regex=true --prop bold=true
 
 # Find + replace + format (replace and style the replacement)
 officecli set report.docx / --prop find="TODO" --prop replace="DONE" --prop bold=true --prop color=00AA00

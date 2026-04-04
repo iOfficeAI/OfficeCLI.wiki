@@ -36,8 +36,8 @@ Use `find=` to locate text within a document and apply formatting or replace it.
 ### Examples
 
 ```bash
-# Highlight all occurrences of "天气" in paragraph 1
-officecli set doc.docx '/body/p[1]' --prop find=天气 --prop highlight=yellow
+# Highlight all occurrences of "weather" in paragraph 1
+officecli set doc.docx '/body/p[1]' --prop find=weather --prop highlight=yellow
 
 # Color all percentage values red (regex)
 officecli set doc.docx / --prop 'find=\d+%' --prop regex=true --prop color=red
