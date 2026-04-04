@@ -22,8 +22,8 @@ Settable elements in PowerPoint documents.
 # Format matched text (auto-splits runs)
 officecli set slides.pptx '/slide[1]/shape[1]' --prop find=天气 --prop bold=true --prop color=red
 
-# Regex (r prefix)
-officecli set slides.pptx '/slide[1]/shape[1]' --prop 'find=r"\d+%"' --prop color=red
+# Regex (regex=true)
+officecli set slides.pptx '/slide[1]/shape[1]' --prop 'find=\d+%' --prop regex=true --prop color=red
 
 # Replace text
 officecli set slides.pptx / --prop find=旧版本 --prop replace=v2.0

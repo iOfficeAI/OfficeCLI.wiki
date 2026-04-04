@@ -20,7 +20,7 @@ Modify presentation-level properties such as slide dimensions, aspect ratio, and
 | `lastmodifiedby` | Last modified by | `"Jane"` |
 | `revision` | Revision number | `"2"` |
 | `defaultFont` / `font` | Default theme font | `"Arial"` |
-| `find` | Search text or regex (`r"..."`) for replace and/or formatting | `find="TODO"`, `find=r"\d+%"` |
+| `find` | Search text or regex (add `regex=true` for regex) for replace and/or formatting | `find="TODO"`, `find=\d+%` with `regex=true` |
 | `replace` | Replacement text (optional; omit to format only) | `replace="DONE"` |
 | `firstSlideNum` | First slide number (default 1) | `2` |
 | `rtl` | Right-to-left layout | `true` / `false` |
@@ -90,7 +90,7 @@ officecli set slides.pptx / --prop find="2025" --prop replace="2026"
 officecli set slides.pptx / --prop find="TODO" --prop bold=true --prop color=FF0000
 
 # Find with regex
-officecli set slides.pptx / --prop 'find=r"\d+%"' --prop color=red
+officecli set slides.pptx / --prop 'find=\d+%' --prop regex=true --prop color=red
 ```
 
 ---

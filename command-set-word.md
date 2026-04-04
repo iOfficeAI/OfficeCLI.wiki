@@ -29,7 +29,7 @@ Use `find=` to locate text within a document and apply formatting or replace it.
 
 | Property | Description |
 |----------|-------------|
-| `find` | Text to match. Use `r"..."` prefix for regex (e.g. `r"\d+%"`) |
+| `find` | Text to match. Add `regex=true` prop for regex (e.g. `find=\d+%` with `--prop regex=true`) |
 | `replace` | Replacement text. Omit to format in-place without replacing |
 | All run-level props | `bold`, `italic`, `color`, `highlight`, `underline`, `strike`, `font`, `size`, `charSpacing`, `shading`, `superscript`, `subscript`, `caps`, `smallCaps`, `vanish` — applied to matched runs |
 
@@ -40,7 +40,7 @@ Use `find=` to locate text within a document and apply formatting or replace it.
 officecli set doc.docx '/body/p[1]' --prop find=天气 --prop highlight=yellow
 
 # Color all percentage values red (regex)
-officecli set doc.docx / --prop 'find=r"\d+%"' --prop color=red
+officecli set doc.docx / --prop 'find=\d+%' --prop regex=true --prop color=red
 
 # Simple find & replace across the whole document
 officecli set doc.docx / --prop find=旧 --prop replace=新

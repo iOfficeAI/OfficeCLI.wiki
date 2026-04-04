@@ -30,13 +30,25 @@ Addable element types in Word documents.
 | `sdt` | `contentcontrol` | `/body`, `/body/p[N]` | [Word-SDT-Add](word-sdt-add) |
 | `formfield` | `ff` | `/body` | [Word-FormField](word-formfield) |
 
-## Positional Insert with `--after find:X` / `--before find:X`
+## Position by DOM Path
+
+Use `--after` or `--before` with a DOM path to insert relative to a sibling:
+
+```bash
+# Insert a paragraph after the 2nd paragraph
+officecli add doc.docx /body --type paragraph --after /body/p[2] --prop text="Inserted"
+
+# Insert a paragraph before the first table
+officecli add doc.docx /body --type paragraph --before /body/tbl[1] --prop text="Table intro"
+```
+
+## Text-Anchored Insert with `--after find:X` / `--before find:X`
 
 Insert elements at a text-matched position within a paragraph. Use `--after find:X` or `--before find:X` to locate the insertion point by matching text content.
 
-- **Inline types** (e.g. `run`) are inserted within the paragraph, adjacent to the matched text.
-- **Block types** (e.g. `table`, `paragraph`) cause the paragraph to split at the match point; the new element is inserted between the resulting halves.
-- Supports `r"..."` prefix for regex matching.
+- **Inline types** (`run`, `image`, `hyperlink`, `bookmark`, `field`) are inserted within the paragraph, adjacent to the matched text.
+- **Block types** (`table`, `paragraph`, `section`, `break`) cause the paragraph to split at the match point; the new block element is inserted between the resulting halves.
+- Add `--prop regex=true` for regex matching.
 
 ### Examples
 
@@ -44,8 +56,14 @@ Insert elements at a text-matched position within a paragraph. Use `--after find
 # Insert a run after the text "天气" in paragraph 1
 officecli add doc.docx '/body/p[1]' --type run --after find:天气 --prop text=（晴）
 
+# Insert a run before the text "天气"
+officecli add doc.docx '/body/p[1]' --type run --before find:天气 --prop text=【
+
 # Insert a table after a sentence (splits the paragraph)
 officecli add doc.docx '/body/p[1]' --type table --after find:第一句话。 --prop rows=2 --prop cols=2
+
+# Regex: insert after the first number sequence
+officecli add doc.docx '/body/p[1]' --type run --after 'find:\d+' --prop regex=true --prop text=（新高）
 ```
 
 ## See Also

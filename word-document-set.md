@@ -28,7 +28,7 @@ Set document-level metadata and page setup properties.
 | `protection` | `readOnly`, `comments`, `trackedChanges`, `forms`, `none` | Document protection mode |
 | `accept-changes` | `all` | Accept all tracked changes |
 | `reject-changes` | `all` | Reject all tracked changes |
-| `find` | text or `r"regex"` | Search text or regex pattern (used with `replace` and/or format props) |
+| `find` | text (add `regex=true` for regex) | Search text or regex pattern (used with `replace` and/or format props) |
 | `replace` | text | Replacement text (optional; omit to format only) |
 
 ### DocDefaults
@@ -122,9 +122,9 @@ officecli set report.docx '/header[1]' --prop find="Draft" --prop replace="Final
 officecli set report.docx / --prop find="IMPORTANT" --prop bold=true --prop color=FF0000
 officecli set report.docx '/body/p[1]' --prop find="天气" --prop highlight=yellow
 
-# Find with regex (r"..." prefix)
-officecli set report.docx / --prop 'find=r"\d+%"' --prop color=red
-officecli set report.docx / --prop 'find=r"\d{4}年\d{1,2}月"' --prop bold=true
+# Find with regex (regex=true)
+officecli set report.docx / --prop 'find=\d+%' --prop regex=true --prop color=red
+officecli set report.docx / --prop 'find=\d{4}年\d{1,2}月' --prop regex=true --prop bold=true
 
 # Find + replace + format (replace and style the replacement)
 officecli set report.docx / --prop find="TODO" --prop replace="DONE" --prop bold=true --prop color=00AA00

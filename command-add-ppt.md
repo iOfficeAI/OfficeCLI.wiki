@@ -21,20 +21,32 @@ Addable element types in PowerPoint documents.
 | `run` | - | `/slide[N]/shape[M]`, `/slide[N]/shape[M]/paragraph[P]` | [PPT-Run-Add](ppt-run-add) |
 | `zoom` | `slidezoom`, `slide-zoom` | `/slide[N]` | [PPT-Zoom-Add](ppt-zoom-add) |
 
-## Text-anchored Insert (--after find:X / --before find:X)
+## Position by DOM Path
+
+Use `--after` or `--before` with a DOM path to insert relative to a sibling:
+
+```bash
+# Insert a slide after slide 1
+officecli add slides.pptx / --type slide --after /slide[1]
+
+# Insert a shape before an existing shape
+officecli add slides.pptx /slide[1] --type shape --before /slide[1]/shape[2] --prop text="Before shape 2"
+```
+
+## Text-Anchored Insert (--after find:X / --before find:X)
+
+Insert a `run` at a text-matched position within a shape. Only inline insertion (`run` type) is supported — block types (shape, table, etc.) cannot use `find:` anchoring and will result in an error.
 
 ```bash
 # Insert run after matched text
 officecli add slides.pptx '/slide[1]/shape[1]' --type run --after find:天气 --prop text=（晴）
 
-# Insert before
+# Insert before matched text
 officecli add slides.pptx '/slide[1]/shape[1]' --type run --before find:天气 --prop text=【
 
 # Regex positioning
-officecli add slides.pptx '/slide[1]/shape[1]' --type run --after 'find:r"\d+"' --prop text=!
+officecli add slides.pptx '/slide[1]/shape[1]' --type run --after 'find:\d+' --prop regex=true --prop text=!
 ```
-
-PPT only supports inline element insertion (`run` type) with `find:` anchoring.
 
 ## See Also
 
