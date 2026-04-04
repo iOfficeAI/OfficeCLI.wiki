@@ -30,4 +30,4 @@ officecli remove report.docx /header[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.31*
+*Based on OfficeCLI v1.0.32*

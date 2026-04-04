@@ -43,4 +43,4 @@ officecli remove data.xlsx /Sheet2
 ```
 
 ---
-*Based on OfficeCLI v1.0.31*
+*Based on OfficeCLI v1.0.32*

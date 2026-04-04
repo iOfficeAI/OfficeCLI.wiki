@@ -39,6 +39,22 @@ Human-friendly path names are accepted as aliases:
 | `row` | `tr` | `/body/tbl[1]/row[1]` = `/body/tbl[1]/tr[1]` |
 | `cell` | `tc` | `/body/tbl[1]/tr[1]/cell[1]` = `/body/tbl[1]/tr[1]/tc[1]` |
 
+## Stable Element Addressing
+
+Paragraphs have auto-assigned `w14:paraId` and `w14:textId` for stable addressing across edits:
+
+| Path | Description |
+|------|-------------|
+| `/body/p[@paraId=XXXXXXXX]` | Navigate to paragraph by paraId |
+| `/body/p[@textId=XXXXXXXX]` | Navigate to paragraph by textId |
+| `/picture[@id=N]` | Navigate to picture by docPr ID |
+| `/chart[@id=N]` | Navigate to chart by docPr ID |
+
+- `paraId` is assigned on creation and preserved across edits
+- `textId` refreshes when paragraph content changes (set, find-replace, add/remove run)
+- `docPr` IDs are auto-deduped on open
+- Get output exposes `paraId`, `textId` for paragraphs and `id`, `name` for pictures/charts
+
 ## Track Changes
 
 Accept or reject all tracked changes in a document:
@@ -100,4 +116,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.31*
+*Based on OfficeCLI v1.0.32*

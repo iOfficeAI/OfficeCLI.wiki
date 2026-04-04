@@ -32,4 +32,4 @@ officecli add data.xlsx /Sheet1 --type picture --prop path=https://example.com/c
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
 
 ---
-*Based on OfficeCLI v1.0.31*
+*Based on OfficeCLI v1.0.32*

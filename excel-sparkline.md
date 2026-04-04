@@ -46,4 +46,4 @@ officecli remove data.xlsx /Sheet1/sparkline[1]
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.31*
+*Based on OfficeCLI v1.0.32*
