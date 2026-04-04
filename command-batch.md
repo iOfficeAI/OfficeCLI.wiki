@@ -37,13 +37,16 @@ The input is a JSON array of command objects. Each object has the following fiel
 
 | Field | Type | Required | Description |
 |-------|------|:--------:|-------------|
-| `command` | string | Yes | Command name: `get`, `query`, `set`, `add`, `remove`, `move`, `view`, `raw`, `raw-set`, `validate`. Alias: `op` |
+| `command` | string | Yes | Command name: `get`, `query`, `set`, `add`, `remove`, `move`, `swap`, `view`, `raw`, `raw-set`, `validate`. Alias: `op` |
 | `path` | string | No | DOM path (for get, set, remove, move) |
 | `parent` | string | No | Parent path (for add) |
 | `type` | string | No | Element type (for add) |
 | `from` | string | No | Source path for copy (for add) |
 | `index` | int | No | Insert position (for add, move) |
-| `to` | string | No | Target parent (for move) |
+| `after` | string | No | Insert/move after anchor path or `find:text` (for add, move) |
+| `before` | string | No | Insert/move before anchor path or `find:text` (for add, move) |
+| `to` | string | No | Target parent (for move). Auto-inferred from after/before if omitted. |
+| `path2` | string | No | Second element path (for swap) |
 | `props` | object | No | Properties as key-value pairs (for set, add) |
 | `selector` | string | No | CSS-like selector (for query) |
 | `mode` | string | No | View mode (for view) |
@@ -248,4 +251,4 @@ officecli batch report.docx --input commands.json --force
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

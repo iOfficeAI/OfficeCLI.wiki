@@ -120,4 +120,4 @@ officecli add slides.pptx '/slide[1]/shape[1]' --type run --after find:天气 --
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

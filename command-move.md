@@ -6,6 +6,7 @@ Move an element to a new position or parent.
 
 ```
 officecli move <file> <path> [--to <parent>] [--index N]
+officecli move <file> <path> [--after <anchor>] [--before <anchor>]
 ```
 
 ## Description
@@ -25,6 +26,8 @@ Moves the element at the specified path to a new location. You can reorder withi
 |------|------|:--------:|---------|-------------|
 | `--to` | string | No | current parent | Target parent path. If omitted, reorders within the current parent. |
 | `--index` | int | No | append to end | Insert position (0-based). If omitted, appends to end. |
+| `--after` | string | No | - | Move after element path or `find:text`. Auto-infers `--to` from anchor path. |
+| `--before` | string | No | - | Move before element path or `find:text`. Auto-infers `--to` from anchor path. |
 
 ## Examples
 
@@ -49,6 +52,12 @@ officecli move slides.pptx /slide[3] --index 0
 
 # Move a table row
 officecli move report.docx /body/tbl[1]/tr[3] --index 0
+
+# Move shape after another shape (auto-infers target slide)
+officecli move slides.pptx /slide[1]/shape[3] --after /slide[2]/shape[1]
+
+# Move paragraph before another paragraph
+officecli move report.docx /body/p[5] --before /body/p[2]
 ```
 
 ## Notes
@@ -64,4 +73,4 @@ officecli move report.docx /body/tbl[1]/tr[3] --index 0
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

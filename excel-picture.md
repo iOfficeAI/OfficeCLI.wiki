@@ -23,4 +23,4 @@ officecli remove data.xlsx /Sheet1/picture[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

@@ -210,7 +210,7 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Property auto-correction (typo fix) | [command-reference](command-reference) |
 | Human-friendly path aliases (paragraph→p, table→tbl) | [word-reference](word-reference) |
 | Find and replace text (Word/Excel/PPT) | [word-document-set](word-document-set), [excel-reference](excel-reference), [ppt-presentation-set](ppt-presentation-set) |
-| Find and format text (highlight/bold matches, regex) | [word-document-set](word-document-set), [ppt-presentation-set](ppt-presentation-set) |
+| Find and format text (highlight/bold matches, `regex=true`) | [word-document-set](word-document-set), [ppt-presentation-set](ppt-presentation-set) |
 | Insert at text position (`--after find:X`) | [command-add](command-add) |
 | Stable ID addressing (`@id=`, `@paraId=`, `@name=`) | [word-reference](word-reference), [powerpoint-reference](powerpoint-reference) |
 | CJK-aware text overflow check for PPT | [powerpoint-reference](powerpoint-reference) |
@@ -242,4 +242,4 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

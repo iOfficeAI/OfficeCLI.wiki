@@ -28,8 +28,9 @@ Set document-level metadata and page setup properties.
 | `protection` | `readOnly`, `comments`, `trackedChanges`, `forms`, `none` | Document protection mode |
 | `accept-changes` | `all` | Accept all tracked changes |
 | `reject-changes` | `all` | Reject all tracked changes |
-| `find` | text (add `regex=true` for regex) | Search text or regex pattern (used with `replace` and/or format props) |
+| `find` | text | Search text (used with `replace` and/or format props) |
 | `replace` | text | Replacement text (optional; omit to format only) |
+| `regex` | bool | Enable regex mode for `find` pattern (alternative to `r"..."` prefix) |
 
 ### DocDefaults
 
@@ -142,4 +143,4 @@ officecli set report.docx / --prop protection=none
 > **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*

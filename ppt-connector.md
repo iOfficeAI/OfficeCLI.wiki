@@ -51,4 +51,4 @@ officecli get slides.pptx /slide[1]/shape[2]
 ```
 
 ---
-*Based on OfficeCLI v1.0.33*
+*Based on OfficeCLI v1.0.34*
