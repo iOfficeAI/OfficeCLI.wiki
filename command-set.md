@@ -47,4 +47,4 @@ Modifies one or more properties of the element at the specified path. Multiple p
 - [add](command-add) - Add new elements
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

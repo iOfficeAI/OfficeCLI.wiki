@@ -19,10 +19,40 @@ Settable elements in Word documents.
 | Style | `/styles/{StyleId}` | [Word-Style-Set](word-style-set) |
 | Chart | `/chart[N]` | [Word-Chart-Set](word-chart-set) |
 
+## Find & Format / Find & Replace
+
+Use `find=` to locate text within a document and apply formatting or replace it. The matching text is automatically split into its own run(s) so formatting applies precisely.
+
+**Path** controls the search scope — use `/` for the whole document, or a specific path like `/body/p[1]` to narrow the search.
+
+### Properties
+
+| Property | Description |
+|----------|-------------|
+| `find` | Text to match. Use `r"..."` prefix for regex (e.g. `r"\d+%"`) |
+| `replace` | Replacement text. Omit to format in-place without replacing |
+| All run-level props | `bold`, `italic`, `color`, `highlight`, `underline`, `strike`, `font`, `size`, `charSpacing`, `shading`, `superscript`, `subscript`, `caps`, `smallCaps`, `vanish` — applied to matched runs |
+
+### Examples
+
+```bash
+# Highlight all occurrences of "天气" in paragraph 1
+officecli set doc.docx '/body/p[1]' --prop find=天气 --prop highlight=yellow
+
+# Color all percentage values red (regex)
+officecli set doc.docx / --prop 'find=r"\d+%"' --prop color=red
+
+# Simple find & replace across the whole document
+officecli set doc.docx / --prop find=旧 --prop replace=新
+
+# Find & replace with formatting
+officecli set doc.docx '/body/p[1]' --prop find=TODO --prop replace=DONE --prop bold=true
+```
+
 ## See Also
 
 - [set](command-set) - Command syntax
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

@@ -28,9 +28,8 @@ Set document-level metadata and page setup properties.
 | `protection` | `readOnly`, `comments`, `trackedChanges`, `forms`, `none` | Document protection mode |
 | `accept-changes` | `all` | Accept all tracked changes |
 | `reject-changes` | `all` | Reject all tracked changes |
-| `find` | text | Search text (used with `replace`) |
-| `replace` | text | Replacement text |
-| `scope` | `all` (default), `body`, `headers`, `footers` | Find/replace scope |
+| `find` | text or `r"regex"` | Search text or regex pattern (used with `replace` and/or format props) |
+| `replace` | text | Replacement text (optional; omit to format only) |
 
 ### DocDefaults
 
@@ -115,14 +114,20 @@ officecli set report.docx / --prop pageWidth=12240 --prop pageHeight=15840
 officecli set report.docx / --prop marginTop=1440 --prop marginBottom=1440
 officecli set report.docx / --prop defaultFont="Times New Roman"
 
-# Find and replace text throughout the document
+# Find and replace text (scope controlled by path)
 officecli set report.docx / --prop find="2024" --prop replace="2025"
+officecli set report.docx '/header[1]' --prop find="Draft" --prop replace="Final"
 
-# Find and replace only in the body (excluding headers/footers)
-officecli set report.docx / --prop find="Draft" --prop replace="Final" --prop scope=body
+# Find and format (apply formatting to matched text without replacing)
+officecli set report.docx / --prop find="IMPORTANT" --prop bold=true --prop color=FF0000
+officecli set report.docx '/body/p[1]' --prop find="天气" --prop highlight=yellow
 
-# Find and replace only in headers and footers
-officecli set report.docx / --prop find="CONFIDENTIAL" --prop replace="PUBLIC" --prop scope=headers
+# Find with regex (r"..." prefix)
+officecli set report.docx / --prop 'find=r"\d+%"' --prop color=red
+officecli set report.docx / --prop 'find=r"\d{4}年\d{1,2}月"' --prop bold=true
+
+# Find + replace + format (replace and style the replacement)
+officecli set report.docx / --prop find="TODO" --prop replace="DONE" --prop bold=true --prop color=00AA00
 
 # Protect document (only form fields editable)
 officecli set report.docx / --prop protection=forms
@@ -137,4 +142,4 @@ officecli set report.docx / --prop protection=none
 > **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

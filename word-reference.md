@@ -49,11 +49,13 @@ Paragraphs have auto-assigned `w14:paraId` and `w14:textId` for stable addressin
 | `/body/p[@textId=XXXXXXXX]` | Navigate to paragraph by textId |
 | `/picture[@id=N]` | Navigate to picture by docPr ID |
 | `/chart[@id=N]` | Navigate to chart by docPr ID |
+| `/comments/c[@commentId=N]` | Navigate to comment by commentId |
+| `/body/sdt[@sdtId=N]` | Navigate to SDT/content control by sdtId |
 
 - `paraId` is assigned on creation and preserved across edits
 - `textId` refreshes when paragraph content changes (set, find-replace, add/remove run)
 - `docPr` IDs are auto-deduped on open
-- Get output exposes `paraId`, `textId` for paragraphs and `id`, `name` for pictures/charts
+- Get output now returns stable ID paths (e.g., `p[@paraId=...]` instead of `p[N]`)
 
 ## Track Changes
 
@@ -116,4 +118,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

@@ -16,10 +16,30 @@ Settable elements in PowerPoint documents.
 | Video / Audio | `/slide[N]/video[M]` | [PPT-Video-Set](ppt-video-set) |
 | Notes | `/slide[N]/notes` | [PPT-Notes](ppt-notes) |
 
+## Find & Format / Find & Replace
+
+```bash
+# Format matched text (auto-splits runs)
+officecli set slides.pptx '/slide[1]/shape[1]' --prop find=天气 --prop bold=true --prop color=red
+
+# Regex (r prefix)
+officecli set slides.pptx '/slide[1]/shape[1]' --prop 'find=r"\d+%"' --prop color=red
+
+# Replace text
+officecli set slides.pptx / --prop find=旧版本 --prop replace=v2.0
+
+# Replace + format
+officecli set slides.pptx '/slide[1]/shape[1]' --prop find=TODO --prop replace=DONE --prop bold=true
+```
+
+Path controls scope: `/` (all slides), `/slide[N]`, `/slide[N]/shape[M]`, `/slide[N]/table[M]`, `/slide[N]/notes`
+
+Supported run-level format properties: `bold`, `italic`, `color`, `size`, `font`, `underline`, `strike`, `superscript`, `subscript`, `charspacing`, `highlight`
+
 ## See Also
 
 - [set](command-set) - Command syntax
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

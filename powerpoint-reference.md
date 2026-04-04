@@ -33,6 +33,22 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 |-----------|-----------|-------------|
 | `/slide[1]/table[1]/cell[2,3]` | `/slide[1]/table[1]/tr[2]/tc[3]` | Table cell by row,col |
 
+## Stable ID Addressing
+
+Elements can be referenced by stable ID or name instead of positional index:
+
+| Path | Description |
+|------|-------------|
+| `shape[@id=5]` | Shape by cNvPr ID |
+| `shape[@name=MyShape]` | Shape by name (case-insensitive) |
+| `picture[@id=8]` | Picture by ID |
+| `table[@id=12]` | Table by ID |
+| `chart[@id=10]` | Chart by ID |
+| `connector[@id=15]` | Connector by ID |
+| `group[@id=20]` | Group by ID |
+
+Get output now returns `@id=` paths when available, making them stable across insertions/deletions.
+
 ## View Modes
 
 ```bash
@@ -61,4 +77,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

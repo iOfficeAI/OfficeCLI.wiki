@@ -32,4 +32,4 @@ officecli add report.docx /body/p[2] --type break --prop type=line
 ```
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*

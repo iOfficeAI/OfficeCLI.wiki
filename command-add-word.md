@@ -30,10 +30,28 @@ Addable element types in Word documents.
 | `sdt` | `contentcontrol` | `/body`, `/body/p[N]` | [Word-SDT-Add](word-sdt-add) |
 | `formfield` | `ff` | `/body` | [Word-FormField](word-formfield) |
 
+## Positional Insert with `--after find:X` / `--before find:X`
+
+Insert elements at a text-matched position within a paragraph. Use `--after find:X` or `--before find:X` to locate the insertion point by matching text content.
+
+- **Inline types** (e.g. `run`) are inserted within the paragraph, adjacent to the matched text.
+- **Block types** (e.g. `table`, `paragraph`) cause the paragraph to split at the match point; the new element is inserted between the resulting halves.
+- Supports `r"..."` prefix for regex matching.
+
+### Examples
+
+```bash
+# Insert a run after the text "天气" in paragraph 1
+officecli add doc.docx '/body/p[1]' --type run --after find:天气 --prop text=（晴）
+
+# Insert a table after a sentence (splits the paragraph)
+officecli add doc.docx '/body/p[1]' --type table --after find:第一句话。 --prop rows=2 --prop cols=2
+```
+
 ## See Also
 
 - [add](command-add) - Command syntax
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.32*
+*Based on OfficeCLI v1.0.33*
