@@ -10,6 +10,14 @@ Real-world scenarios for building HR tracking spreadsheets with OfficeCLI.
 
 Create a department headcount spreadsheet with styled headers, salary budgets, a totals row, and a calculated target headcount column — all without opening Excel.
 
+**Result:**
+
+![Q2 Headcount Tracker](use-cases/excel/files/headcount-q2-screenshot.png)
+
+**Download:** [headcount-q2.xlsx](use-cases/excel/files/headcount-q2.xlsx) · [headcount-q2.py](use-cases/excel/files/headcount-q2.py)
+
+---
+
 **User:**
 > Hey, I need to put together a headcount tracking sheet for our Q2 planning meeting next week. We have four departments: Engineering, Sales, Marketing, and Operations. Each department should have columns for current headcount, open roles, and the monthly salary budget. Here's the data I have so far:
 > Engineering: 52 employees, 6 open roles, $487,000 monthly budget
@@ -92,12 +100,6 @@ officecli batch headcount-q2.xlsx --commands '[
 ```
 
 After the column insert, the old column D (Monthly Salary Budget) shifts to E automatically, so only the new D cells need to be set.
-
-**Result:**
-
-![Q2 Headcount Tracker](use-cases/excel/files/headcount-q2-screenshot.png)
-
-**Download:** [headcount-q2.xlsx](use-cases/excel/files/headcount-q2.xlsx) · [headcount-q2.py](use-cases/excel/files/headcount-q2.py)
 
 **See also:** [Set Cell Values](excel-cell-set) · [Add a Column](command-add) · [Batch Commands](command-batch) · [Create a Workbook](command-create)
 

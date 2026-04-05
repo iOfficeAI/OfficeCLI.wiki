@@ -10,6 +10,14 @@ Real-world scenarios for creating and editing Word memos with OfficeCLI.
 
 Go from a quick brief to a polished, ready-to-send memo without opening Word.
 
+**Result:**
+
+![Internal Memo - Nexora Pulse Launch](use-cases/word/files/nexora-pulse-memo.png)
+
+**Download:** [nexora-pulse-memo.docx](use-cases/word/files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](use-cases/word/files/nexora-pulse-memo.py)
+
+---
+
 **User:**
 > Hey, I need to put together a quick internal memo for the team about our new product launch. We're launching "Nexora Pulse" — it's our new customer analytics dashboard — on April 22nd. The memo should be addressed to the whole company, from me (Sarah Chen, Marketing Manager), and just cover the key points: what the product is, the launch date, and that there's a company-wide demo on April 18th at 2pm. Keep it short and professional, maybe like half a page. Can you create that for me?
 
@@ -59,12 +67,6 @@ officecli batch nexora-pulse-memo.docx --input memo-batch.json
 ```bash
 officecli set nexora-pulse-memo.docx / --prop find="2:00 PM" --prop replace="3:00 PM"
 ```
-
-**Result:**
-
-![Internal Memo - Nexora Pulse Launch](use-cases/word/files/nexora-pulse-memo.png)
-
-**Download:** [nexora-pulse-memo.docx](use-cases/word/files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](use-cases/word/files/nexora-pulse-memo.py)
 
 **See also:** [Add Paragraphs](word-paragraph-add) · [Batch Commands](command-batch) · [Find & Replace](command-set-word) · [Create a Document](command-create)
 

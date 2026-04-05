@@ -10,6 +10,14 @@ Real-world scenarios for building polished, investor-ready pitch decks with Offi
 
 Go from a brand brief and talking points to a complete 7-slide investor deck — dark navy background, electric blue accents, gradient shapes, embedded bar charts — without opening PowerPoint.
 
+**Result:**
+
+![PayFlow Series B Pitch Deck](use-cases/ppt/files/payflow-pitch-screenshot.png)
+
+**Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
+
+---
+
 **User:**
 > Hey, I need to put together a pitch deck for PayFlow — we're a B2B payments platform, Series B, 120 employees.
 > I want something that looks really polished and modern, not the usual boring template stuff.
@@ -310,12 +318,6 @@ officecli batch payflow-pitch.pptx --input turn1-slide7-ask.json
 > The left column holds the raise amount and a horizontal bar chart breaking down use of funds by category. The right column is a large "Investment Highlights" panel — a thin `rect` rule separates the heading from six bullet points using `▶` as the bullet character and `lineSpacing: 22` for breathing room.
 
 </details>
-
-**Result:**
-
-![PayFlow Series B Pitch Deck](use-cases/ppt/files/payflow-pitch-screenshot.png)
-
-**Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
 
 **See also:** [Add Shapes](ppt-shape-add) · [Add Charts](ppt-chart-add) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Slide Backgrounds](ppt-slide-set) · [Create a File](command-create)
 

@@ -10,6 +10,14 @@ Real-world scenarios for building multi-sheet financial reports with OfficeCLI.
 
 Build a two-sheet quarterly budget workbook with department data, cross-sheet summary formulas, a comparison chart, and frozen header rows — all without opening Excel.
 
+**Result:**
+
+![Q2 Budget vs. Actuals — Departments sheet with chart](use-cases/excel/files/Q2_Budget-screenshot.png)
+
+**Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
+
+---
+
 **User:**
 > I need to set up a quarterly budget workbook. Create a file called Q2_Budget.xlsx with two sheets: "Departments" and "Summary". On the Departments sheet, add a header row (Department, Q1 Actual, Q2 Budget, Q2 Actual, Variance) and then these rows of data:
 > Sales, 120000, 135000, 128000, -7000
@@ -143,12 +151,6 @@ officecli batch Q2_Budget.xlsx --commands '[
 ```
 
 Setting `"freeze":"A2"` on a sheet locks row 1 in place; everything above A2 stays fixed when scrolling.
-
-**Result:**
-
-![Q2 Budget vs. Actuals — Departments sheet with chart](use-cases/excel/files/Q2_Budget-screenshot.png)
-
-**Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
 
 **See also:** [Add a Sheet](command-add) · [Set Cell Values](excel-cell-set) · [Batch Commands](command-batch) · [Create a Workbook](command-create) · [Add a Chart](command-chart) · [Cross-Sheet Formulas](excel-formulas)
 
