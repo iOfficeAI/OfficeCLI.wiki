@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Internal Memo: Nexora Pulse Launch — OfficeCLI use case script."""
+"""Generated OfficeCLI script for nexora-pulse-memo.docx"""
 
-import json
-import subprocess
-import tempfile
-import os
+import json, subprocess, tempfile, os
 
 FILE = "nexora-pulse-memo.docx"
 
@@ -24,36 +21,13 @@ def batch(commands):
         print(result.stdout, end="")
 
 
-# Turn 1: Create memo
 subprocess.run(["officecli", "create", FILE], check=True)
 
-batch([
-    {"command": "set", "path": "/", "props": {"title": "Internal Memo – Nexora Pulse Launch", "author": "Sarah Chen"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "INTERNAL MEMO", "style": "Heading1", "align": "center"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "To: All Company Staff"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "From: Sarah Chen, Marketing Manager"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Date: April 5, 2026"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Re: Nexora Pulse Product Launch"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "We are excited to announce the upcoming launch of Nexora Pulse, our new customer analytics dashboard designed to provide real-time insights and help our teams make data-driven decisions faster than ever."}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Launch Date: Nexora Pulse will officially go live on April 22nd. Mark your calendars!"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Company-Wide Demo: Join us on April 18th at 2:00 PM for a live walkthrough of the platform. This is a great opportunity to see Nexora Pulse in action, ask questions, and get familiar with the features before launch. All staff are encouraged to attend."}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "We look forward to sharing this milestone with the entire team. Please reach out to the Marketing team if you have any questions in the meantime."}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": ""}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Best regards,"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Sarah Chen"}},
-    {"command": "add", "parent": "/body", "type": "paragraph", "props": {"text": "Marketing Manager"}},
-])
+# Turn 1: memo-batch
+batch(json.loads('[\n  {\n    "command": "set",\n    "path": "/",\n    "props": {\n      "title": "Internal Memo \\u2013 Nexora Pulse Launch",\n      "author": "Sarah Chen"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "INTERNAL MEMO",\n      "style": "Heading1",\n      "align": "center"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "To: All Company Staff"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "From: Sarah Chen, Marketing Manager"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Date: April 5, 2026"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Re: Nexora Pulse Product Launch"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "We are excited to announce the upcoming launch of Nexora Pulse, our new customer analytics dashboard designed to provide real-time insights and help our teams make data-driven decisions faster than ever."\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Launch Date: Nexora Pulse will officially go live on April 22nd. Mark your calendars!"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Company-Wide Demo: Join us on April 18th at 2:00 PM for a live walkthrough of the platform. This is a great opportunity to see Nexora Pulse in action, ask questions, and get familiar with the features before launch. All staff are encouraged to attend."\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "We look forward to sharing this milestone with the entire team. Please reach out to the Marketing team if you have any questions in the meantime."\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": ""\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Best regards,"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Sarah Chen"\n    }\n  },\n  {\n    "command": "add",\n    "parent": "/body",\n    "type": "paragraph",\n    "props": {\n      "text": "Marketing Manager"\n    }\n  }\n]'))
 
-# Turn 2: Change demo time from 2pm to 3pm
-subprocess.run([
-    "officecli", "set", FILE, "/",
-    "--prop", "find=2:00 PM", "--prop", "replace=3:00 PM"
-], check=True)
+# Turn 2: replace-demo-time
+batch(json.loads('[\n  {\n    "command": "set",\n    "path": "/",\n    "props": {\n      "find": "2:00 PM",\n      "replace": "3:00 PM"\n    }\n  }\n]'))
 
 subprocess.run(["officecli", "validate", FILE], check=True)
 print(f"\nDone: {FILE}")
