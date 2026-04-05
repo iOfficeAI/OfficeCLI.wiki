@@ -25,6 +25,7 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
 | [Build a Branded Series B Pitch Deck from Scratch](use-cases-ppt-pitch-deck) | Startup Founder | Advanced | `ppt` `create` `batch` `charts` `branding` `finance` |
+| [Create an Animated Product Roadmap with Morph Transitions](use-cases-ppt-roadmap) | Product Launch Coordinator | Intermediate | `ppt` `create` `morph` `animation` `tech` |
 
 ---
 *Based on OfficeCLI v1.0.34*
