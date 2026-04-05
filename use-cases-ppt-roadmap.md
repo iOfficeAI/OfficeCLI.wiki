@@ -1,34 +1,27 @@
-### Create an Animated Product Roadmap with Morph Transitions
+### Build a Warm-Toned Product Roadmap for an All-Hands Meeting
 
-> **Persona:** Product Launch Coordinator | **Difficulty:** Intermediate | **Tags:** `ppt` `create` `morph` `animation` `tech`
+> **Persona:** Product Manager | **Difficulty:** Intermediate | **Tags:** `ppt` `create` `roadmap` `tech`
 
-Build a premium 6-slide product roadmap deck with morph transitions between timeline and feature spotlights — from a single chat message.
+Create a polished 7-slide product roadmap deck with warm coral styling, slide insertion, and clean modern layout — all from a chat conversation.
 
-**Download:** [nexus2-roadmap.pptx](use-cases/ppt/files/nexus2-roadmap.pptx) · [nexus2-roadmap.py](use-cases/ppt/files/nexus2-roadmap.py)
+**Download:** [product-roadmap-h1-2026.pptx](use-cases/ppt/files/product-roadmap-h1-2026.pptx) · [product-roadmap-h1-2026.py](use-cases/ppt/files/product-roadmap-h1-2026.py)
 
-![Create an Animated Product Roadmap with Morph Transitions](use-cases/ppt/files/nexus2-roadmap-screenshot.png)
+![Build a Warm-Toned Product Roadmap for an All-Hands Meeting](use-cases/ppt/files/product-roadmap-screenshot.png)
 
-**See also:** [Add Shapes](ppt-shape-add) · [Set Shape Properties](ppt-shape-set) · [Slide Transitions](ppt-slide-set) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Morph Check](ppt-morph-check)
+**See also:** [Add Shapes](ppt-shape-add) · [Add Slides](ppt-slide-add) · [Move Elements](command-move) · [Batch Commands](command-batch) · [Create a File](command-create)
 
 ---
 
 **User:**
-> Hey, I need a PowerPoint for our Q3 product roadmap — something that actually looks good, not the usual boring slides. Here's what I need:
-> 
-> - Title slide with our product name "Nexus 2.0" and tagline "Built for What's Next"
-> - A timeline slide showing 4 quarters (Q1–Q4) with milestones — use shapes or icons, not just a boring table
-> - A "Feature Spotlight" slide for each of these 3 features: Smart Sync, AutoDraft, LiveBoard
-> - A closing slide that says "Shipping Soon. Stay Tuned."
-> 
-> Big thing: I want morph transitions between the timeline slide and the feature spotlights so it feels like we're zooming into each milestone. The color palette should be dark navy + electric blue + white. Can you make it feel premium?
+> Hey, I need a PowerPoint for our all-hands next Friday — product roadmap for the next two quarters. Can you put together maybe 6 slides? Cover what we shipped last quarter, what's in progress right now, Q2 and Q3 priorities, a risks slide, and a closing "what we need from you" ask slide. Keep it clean and modern, warm coral and soft cream tones with dark charcoal text. Each slide should have a short headline and bullet points, nothing too wordy. Oh and the title slide should say "Product Roadmap — H1 2026" with my name, Jordan Mills.
 
-**Agent** creates all 6 slides with branded styling, morph transitions, and feature spotlights:
+**Agent** creates 6 slides with warm coral styling, headlines, and bullet points:
 
 <details>
-<summary>Show commands (90 commands)</summary>
+<summary>Show commands (46 commands)</summary>
 
 ```bash
-officecli create nexus2-roadmap.pptx
+officecli create product-roadmap-h1-2026.pptx
 ```
 
 **01-slides-add.json:**
@@ -40,7 +33,7 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
+      "background": "FFF5EB",
       "transition": "fade"
     }
   },
@@ -50,7 +43,7 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
+      "background": "FFF5EB",
       "transition": "fade"
     }
   },
@@ -60,8 +53,8 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
-      "transition": "morph"
+      "background": "FFF5EB",
+      "transition": "fade"
     }
   },
   {
@@ -70,8 +63,8 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
-      "transition": "morph"
+      "background": "FFF5EB",
+      "transition": "fade"
     }
   },
   {
@@ -80,8 +73,8 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
-      "transition": "morph"
+      "background": "FFF5EB",
+      "transition": "fade"
     }
   },
   {
@@ -90,7 +83,7 @@ officecli create nexus2-roadmap.pptx
     "type": "slide",
     "props": {
       "layout": "blank",
-      "background": "0A0F2E",
+      "background": "FFF5EB",
       "transition": "fade"
     }
   }
@@ -105,1533 +98,616 @@ officecli create nexus2-roadmap.pptx
     "parent": "/slide[1]",
     "type": "shape",
     "props": {
-      "name": "accent-line",
+      "name": "!!bg-bar",
       "preset": "rect",
-      "x": "13.5cm",
-      "y": "5.8cm",
-      "width": "7cm",
-      "height": "0.12cm",
-      "fill": "3B82F6",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "product-name",
-      "text": "NEXUS 2.0",
-      "x": "5cm",
-      "y": "6.5cm",
-      "width": "24cm",
-      "height": "4.5cm",
-      "font": "Segoe UI",
-      "size": "72",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "spacing": "8",
-      "textGradient": "FFFFFF-3B82F6-270"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "tagline",
-      "text": "Built for What's Next",
-      "x": "5cm",
-      "y": "11.2cm",
-      "width": "24cm",
-      "height": "1.8cm",
-      "font": "Segoe UI Light",
-      "size": "28",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none",
-      "spacing": "4"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "subtitle-divider",
-      "preset": "rect",
-      "x": "14cm",
-      "y": "13.4cm",
-      "width": "6cm",
-      "height": "0.06cm",
-      "fill": "FFFFFF",
-      "opacity": "0.3",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "roadmap-label",
-      "text": "Q3 PRODUCT ROADMAP  \u00b7  2024",
-      "x": "5cm",
-      "y": "14cm",
-      "width": "24cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "opacity": "0.5",
-      "align": "center",
-      "fill": "none",
-      "spacing": "3"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "glow-circle",
-      "preset": "ellipse",
-      "x": "12cm",
-      "y": "1.5cm",
-      "width": "10cm",
-      "height": "10cm",
-      "fill": "3B82F6",
-      "opacity": "0.06",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "corner-dot-tl",
-      "preset": "ellipse",
-      "x": "1.2cm",
-      "y": "1.2cm",
-      "width": "0.4cm",
-      "height": "0.4cm",
-      "fill": "3B82F6",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[1]",
-    "type": "shape",
-    "props": {
-      "name": "corner-dot-br",
-      "preset": "ellipse",
-      "x": "32.1cm",
-      "y": "17.4cm",
-      "width": "0.4cm",
-      "height": "0.4cm",
-      "fill": "3B82F6",
-      "line": "none"
-    }
-  }
-]
-```
-
-**03-slide2-timeline.json:**
-```json
-[
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "slide-label",
-      "text": "PRODUCT ROADMAP",
-      "x": "2cm",
-      "y": "1cm",
-      "width": "30cm",
-      "height": "0.9cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none",
-      "spacing": "5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "slide-title",
-      "text": "Q1 \u2014 Q4 Timeline",
-      "x": "2cm",
-      "y": "1.9cm",
-      "width": "30cm",
-      "height": "2cm",
-      "font": "Segoe UI",
-      "size": "40",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "timeline-bar",
-      "preset": "rect",
-      "x": "2.5cm",
-      "y": "9.3cm",
-      "width": "29cm",
-      "height": "0.18cm",
-      "fill": "3B82F6",
-      "opacity": "0.4",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "node-q1",
-      "preset": "ellipse",
-      "x": "4.3cm",
-      "y": "8.6cm",
-      "width": "1.4cm",
-      "height": "1.4cm",
-      "fill": "3B82F6",
+      "fill": "E8725A",
       "line": "none",
-      "glow": "3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "node-q2",
-      "preset": "ellipse",
-      "x": "11.3cm",
-      "y": "8.6cm",
-      "width": "1.4cm",
-      "height": "1.4cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "glow": "3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "node-q3",
-      "preset": "ellipse",
-      "x": "18.3cm",
-      "y": "8.6cm",
-      "width": "1.4cm",
-      "height": "1.4cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "glow": "3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "node-q4",
-      "preset": "ellipse",
-      "x": "25.3cm",
-      "y": "8.6cm",
-      "width": "1.4cm",
-      "height": "1.4cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "glow": "3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "label-q1",
-      "text": "Q1",
-      "x": "3.8cm",
-      "y": "10.4cm",
-      "width": "2.4cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "18",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "label-q2",
-      "text": "Q2",
-      "x": "10.8cm",
-      "y": "10.4cm",
-      "width": "2.4cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "18",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "label-q3",
-      "text": "Q3",
-      "x": "17.8cm",
-      "y": "10.4cm",
-      "width": "2.4cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "18",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "label-q4",
-      "text": "Q4",
-      "x": "24.8cm",
-      "y": "10.4cm",
-      "width": "2.4cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "18",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "milestone-q1",
-      "text": "Foundation\nSmart Sync Beta\nCore Infrastructure",
-      "x": "2.5cm",
-      "y": "5.5cm",
-      "width": "5cm",
-      "height": "2.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.8"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "milestone-q2",
-      "text": "Momentum\nAutoDraft Launch\nAPI v2 Release",
-      "x": "9.5cm",
-      "y": "5.5cm",
-      "width": "5cm",
-      "height": "2.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.8"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "milestone-q3",
-      "text": "Acceleration\nLiveBoard GA\nEnterprise Tier",
-      "x": "16.5cm",
-      "y": "5.5cm",
-      "width": "5cm",
-      "height": "2.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.8"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "milestone-q4",
-      "text": "Scale\nNexus 2.0 Full GA\nGlobal Rollout",
-      "x": "23.5cm",
-      "y": "5.5cm",
-      "width": "5cm",
-      "height": "2.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.8"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "connector-q1",
-      "preset": "rect",
-      "x": "4.95cm",
-      "y": "8.3cm",
-      "width": "0.1cm",
-      "height": "0.6cm",
-      "fill": "3B82F6",
-      "opacity": "0.5",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "connector-q2",
-      "preset": "rect",
-      "x": "11.95cm",
-      "y": "8.3cm",
-      "width": "0.1cm",
-      "height": "0.6cm",
-      "fill": "3B82F6",
-      "opacity": "0.5",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "connector-q3",
-      "preset": "rect",
-      "x": "18.95cm",
-      "y": "8.3cm",
-      "width": "0.1cm",
-      "height": "0.6cm",
-      "fill": "3B82F6",
-      "opacity": "0.5",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "connector-q4",
-      "preset": "rect",
-      "x": "25.95cm",
-      "y": "8.3cm",
-      "width": "0.1cm",
-      "height": "0.6cm",
-      "fill": "3B82F6",
-      "opacity": "0.5",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[2]",
-    "type": "shape",
-    "props": {
-      "name": "bottom-caption",
-      "text": "Click a milestone to explore each feature \u2192",
-      "x": "2cm",
-      "y": "16.8cm",
-      "width": "30cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  }
-]
-```
-
-**04-slide3-smartsync.json:**
-```json
-[
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "bg-glow",
-      "preset": "ellipse",
-      "x": "-3cm",
-      "y": "-3cm",
-      "width": "20cm",
-      "height": "20cm",
-      "fill": "3B82F6",
-      "opacity": "0.08",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "feature-badge",
-      "preset": "roundRect",
-      "x": "2cm",
-      "y": "1.8cm",
-      "width": "4.5cm",
-      "height": "0.8cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "text": "FEATURE SPOTLIGHT",
-      "font": "Segoe UI",
-      "size": "10",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "feature-title",
-      "text": "Smart Sync",
-      "x": "2cm",
-      "y": "3cm",
-      "width": "18cm",
-      "height": "3.5cm",
-      "font": "Segoe UI",
-      "size": "60",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "textGradient": "FFFFFF-3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "feature-tagline",
-      "text": "Real-time sync across every device, every workspace.",
-      "x": "2cm",
-      "y": "6.8cm",
-      "width": "18cm",
-      "height": "1.2cm",
-      "font": "Segoe UI Light",
-      "size": "18",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "divider-line",
-      "preset": "rect",
-      "x": "2cm",
-      "y": "8.3cm",
-      "width": "14cm",
-      "height": "0.06cm",
-      "fill": "3B82F6",
-      "opacity": "0.4",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-1",
-      "text": "Instant conflict-free sync across 10,000+ endpoints",
-      "x": "2cm",
-      "y": "9cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-2",
-      "text": "Offline-first architecture \u2014 works without internet",
-      "x": "2cm",
-      "y": "10.3cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-3",
-      "text": "End-to-end encryption, zero-trust security model",
-      "x": "2cm",
-      "y": "11.6cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-1",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "3.5cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number",
-      "text": "10ms",
-      "x": "22cm",
-      "y": "4cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "52",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label",
-      "text": "Average Sync Latency",
-      "x": "22cm",
-      "y": "6.5cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-2",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "10cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number-2",
-      "text": "99.99%",
-      "x": "22cm",
-      "y": "10.5cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "44",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label-2",
-      "text": "Uptime SLA Guarantee",
-      "x": "22cm",
-      "y": "13cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[3]",
-    "type": "shape",
-    "props": {
-      "name": "quarter-tag",
-      "text": "Q1 MILESTONE",
-      "x": "2cm",
-      "y": "16.5cm",
-      "width": "8cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none",
-      "opacity": "0.6",
-      "spacing": "3"
-    }
-  }
-]
-```
-
-**05-slide4-autodraft.json:**
-```json
-[
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "bg-glow",
-      "preset": "ellipse",
-      "x": "18cm",
-      "y": "-2cm",
-      "width": "18cm",
-      "height": "18cm",
-      "fill": "3B82F6",
-      "opacity": "0.07",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "feature-badge",
-      "preset": "roundRect",
-      "x": "2cm",
-      "y": "1.8cm",
-      "width": "4.5cm",
-      "height": "0.8cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "text": "FEATURE SPOTLIGHT",
-      "font": "Segoe UI",
-      "size": "10",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "feature-title",
-      "text": "AutoDraft",
-      "x": "2cm",
-      "y": "3cm",
-      "width": "18cm",
-      "height": "3.5cm",
-      "font": "Segoe UI",
-      "size": "60",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "textGradient": "FFFFFF-3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "feature-tagline",
-      "text": "AI-powered drafting that writes with you, not for you.",
-      "x": "2cm",
-      "y": "6.8cm",
-      "width": "18cm",
-      "height": "1.2cm",
-      "font": "Segoe UI Light",
-      "size": "18",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "divider-line",
-      "preset": "rect",
-      "x": "2cm",
-      "y": "8.3cm",
-      "width": "14cm",
-      "height": "0.06cm",
-      "fill": "3B82F6",
-      "opacity": "0.4",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-1",
-      "text": "Context-aware suggestions from your entire workspace",
-      "x": "2cm",
-      "y": "9cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-2",
-      "text": "Adaptive voice model \u2014 learns your writing style",
-      "x": "2cm",
-      "y": "10.3cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-3",
-      "text": "Multi-format output: email, docs, reports, code",
-      "x": "2cm",
-      "y": "11.6cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-1",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "3.5cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number",
-      "text": "3\u00d7",
-      "x": "22cm",
-      "y": "4cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "56",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label",
-      "text": "Faster First Draft",
-      "x": "22cm",
-      "y": "6.5cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-2",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "10cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number-2",
-      "text": "40%",
-      "x": "22cm",
-      "y": "10.5cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "52",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label-2",
-      "text": "Reduction in Edit Cycles",
-      "x": "22cm",
-      "y": "13cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[4]",
-    "type": "shape",
-    "props": {
-      "name": "quarter-tag",
-      "text": "Q2 MILESTONE",
-      "x": "2cm",
-      "y": "16.5cm",
-      "width": "8cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none",
-      "opacity": "0.6",
-      "spacing": "3"
-    }
-  }
-]
-```
-
-**06-slide5-liveboard.json:**
-```json
-[
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "bg-glow",
-      "preset": "ellipse",
-      "x": "8cm",
-      "y": "5cm",
-      "width": "18cm",
-      "height": "18cm",
-      "fill": "3B82F6",
-      "opacity": "0.07",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "feature-badge",
-      "preset": "roundRect",
-      "x": "2cm",
-      "y": "1.8cm",
-      "width": "4.5cm",
-      "height": "0.8cm",
-      "fill": "3B82F6",
-      "line": "none",
-      "text": "FEATURE SPOTLIGHT",
-      "font": "Segoe UI",
-      "size": "10",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "feature-title",
-      "text": "LiveBoard",
-      "x": "2cm",
-      "y": "3cm",
-      "width": "18cm",
-      "height": "3.5cm",
-      "font": "Segoe UI",
-      "size": "60",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "textGradient": "FFFFFF-3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "feature-tagline",
-      "text": "Live collaborative dashboards \u2014 no refresh needed.",
-      "x": "2cm",
-      "y": "6.8cm",
-      "width": "18cm",
-      "height": "1.2cm",
-      "font": "Segoe UI Light",
-      "size": "18",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "divider-line",
-      "preset": "rect",
-      "x": "2cm",
-      "y": "8.3cm",
-      "width": "14cm",
-      "height": "0.06cm",
-      "fill": "3B82F6",
-      "opacity": "0.4",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-1",
-      "text": "Live data widgets: charts, metrics, KPI tiles",
-      "x": "2cm",
-      "y": "9cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-2",
-      "text": "250+ data source connectors out of the box",
-      "x": "2cm",
-      "y": "10.3cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "bullet-3",
-      "text": "Embeddable in any app, any platform, any team",
-      "x": "2cm",
-      "y": "11.6cm",
-      "width": "18cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "15",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "left",
-      "fill": "none",
-      "list": "arrow"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-1",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "3.5cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number",
-      "text": "<1s",
-      "x": "22cm",
-      "y": "4cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "56",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label",
-      "text": "Live Data Refresh Rate",
-      "x": "22cm",
-      "y": "6.5cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-box-2",
-      "preset": "roundRect",
-      "x": "22cm",
-      "y": "10cm",
-      "width": "9.5cm",
-      "height": "5.5cm",
-      "gradient": "1A2460-0A0F2E-270",
-      "line": "3B82F6",
-      "lineWidth": "1.5"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-number-2",
-      "text": "250+",
-      "x": "22cm",
-      "y": "10.5cm",
-      "width": "9.5cm",
-      "height": "2.5cm",
-      "font": "Segoe UI",
-      "size": "52",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "stat-label-2",
-      "text": "Native Data Connectors",
-      "x": "22cm",
-      "y": "13cm",
-      "width": "9.5cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.7"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[5]",
-    "type": "shape",
-    "props": {
-      "name": "quarter-tag",
-      "text": "Q3 MILESTONE",
-      "x": "2cm",
-      "y": "16.5cm",
-      "width": "8cm",
-      "height": "0.8cm",
-      "font": "Segoe UI",
-      "size": "11",
-      "bold": "false",
-      "color": "3B82F6",
-      "align": "left",
-      "fill": "none",
-      "opacity": "0.6",
-      "spacing": "3"
-    }
-  }
-]
-```
-
-**07-slide6-closing.json:**
-```json
-[
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "bg-glow-center",
-      "preset": "ellipse",
-      "x": "9cm",
-      "y": "2cm",
-      "width": "16cm",
-      "height": "16cm",
-      "fill": "3B82F6",
-      "opacity": "0.1",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "closing-eyebrow",
-      "text": "NEXUS 2.0",
-      "x": "3cm",
-      "y": "5cm",
-      "width": "28cm",
-      "height": "1cm",
-      "font": "Segoe UI",
-      "size": "14",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none",
-      "spacing": "8"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "closing-heading-1",
-      "text": "Shipping Soon.",
-      "x": "3cm",
-      "y": "6.3cm",
-      "width": "28cm",
-      "height": "3.5cm",
-      "font": "Segoe UI",
-      "size": "64",
-      "bold": "true",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "textGradient": "FFFFFF-3B82F6"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "closing-heading-2",
-      "text": "Stay Tuned.",
-      "x": "3cm",
-      "y": "9.5cm",
-      "width": "28cm",
-      "height": "3.5cm",
-      "font": "Segoe UI",
-      "size": "64",
-      "bold": "true",
-      "color": "3B82F6",
-      "align": "center",
-      "fill": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "closing-divider",
-      "preset": "rect",
-      "x": "14cm",
-      "y": "13.5cm",
-      "width": "6cm",
-      "height": "0.08cm",
-      "fill": "3B82F6",
-      "opacity": "0.5",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "closing-sub",
-      "text": "Q3 2024  \u00b7  nexus.io",
-      "x": "3cm",
-      "y": "14.2cm",
-      "width": "28cm",
-      "height": "0.9cm",
-      "font": "Segoe UI",
-      "size": "13",
-      "bold": "false",
-      "color": "FFFFFF",
-      "align": "center",
-      "fill": "none",
-      "opacity": "0.4",
-      "spacing": "3"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "accent-dot-l",
-      "preset": "ellipse",
-      "x": "1.5cm",
-      "y": "9.7cm",
-      "width": "0.35cm",
-      "height": "0.35cm",
-      "fill": "3B82F6",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "accent-dot-r",
-      "preset": "ellipse",
-      "x": "32.0cm",
-      "y": "9.7cm",
-      "width": "0.35cm",
-      "height": "0.35cm",
-      "fill": "3B82F6",
-      "line": "none"
-    }
-  },
-  {
-    "op": "add",
-    "parent": "/slide[6]",
-    "type": "shape",
-    "props": {
-      "name": "border-top",
-      "preset": "rect",
       "x": "0cm",
       "y": "0cm",
       "width": "33.87cm",
-      "height": "0.2cm",
-      "fill": "3B82F6",
-      "line": "none"
+      "height": "1.0cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[1]",
+    "type": "shape",
+    "props": {
+      "name": "!!bottom-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "18.1cm",
+      "width": "33.87cm",
+      "height": "0.9cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[1]",
+    "type": "shape",
+    "props": {
+      "name": "!!title-accent",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.0cm",
+      "width": "0.5cm",
+      "height": "5.5cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[1]",
+    "type": "shape",
+    "props": {
+      "name": "!!main-title",
+      "text": "Product Roadmap\n\u2014 H1 2026",
+      "fill": "none",
+      "line": "none",
+      "x": "3.5cm",
+      "y": "4.8cm",
+      "width": "27cm",
+      "height": "6cm",
+      "font": "Calibri",
+      "size": "44",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[1]",
+    "type": "shape",
+    "props": {
+      "name": "!!presenter-name",
+      "text": "Jordan Mills",
+      "fill": "none",
+      "line": "none",
+      "x": "3.5cm",
+      "y": "11.5cm",
+      "width": "20cm",
+      "height": "1.5cm",
+      "font": "Calibri",
+      "size": "20",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[1]",
+    "type": "shape",
+    "props": {
+      "name": "!!date-label",
+      "text": "All-Hands  \u00b7  April 11, 2026",
+      "fill": "none",
+      "line": "none",
+      "x": "3.5cm",
+      "y": "13.0cm",
+      "width": "20cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  }
+]
+```
+
+**03-slide2-shipped.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "33.87cm",
+      "height": "0.7cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!slide-label",
+      "text": "01",
+      "fill": "none",
+      "line": "none",
+      "x": "29.0cm",
+      "y": "0.9cm",
+      "width": "3.5cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "true",
+      "color": "E8725A",
+      "align": "right",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!headline",
+      "text": "What We Shipped",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "1.5cm",
+      "width": "28cm",
+      "height": "2.2cm",
+      "font": "Calibri",
+      "size": "36",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "3.8cm",
+      "width": "4.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!sub-label",
+      "text": "Q1 2026 Highlights",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "4.1cm",
+      "width": "20cm",
+      "height": "1.1cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[2]",
+    "type": "shape",
+    "props": {
+      "name": "!!bullets",
+      "text": "Launched v2.0 of the core platform \u2014 40% faster load times\nShipped self-serve onboarding flow (reduced CS tickets by 30%)\nRolled out real-time collaboration to all paid tiers\nDelivered new analytics dashboard with export support\nCompleted full SOC 2 Type II audit",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.4cm",
+      "width": "28cm",
+      "height": "10cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "6"
+    }
+  }
+]
+```
+
+**04-slide3-inprogress.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "33.87cm",
+      "height": "0.7cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!slide-label",
+      "text": "02",
+      "fill": "none",
+      "line": "none",
+      "x": "29.0cm",
+      "y": "0.9cm",
+      "width": "3.5cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "true",
+      "color": "E8725A",
+      "align": "right",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!headline",
+      "text": "In Progress Right Now",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "1.5cm",
+      "width": "28cm",
+      "height": "2.2cm",
+      "font": "Calibri",
+      "size": "36",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "3.8cm",
+      "width": "4.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!sub-label",
+      "text": "Active work \u2014 targeting Q2 delivery",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "4.1cm",
+      "width": "25cm",
+      "height": "1.1cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[3]",
+    "type": "shape",
+    "props": {
+      "name": "!!bullets",
+      "text": "Mobile app redesign \u2014 Beta in testing with 200 users\nAI-assisted search powered by LLM embeddings (60% complete)\nEnterprise SSO / SAML support \u2014 engineering underway\nRefactored permissions model for org-level access control\nNotification center overhaul \u2014 design finalized, dev in sprint",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.4cm",
+      "width": "28cm",
+      "height": "10cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "6"
+    }
+  }
+]
+```
+
+**05-slide4-q2.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "33.87cm",
+      "height": "0.7cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!slide-label",
+      "text": "03",
+      "fill": "none",
+      "line": "none",
+      "x": "29.0cm",
+      "y": "0.9cm",
+      "width": "3.5cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "true",
+      "color": "E8725A",
+      "align": "right",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!headline",
+      "text": "Q2 Priorities",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "1.5cm",
+      "width": "28cm",
+      "height": "2.2cm",
+      "font": "Calibri",
+      "size": "36",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "3.8cm",
+      "width": "4.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!sub-label",
+      "text": "April \u2013 June 2026",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "4.1cm",
+      "width": "20cm",
+      "height": "1.1cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[4]",
+    "type": "shape",
+    "props": {
+      "name": "!!bullets",
+      "text": "GA launch of mobile app redesign\nShip AI-assisted search to all users\nEnterprise tier GA \u2014 SSO, SAML, advanced audit logs\nIntegrations marketplace: Slack, Jira, Salesforce connectors\nIn-app usage analytics for customer admins",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.4cm",
+      "width": "28cm",
+      "height": "10cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "6"
+    }
+  }
+]
+```
+
+**06-slide5-q3.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "33.87cm",
+      "height": "0.7cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!slide-label",
+      "text": "04",
+      "fill": "none",
+      "line": "none",
+      "x": "29.0cm",
+      "y": "0.9cm",
+      "width": "3.5cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "true",
+      "color": "E8725A",
+      "align": "right",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!headline",
+      "text": "Q3 Priorities",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "1.5cm",
+      "width": "28cm",
+      "height": "2.2cm",
+      "font": "Calibri",
+      "size": "36",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "3.8cm",
+      "width": "4.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!sub-label",
+      "text": "July \u2013 September 2026",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "4.1cm",
+      "width": "20cm",
+      "height": "1.1cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[5]",
+    "type": "shape",
+    "props": {
+      "name": "!!bullets",
+      "text": "Advanced reporting suite \u2014 custom dashboards and scheduled exports\nAPI v3 public release with improved rate limits and webhooks\nAutomation builder \u2014 no-code workflow triggers\nExpanded data residency options (EU, APAC)\nCustomer portal for self-serve billing, plans, and seat management",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.4cm",
+      "width": "28cm",
+      "height": "10cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "6"
+    }
+  }
+]
+```
+
+**07-slide6-risks-ask.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar-left",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "16.5cm",
+      "height": "0.7cm"
     }
   },
   {
@@ -1639,14 +715,147 @@ officecli create nexus2-roadmap.pptx
     "parent": "/slide[6]",
     "type": "shape",
     "props": {
-      "name": "border-bottom",
+      "name": "!!top-bar-right",
       "preset": "rect",
+      "fill": "2D2D2D",
+      "line": "none",
+      "x": "16.87cm",
+      "y": "0cm",
+      "width": "17.0cm",
+      "height": "0.7cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!left-panel-bg",
+      "preset": "rect",
+      "fill": "FDEEE4",
+      "line": "none",
       "x": "0cm",
-      "y": "18.85cm",
-      "width": "33.87cm",
-      "height": "0.2cm",
-      "fill": "3B82F6",
-      "line": "none"
+      "y": "0.7cm",
+      "width": "16.5cm",
+      "height": "18.3cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!left-headline",
+      "text": "Risks & Watch Items",
+      "fill": "none",
+      "line": "none",
+      "x": "1.2cm",
+      "y": "1.5cm",
+      "width": "14cm",
+      "height": "2.0cm",
+      "font": "Calibri",
+      "size": "26",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!left-divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "1.2cm",
+      "y": "3.6cm",
+      "width": "3.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!left-bullets",
+      "text": "Mobile launch timeline tight \u2014 dependency on iOS review\nAI search infra costs may exceed Q2 budget estimate\nEnterprise deals blocked pending SOC 2 certificate delivery\nKey backend engineer on leave in May\nCompetitor launching similar automation features in Q2",
+      "fill": "none",
+      "line": "none",
+      "x": "1.2cm",
+      "y": "4.1cm",
+      "width": "14.5cm",
+      "height": "12cm",
+      "font": "Calibri",
+      "size": "16",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "5"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!right-headline",
+      "text": "What We Need From You",
+      "fill": "none",
+      "line": "none",
+      "x": "18.0cm",
+      "y": "1.5cm",
+      "width": "14cm",
+      "height": "2.0cm",
+      "font": "Calibri",
+      "size": "26",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!right-divider",
+      "preset": "rect",
+      "fill": "2D2D2D",
+      "line": "none",
+      "x": "18.0cm",
+      "y": "3.6cm",
+      "width": "3.0cm",
+      "height": "0.2cm"
+    }
+  },
+  {
+    "op": "add",
+    "parent": "/slide[6]",
+    "type": "shape",
+    "props": {
+      "name": "!!right-bullets",
+      "text": "Approve headcount: 2 additional engineers for Q3 automation work\nAlign on Enterprise GA date \u2014 need exec sign-off by April 18\nChampion AI search rollout internally before external announcement\nHelp unblock the SOC 2 certificate handoff with Legal\nShare roadmap externally \u2014 we need your customer intros for beta",
+      "fill": "none",
+      "line": "none",
+      "x": "18.0cm",
+      "y": "4.1cm",
+      "width": "14.5cm",
+      "height": "12cm",
+      "font": "Calibri",
+      "size": "16",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "5"
     }
   }
 ]
@@ -1655,68 +864,153 @@ officecli create nexus2-roadmap.pptx
 </details>
 
 **User:**
-> Oh wait, one more thing — can you add a subtle fade-in animation on the milestone labels on the timeline slide? Like they appear one by one instead of all at once. Sorry, forgot to mention that earlier!
+> Actually, can you add a slide right after the title — just a quick "How We Prioritize" slide? Three bullets explaining our prioritization framework. Slot it in as slide 2.
 
-**Agent** adds staggered fade-in animations to each milestone label and card:
+**Agent** adds a new slide and moves it to position 2:
 
-**08-slide2-milestone-animations.json:**
+**08-slide-how-we-prioritize.json:**
 ```json
 [
   {
-    "command": "set",
-    "path": "/slide[2]/shape[8]",
+    "op": "add",
+    "parent": "/",
+    "type": "slide",
     "props": {
-      "animation": "fade-entrance-500-click"
+      "background": "FFF8F0"
+    }
+  }
+]
+```
+
+**09-slide-prioritize-content.json:**
+```json
+[
+  {
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
+    "props": {
+      "name": "!!top-bar",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "0cm",
+      "y": "0cm",
+      "width": "33.87cm",
+      "height": "0.7cm"
     }
   },
   {
-    "command": "set",
-    "path": "/slide[2]/shape[12]",
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
     "props": {
-      "animation": "fade-entrance-500-after-delay=100"
+      "name": "!!slide-label",
+      "text": "00",
+      "fill": "none",
+      "line": "none",
+      "x": "29.0cm",
+      "y": "0.9cm",
+      "width": "3.5cm",
+      "height": "1.2cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "true",
+      "color": "E8725A",
+      "align": "right",
+      "valign": "center"
     }
   },
   {
-    "command": "set",
-    "path": "/slide[2]/shape[9]",
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
     "props": {
-      "animation": "fade-entrance-500-after-delay=200"
+      "name": "!!headline",
+      "text": "How We Prioritize",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "1.5cm",
+      "width": "28cm",
+      "height": "2.2cm",
+      "font": "Calibri",
+      "size": "36",
+      "bold": "true",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "center"
     }
   },
   {
-    "command": "set",
-    "path": "/slide[2]/shape[13]",
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
     "props": {
-      "animation": "fade-entrance-500-after-delay=100"
+      "name": "!!divider",
+      "preset": "rect",
+      "fill": "E8725A",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "3.8cm",
+      "width": "4.0cm",
+      "height": "0.2cm"
     }
   },
   {
-    "command": "set",
-    "path": "/slide[2]/shape[10]",
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
     "props": {
-      "animation": "fade-entrance-500-after-delay=200"
+      "name": "!!sub-label",
+      "text": "Our Prioritization Framework",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "4.1cm",
+      "width": "20cm",
+      "height": "1.1cm",
+      "font": "Calibri",
+      "size": "14",
+      "bold": "false",
+      "color": "E8725A",
+      "align": "left",
+      "valign": "center"
     }
   },
   {
-    "command": "set",
-    "path": "/slide[2]/shape[14]",
+    "op": "add",
+    "parent": "/slide[7]",
+    "type": "shape",
     "props": {
-      "animation": "fade-entrance-500-after-delay=100"
+      "name": "!!bullets",
+      "text": "Customer impact first \u2014 we score every initiative by reach, urgency, and direct revenue or retention value before committing engineering time\nStrategic alignment \u2014 work must map to at least one of our three pillars: growth, reliability, or ecosystem expansion\nCapacity-weighted sequencing \u2014 we size work against realistic team bandwidth and sequence by dependency order to avoid blocking downstream efforts",
+      "fill": "none",
+      "line": "none",
+      "x": "2.5cm",
+      "y": "5.4cm",
+      "width": "28cm",
+      "height": "10cm",
+      "font": "Calibri",
+      "size": "18",
+      "bold": "false",
+      "color": "2D2D2D",
+      "align": "left",
+      "valign": "top",
+      "list": "bullet",
+      "spaceBefore": "6"
     }
-  },
+  }
+]
+```
+
+**10-move-slide-to-pos2.json:**
+```json
+[
   {
-    "command": "set",
-    "path": "/slide[2]/shape[11]",
-    "props": {
-      "animation": "fade-entrance-500-after-delay=200"
-    }
-  },
-  {
-    "command": "set",
-    "path": "/slide[2]/shape[15]",
-    "props": {
-      "animation": "fade-entrance-500-after-delay=100"
-    }
+    "op": "move",
+    "path": "/slide[7]",
+    "index": 1
   }
 ]
 ```
