@@ -11,6 +11,7 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
 | [Writing an Internal Launch Memo in Two Minutes](use-cases-word-memo) | Marketing Manager | Beginner | `create` `add` `set` `marketing` |
+| [Draft a Professional Legal Contract Review Memo](use-cases-word-legal-memo) | Legal Coordinator | Intermediate | `word` `create` `legal` |
 
 ## Excel
 
