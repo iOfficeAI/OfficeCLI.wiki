@@ -1,9 +1,3 @@
-# Use Cases: PowerPoint — Pitch Decks
-
-Real-world scenarios for building polished, investor-ready pitch decks with OfficeCLI.
-
----
-
 ### Build a Branded Series B Pitch Deck from Scratch
 
 > **Persona:** Startup Founder | **Difficulty:** Advanced | **Tags:** `ppt` `create` `batch` `charts` `branding` `finance`
@@ -12,7 +6,9 @@ Go from a brand brief and talking points to a complete 7-slide investor deck —
 
 **Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
 
-![PayFlow Series B Pitch Deck](use-cases/ppt/files/payflow-pitch-screenshot.png)
+![Build a Branded Series B Pitch Deck from Scratch](use-cases/ppt/files/payflow-pitch-screenshot.png)
+
+**See also:** [Add Shapes](ppt-shape-add) · [Add Charts](ppt-chart-add) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Slide Backgrounds](ppt-slide-set) · [Create a File](command-create)
 
 ---
 
@@ -27,297 +23,1203 @@ Go from a brand brief and talking points to a complete 7-slide investor deck —
 > - Slide 5: Market Opportunity — $14.7T global B2B payments market, SAM $420B, SOM $8.4B (use a bar chart)
 > - Slide 6: Team — CEO: Sarah Chen (ex-Stripe), CTO: Marcus Webb (ex-Plaid), VP Sales: Jordan Lee (ex-Brex)
 > - Slide 7: The Ask — raising $25M Series B at $180M valuation, use of funds breakdown (40% engineering, 30% sales, 20% marketing, 10% ops)
->
+> 
 > Make it look premium — dark navy background (#0A0F2E), electric blue accents (#3B82F6), white text, clean sans-serif fonts. Add a subtle gradient or visual flair where it fits. Charts should use the brand colors.
 
 **Agent** creates the file, adds all 7 slides in one batch, then populates each slide's content and charts in 7 further batches — one per slide:
 
 <details>
-<summary>Show commands (88 commands)</summary>
+<summary>Show commands (111 commands)</summary>
 
 ```bash
 officecli create payflow-pitch.pptx
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type slide --prop layout=blank --prop background=0A0F2E-0D1845-135
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=18.45cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=ellipse \
+  --prop x=-4cm \
+  --prop y=-4cm \
+  --prop width=20cm \
+  --prop height=20cm \
+  --prop fill=none \
+  --prop gradient=1E3A8A@0-0A0F2E@100 \
+  --prop opacity=0.4 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=ellipse \
+  --prop x=22cm \
+  --prop y=8cm \
+  --prop width=15cm \
+  --prop height=15cm \
+  --prop fill=none \
+  --prop gradient=1D4ED8@0-0A0F2E@100 \
+  --prop opacity=0.3 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=PayFlow \
+  --prop x=3cm \
+  --prop y=3.5cm \
+  --prop width=28cm \
+  --prop height=3.5cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=60 \
+  --prop bold=true \
+  --prop align=center \
+  --prop font="Segoe UI" \
+  --prop textGradient=FFFFFF-3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="The Future of B2B Payments" \
+  --prop x=3cm \
+  --prop y=7cm \
+  --prop width=28cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=28 \
+  --prop bold=false \
+  --prop align=center \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=11cm \
+  --prop y=9.5cm \
+  --prop width=12cm \
+  --prop height=0.1cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Fast.  Secure.  Scalable." \
+  --prop x=3cm \
+  --prop y=10cm \
+  --prop width=28cm \
+  --prop height=1.8cm \
+  --prop fill=none \
+  --prop color=60A5FA \
+  --prop size=22 \
+  --prop bold=true \
+  --prop align=center \
+  --prop font="Segoe UI" \
+  --prop spacing=4 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Series B  ·  $25M Raise  ·  2024" \
+  --prop x=3cm \
+  --prop y=15.5cm \
+  --prop width=28cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=475569 \
+  --prop size=13 \
+  --prop align=center \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=02 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="The Problem" \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="B2B payments are broken — slow, manual, and costly." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=25cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=2cm \
+  --prop y=5.5cm \
+  --prop width=9cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=73% \
+  --prop x=2.5cm \
+  --prop y=6.5cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=54 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="of B2B invoices are still
+paid manually" \
+  --prop x=2.5cm \
+  --prop y=9.2cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=CBD5E1 \
+  --prop size=14 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=12.5cm \
+  --prop y=5.5cm \
+  --prop width=9cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="47 Days" \
+  --prop x=13cm \
+  --prop y=6.5cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=44 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="average Days Sales
+Outstanding (DSO)" \
+  --prop x=13cm \
+  --prop y=9.2cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=CBD5E1 \
+  --prop size=14 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=23cm \
+  --prop y=5.5cm \
+  --prop width=9cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=$2.1T \
+  --prop x=23.5cm \
+  --prop y=6.5cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=48 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="in delayed payments
+annually" \
+  --prop x=23.5cm \
+  --prop y=9.2cm \
+  --prop width=8cm \
+  --prop height=2.5cm \
+  --prop fill=none \
+  --prop color=CBD5E1 \
+  --prop size=14 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=03 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Our Solution" \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="PayFlow reinvents B2B payments — intelligent, instant, integrated." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=28cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=2cm \
+  --prop y=6cm \
+  --prop width=9.5cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=⚡ \
+  --prop x=2.5cm \
+  --prop y=6.5cm \
+  --prop width=2cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=30 \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Real-Time Payments" \
+  --prop x=2.5cm \
+  --prop y=8.7cm \
+  --prop width=8.5cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=18 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Instant settlement via RTP and FedNow rails. Zero float, zero friction." \
+  --prop x=2.5cm \
+  --prop y=10cm \
+  --prop width=8.5cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=12.5cm \
+  --prop y=6cm \
+  --prop width=9.5cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=🤖 \
+  --prop x=13cm \
+  --prop y=6.5cm \
+  --prop width=2cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=28 \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="AI Reconciliation" \
+  --prop x=13cm \
+  --prop y=8.7cm \
+  --prop width=8.5cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=18 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="ML-powered matching reduces reconciliation time by 94%. Auto-posts to GL." \
+  --prop x=13cm \
+  --prop y=10cm \
+  --prop width=8.5cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=23cm \
+  --prop y=6cm \
+  --prop width=9cm \
+  --prop height=9cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=🔗 \
+  --prop x=23.5cm \
+  --prop y=6.5cm \
+  --prop width=2cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=28 \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="1-Click ERP Integration" \
+  --prop x=23.5cm \
+  --prop y=8.7cm \
+  --prop width=8cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=18 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Native connectors for SAP, Oracle, NetSuite, and QuickBooks. Live in minutes." \
+  --prop x=23.5cm \
+  --prop y=10cm \
+  --prop width=8cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=04 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=Traction \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Strong, repeatable growth backed by enterprise love." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=25cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=2cm \
+  --prop y=5.8cm \
+  --prop width=14cm \
+  --prop height=5.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="$4.2M ARR" \
+  --prop x=2.5cm \
+  --prop y=6.3cm \
+  --prop width=13cm \
+  --prop height=2.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Annual Recurring Revenue" \
+  --prop x=2.5cm \
+  --prop y=8.6cm \
+  --prop width=13cm \
+  --prop height=1cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=17.5cm \
+  --prop y=5.8cm \
+  --prop width=14cm \
+  --prop height=5.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="340% YoY" \
+  --prop x=18cm \
+  --prop y=6.3cm \
+  --prop width=13cm \
+  --prop height=2.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Year-over-Year Growth" \
+  --prop x=18cm \
+  --prop y=8.6cm \
+  --prop width=13cm \
+  --prop height=1cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=2cm \
+  --prop y=12.5cm \
+  --prop width=14cm \
+  --prop height=5.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=85 \
+  --prop x=2.5cm \
+  --prop y=13cm \
+  --prop width=13cm \
+  --prop height=2.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Enterprise Customers" \
+  --prop x=2.5cm \
+  --prop y=15.3cm \
+  --prop width=13cm \
+  --prop height=1cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=17.5cm \
+  --prop y=12.5cm \
+  --prop width=14cm \
+  --prop height=5.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="NPS 72" \
+  --prop x=18cm \
+  --prop y=13cm \
+  --prop width=13cm \
+  --prop height=2.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Net Promoter Score" \
+  --prop x=18cm \
+  --prop y=15.3cm \
+  --prop width=13cm \
+  --prop height=1cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=13 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=05 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Market Opportunity" \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Massive and underpenetrated — we're going after the right slice." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=28cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type chart \
+  --prop chartType=bar \
+  --prop x=2cm \
+  --prop y=5.5cm \
+  --prop width=20cm \
+  --prop height=12cm \
+  --prop categories="TAM (Global B2B Payments),SAM (Addressable),SOM (Target)" \
+  --prop series1="Market Size ($T): 14.7, 0.42, 0.084" \
+  --prop colors="1D4ED8,3B82F6,60A5FA" \
+  --prop chartFill=0A0F2E \
+  --prop plotFill=0D1845 \
+  --prop legend=none \
+  --prop dataLabels=true \
+  --prop labelPos=outside \
+  --prop labelFont=12:FFFFFF:true \
+  --prop gridlines=1E3A8A:0.5 \
+  --prop axisfont="11:94A3B8:Segoe UI" \
+  --prop titlecolor=FFFFFF \
+  --prop titlesize=14 \
+  --prop seriesoutline=none \
+  --prop gapwidth=60
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=23.5cm \
+  --prop y=5.5cm \
+  --prop width=9cm \
+  --prop height=3.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=$14.7T \
+  --prop x=23.8cm \
+  --prop y=5.8cm \
+  --prop width=8.4cm \
+  --prop height=1.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=30 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Total Addressable Market" \
+  --prop x=23.8cm \
+  --prop y=7.2cm \
+  --prop width=8.4cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=23.5cm \
+  --prop y=9.8cm \
+  --prop width=9cm \
+  --prop height=3.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=$420B \
+  --prop x=23.8cm \
+  --prop y=10.1cm \
+  --prop width=8.4cm \
+  --prop height=1.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=30 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Serviceable Addressable Market" \
+  --prop x=23.8cm \
+  --prop y=11.5cm \
+  --prop width=8.4cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=23.5cm \
+  --prop y=14.1cm \
+  --prop width=9cm \
+  --prop height=3.5cm \
+  --prop gradient=1E3A8A-162C6A-135 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=$8.4B \
+  --prop x=23.8cm \
+  --prop y=14.4cm \
+  --prop width=8.4cm \
+  --prop height=1.5cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=30 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Serviceable Obtainable Market" \
+  --prop x=23.8cm \
+  --prop y=15.8cm \
+  --prop width=8.4cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=06 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="World-Class Team" \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Built by operators who have done this at scale." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=25cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=2cm \
+  --prop y=5.8cm \
+  --prop width=9.5cm \
+  --prop height=10cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=ellipse \
+  --prop x=5.25cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=SC \
+  --prop x=5.25cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=22 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop valign=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Sarah Chen" \
+  --prop x=2.5cm \
+  --prop y=9.7cm \
+  --prop width=8.5cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=20 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="CEO & Co-Founder" \
+  --prop x=2.5cm \
+  --prop y=11cm \
+  --prop width=8.5cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=13 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="ex-Stripe · 10+ years in fintech
+Former Head of Payments" \
+  --prop x=2.5cm \
+  --prop y=12cm \
+  --prop width=8.5cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=12.5cm \
+  --prop y=5.8cm \
+  --prop width=9.5cm \
+  --prop height=10cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=ellipse \
+  --prop x=15.75cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=1D4ED8 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=MW \
+  --prop x=15.75cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=22 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop valign=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Marcus Webb" \
+  --prop x=13cm \
+  --prop y=9.7cm \
+  --prop width=8.5cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=20 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="CTO & Co-Founder" \
+  --prop x=13cm \
+  --prop y=11cm \
+  --prop width=8.5cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=13 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="ex-Plaid · Infrastructure architect
+Built core data pipeline" \
+  --prop x=13cm \
+  --prop y=12cm \
+  --prop width=8.5cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=roundRect \
+  --prop x=23cm \
+  --prop y=5.8cm \
+  --prop width=9cm \
+  --prop height=10cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=ellipse \
+  --prop x=26cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=2563EB \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=JL \
+  --prop x=26cm \
+  --prop y=6.3cm \
+  --prop width=3cm \
+  --prop height=3cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=22 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop valign=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Jordan Lee" \
+  --prop x=23.5cm \
+  --prop y=9.7cm \
+  --prop width=8cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=20 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="VP Sales" \
+  --prop x=23.5cm \
+  --prop y=11cm \
+  --prop width=8cm \
+  --prop height=0.9cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=13 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="ex-Brex · $50M+ ARR track record
+Enterprise GTM specialist" \
+  --prop x=23.5cm \
+  --prop y=12cm \
+  --prop width=8cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=12 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=0cm \
+  --prop y=0cm \
+  --prop width=33.87cm \
+  --prop height=0.6cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text=07 \
+  --prop x=2cm \
+  --prop y=1.2cm \
+  --prop width=2cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="The Ask" \
+  --prop x=2cm \
+  --prop y=2cm \
+  --prop width=22cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=40 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Join us in building the payments infrastructure for the next decade." \
+  --prop x=2cm \
+  --prop y=4cm \
+  --prop width=28cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=93C5FD \
+  --prop size=16 \
+  --prop font="Segoe UI Light" \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=2cm \
+  --prop y=5.8cm \
+  --prop width=14cm \
+  --prop height=5.5cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Raising $25M" \
+  --prop x=2.5cm \
+  --prop y=6.3cm \
+  --prop width=13cm \
+  --prop height=2cm \
+  --prop fill=none \
+  --prop color=3B82F6 \
+  --prop size=36 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Series B · $180M Valuation" \
+  --prop x=2.5cm \
+  --prop y=8.5cm \
+  --prop width=13cm \
+  --prop height=1.2cm \
+  --prop fill=none \
+  --prop color=94A3B8 \
+  --prop size=14 \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Use of Funds" \
+  --prop x=2cm \
+  --prop y=11.4cm \
+  --prop width=14cm \
+  --prop height=0.8cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=14 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type chart \
+  --prop chartType=bar \
+  --prop x=2cm \
+  --prop y=12cm \
+  --prop width=14cm \
+  --prop height=6cm \
+  --prop categories="Engineering,Sales & GTM,Marketing,Operations" \
+  --prop series1="Use of Funds (%): 40, 30, 20, 10" \
+  --prop colors="3B82F6,1D4ED8,60A5FA,93C5FD" \
+  --prop chartFill=0A0F2E \
+  --prop plotFill=0D1845 \
+  --prop legend=none \
+  --prop dataLabels=true \
+  --prop labelPos=outside \
+  --prop labelFont=11:FFFFFF:true \
+  --prop gridlines=none \
+  --prop axisfont="11:94A3B8:Segoe UI" \
+  --prop seriesoutline=none \
+  --prop gapwidth=50
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=17.5cm \
+  --prop y=5.8cm \
+  --prop width=14.5cm \
+  --prop height=12.5cm \
+  --prop gradient=1E3A8A-0F2055-160 \
+  --prop line=3B82F6 \
+  --prop lineWidth=1.5
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="Investment Highlights" \
+  --prop x=18cm \
+  --prop y=6.2cm \
+  --prop width=13.5cm \
+  --prop height=1cm \
+  --prop fill=none \
+  --prop color=FFFFFF \
+  --prop size=16 \
+  --prop bold=true \
+  --prop font="Segoe UI" \
+  --prop align=center \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop preset=rect \
+  --prop x=18cm \
+  --prop y=7.4cm \
+  --prop width=13cm \
+  --prop height=0.05cm \
+  --prop fill=3B82F6 \
+  --prop line=none
+officecli add payflow-pitch.pptx '/' --type shape \
+  --prop text="▶  $4.2M ARR growing 340% YoY
+▶  85 enterprise logos signed
+▶  NPS of 72 — best-in-class retention
+▶  Defensible IP: 3 patents filed
+▶  Clear path to $50M ARR in 24 months
+▶  Led by operators from Stripe, Plaid, Brex" \
+  --prop x=18cm \
+  --prop y=7.8cm \
+  --prop width=13cm \
+  --prop height=8.5cm \
+  --prop fill=none \
+  --prop color=CBD5E1 \
+  --prop size=14 \
+  --prop font="Segoe UI" \
+  --prop lineSpacing=22 \
+  --prop line=none
 ```
-
-**Step 1 — Add 7 blank slides with gradient background:**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slides.json
-```
-
-**turn1-slides.json** — 7 identical entries, one per slide:
-```json
-[
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } },
-  { "op": "add", "path": "/", "type": "slide", "props": { "layout": "blank", "background": "0A0F2E-0D1845-135" } }
-]
-```
-
-> Each slide uses a diagonal gradient (`135` degrees) from `#0A0F2E` to `#0D1845` for a subtle depth effect.
-
----
-
-**Step 2 — Slide 1: Title**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide1-title.json
-```
-
-**turn1-slide1-title.json:**
-```json
-[
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "18.45cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "preset": "ellipse", "x": "-4cm", "y": "-4cm", "width": "20cm", "height": "20cm", "fill": "none", "gradient": "1E3A8A@0-0A0F2E@100", "opacity": "0.4", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "preset": "ellipse", "x": "22cm", "y": "8cm", "width": "15cm", "height": "15cm", "fill": "none", "gradient": "1D4ED8@0-0A0F2E@100", "opacity": "0.3", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "text": "PayFlow", "x": "3cm", "y": "3.5cm", "width": "28cm", "height": "3.5cm", "fill": "none", "color": "FFFFFF", "size": "60", "bold": "true", "align": "center", "font": "Segoe UI", "textGradient": "FFFFFF-3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "text": "The Future of B2B Payments", "x": "3cm", "y": "7cm", "width": "28cm", "height": "2cm", "fill": "none", "color": "93C5FD", "size": "28", "bold": "false", "align": "center", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "preset": "rect", "x": "11cm", "y": "9.5cm", "width": "12cm", "height": "0.1cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "text": "Fast.  Secure.  Scalable.", "x": "3cm", "y": "10cm", "width": "28cm", "height": "1.8cm", "fill": "none", "color": "60A5FA", "size": "22", "bold": "true", "align": "center", "font": "Segoe UI", "spacing": "4", "line": "none" } },
-  { "op": "add", "path": "/slide[1]", "type": "shape", "props": { "text": "Series B  ·  $25M Raise  ·  2024", "x": "3cm", "y": "15.5cm", "width": "28cm", "height": "1.2cm", "fill": "none", "color": "475569", "size": "13", "align": "center", "font": "Segoe UI", "line": "none" } }
-]
-```
-
-> Full-width electric blue bars frame the top and bottom. Two large gradient ellipses bleed off the corners for depth. The "PayFlow" wordmark uses `textGradient` to fade from white to blue. A thin `rect` rule sits between the subtitle and tagline.
-
----
-
-**Step 3 — Slide 2: The Problem**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide2-problem.json
-```
-
-**turn1-slide2-problem.json:**
-```json
-[
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "02", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "The Problem", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "B2B payments are broken — slow, manual, and costly.", "x": "2cm", "y": "4cm", "width": "25cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "preset": "rect", "x": "2cm", "y": "5.5cm", "width": "9cm", "height": "9cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "73%", "x": "2.5cm", "y": "6.5cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "3B82F6", "size": "54", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "of B2B invoices are still\npaid manually", "x": "2.5cm", "y": "9.2cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "CBD5E1", "size": "14", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "preset": "rect", "x": "12.5cm", "y": "5.5cm", "width": "9cm", "height": "9cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "47 Days", "x": "13cm", "y": "6.5cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "3B82F6", "size": "44", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "average Days Sales\nOutstanding (DSO)", "x": "13cm", "y": "9.2cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "CBD5E1", "size": "14", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "preset": "rect", "x": "23cm", "y": "5.5cm", "width": "9cm", "height": "9cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "$2.1T", "x": "23.5cm", "y": "6.5cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "3B82F6", "size": "48", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[2]", "type": "shape", "props": { "text": "in delayed payments\nannually", "x": "23.5cm", "y": "9.2cm", "width": "8cm", "height": "2.5cm", "fill": "none", "color": "CBD5E1", "size": "14", "font": "Segoe UI", "align": "center", "line": "none" } }
-]
-```
-
-> Three equal-width stat cards span the lower half of the slide. Each card uses `gradient` fill with a `3B82F6` border and the big number in electric blue over a supporting label in muted slate.
-
----
-
-**Step 4 — Slide 3: Our Solution**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide3-solution.json
-```
-
-**turn1-slide3-solution.json:**
-```json
-[
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "03", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "Our Solution", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "PayFlow reinvents B2B payments — intelligent, instant, integrated.", "x": "2cm", "y": "4cm", "width": "28cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "preset": "roundRect", "x": "2cm", "y": "6cm", "width": "9.5cm", "height": "9cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "⚡", "x": "2.5cm", "y": "6.5cm", "width": "2cm", "height": "2cm", "fill": "none", "color": "3B82F6", "size": "30", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "Real-Time Payments", "x": "2.5cm", "y": "8.7cm", "width": "8.5cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "18", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "Instant settlement via RTP and FedNow rails. Zero float, zero friction.", "x": "2.5cm", "y": "10cm", "width": "8.5cm", "height": "3cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "preset": "roundRect", "x": "12.5cm", "y": "6cm", "width": "9.5cm", "height": "9cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "🤖", "x": "13cm", "y": "6.5cm", "width": "2cm", "height": "2cm", "fill": "none", "color": "3B82F6", "size": "28", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "AI Reconciliation", "x": "13cm", "y": "8.7cm", "width": "8.5cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "18", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "ML-powered matching reduces reconciliation time by 94%. Auto-posts to GL.", "x": "13cm", "y": "10cm", "width": "8.5cm", "height": "3cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "preset": "roundRect", "x": "23cm", "y": "6cm", "width": "9cm", "height": "9cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "🔗", "x": "23.5cm", "y": "6.5cm", "width": "2cm", "height": "2cm", "fill": "none", "color": "3B82F6", "size": "28", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "1-Click ERP Integration", "x": "23.5cm", "y": "8.7cm", "width": "8cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "18", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[3]", "type": "shape", "props": { "text": "Native connectors for SAP, Oracle, NetSuite, and QuickBooks. Live in minutes.", "x": "23.5cm", "y": "10cm", "width": "8cm", "height": "3cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } }
-]
-```
-
-> Three `roundRect` feature cards each hold a large emoji icon, a bold title, and a supporting description. The `160°` gradient angle gives each card a slightly different lighting feel.
-
----
-
-**Step 5 — Slide 4: Traction**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide4-traction.json
-```
-
-**turn1-slide4-traction.json:**
-```json
-[
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "04", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Traction", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Strong, repeatable growth backed by enterprise love.", "x": "2cm", "y": "4cm", "width": "25cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "preset": "rect", "x": "2cm", "y": "5.8cm", "width": "14cm", "height": "5.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "$4.2M ARR", "x": "2.5cm", "y": "6.3cm", "width": "13cm", "height": "2.2cm", "fill": "none", "color": "3B82F6", "size": "40", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Annual Recurring Revenue", "x": "2.5cm", "y": "8.6cm", "width": "13cm", "height": "1cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "preset": "rect", "x": "17.5cm", "y": "5.8cm", "width": "14cm", "height": "5.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "340% YoY", "x": "18cm", "y": "6.3cm", "width": "13cm", "height": "2.2cm", "fill": "none", "color": "3B82F6", "size": "40", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Year-over-Year Growth", "x": "18cm", "y": "8.6cm", "width": "13cm", "height": "1cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "preset": "rect", "x": "2cm", "y": "12.5cm", "width": "14cm", "height": "5.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "85", "x": "2.5cm", "y": "13cm", "width": "13cm", "height": "2.2cm", "fill": "none", "color": "3B82F6", "size": "40", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Enterprise Customers", "x": "2.5cm", "y": "15.3cm", "width": "13cm", "height": "1cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "preset": "rect", "x": "17.5cm", "y": "12.5cm", "width": "14cm", "height": "5.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "NPS 72", "x": "18cm", "y": "13cm", "width": "13cm", "height": "2.2cm", "fill": "none", "color": "3B82F6", "size": "40", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[4]", "type": "shape", "props": { "text": "Net Promoter Score", "x": "18cm", "y": "15.3cm", "width": "13cm", "height": "1cm", "fill": "none", "color": "94A3B8", "size": "13", "font": "Segoe UI", "align": "center", "line": "none" } }
-]
-```
-
-> A 2×2 grid of metric cards. Top row: ARR and growth rate. Bottom row: customer count and NPS. Each card is a wide `rect` with gradient fill and a blue border — big number on top, supporting label below.
-
----
-
-**Step 6 — Slide 5: Market Opportunity**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide5-market.json
-```
-
-**turn1-slide5-market.json:**
-```json
-[
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "05", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "Market Opportunity", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "Massive and underpenetrated — we're going after the right slice.", "x": "2cm", "y": "4cm", "width": "28cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  {
-    "op": "add", "path": "/slide[5]", "type": "chart",
-    "props": {
-      "chartType": "bar",
-      "x": "2cm", "y": "5.5cm", "width": "20cm", "height": "12cm",
-      "categories": "TAM (Global B2B Payments),SAM (Addressable),SOM (Target)",
-      "series1": "Market Size ($T): 14.7, 0.42, 0.084",
-      "colors": "1D4ED8,3B82F6,60A5FA",
-      "chartFill": "0A0F2E",
-      "plotFill": "0D1845",
-      "legend": "none",
-      "dataLabels": "true",
-      "labelPos": "outside",
-      "labelFont": "12:FFFFFF:true",
-      "gridlines": "1E3A8A:0.5",
-      "axisfont": "11:94A3B8:Segoe UI",
-      "titlecolor": "FFFFFF",
-      "titlesize": "14",
-      "seriesoutline": "none",
-      "gapwidth": "60"
-    }
-  },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "preset": "rect", "x": "23.5cm", "y": "5.5cm", "width": "9cm", "height": "3.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "$14.7T", "x": "23.8cm", "y": "5.8cm", "width": "8.4cm", "height": "1.5cm", "fill": "none", "color": "3B82F6", "size": "30", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "Total Addressable Market", "x": "23.8cm", "y": "7.2cm", "width": "8.4cm", "height": "0.9cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "preset": "rect", "x": "23.5cm", "y": "9.8cm", "width": "9cm", "height": "3.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "$420B", "x": "23.8cm", "y": "10.1cm", "width": "8.4cm", "height": "1.5cm", "fill": "none", "color": "3B82F6", "size": "30", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "Serviceable Addressable Market", "x": "23.8cm", "y": "11.5cm", "width": "8.4cm", "height": "0.9cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "preset": "rect", "x": "23.5cm", "y": "14.1cm", "width": "9cm", "height": "3.5cm", "gradient": "1E3A8A-162C6A-135", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "$8.4B", "x": "23.8cm", "y": "14.4cm", "width": "8.4cm", "height": "1.5cm", "fill": "none", "color": "3B82F6", "size": "30", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[5]", "type": "shape", "props": { "text": "Serviceable Obtainable Market", "x": "23.8cm", "y": "15.8cm", "width": "8.4cm", "height": "0.9cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } }
-]
-```
-
-> The bar chart occupies the left two-thirds of the slide. Three vertical summary cards on the right call out TAM / SAM / SOM with branded values. Chart background matches the slide (`chartFill: 0A0F2E`, `plotFill: 0D1845`) so it integrates seamlessly. Bars use three shades of blue (`1D4ED8` → `3B82F6` → `60A5FA`) to visually rank the tiers. `gapwidth: 60` makes the bars wide and prominent.
-
----
-
-**Step 7 — Slide 6: Team**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide6-team.json
-```
-
-**turn1-slide6-team.json:**
-```json
-[
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "06", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "World-Class Team", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "Built by operators who have done this at scale.", "x": "2cm", "y": "4cm", "width": "25cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "roundRect", "x": "2cm", "y": "5.8cm", "width": "9.5cm", "height": "10cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "ellipse", "x": "5.25cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "SC", "x": "5.25cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "none", "color": "FFFFFF", "size": "22", "bold": "true", "font": "Segoe UI", "align": "center", "valign": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "Sarah Chen", "x": "2.5cm", "y": "9.7cm", "width": "8.5cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "20", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "CEO & Co-Founder", "x": "2.5cm", "y": "11cm", "width": "8.5cm", "height": "0.9cm", "fill": "none", "color": "3B82F6", "size": "13", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "ex-Stripe · 10+ years in fintech\nFormer Head of Payments", "x": "2.5cm", "y": "12cm", "width": "8.5cm", "height": "2cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "roundRect", "x": "12.5cm", "y": "5.8cm", "width": "9.5cm", "height": "10cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "ellipse", "x": "15.75cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "1D4ED8", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "MW", "x": "15.75cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "none", "color": "FFFFFF", "size": "22", "bold": "true", "font": "Segoe UI", "align": "center", "valign": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "Marcus Webb", "x": "13cm", "y": "9.7cm", "width": "8.5cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "20", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "CTO & Co-Founder", "x": "13cm", "y": "11cm", "width": "8.5cm", "height": "0.9cm", "fill": "none", "color": "3B82F6", "size": "13", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "ex-Plaid · Infrastructure architect\nBuilt core data pipeline", "x": "13cm", "y": "12cm", "width": "8.5cm", "height": "2cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "roundRect", "x": "23cm", "y": "5.8cm", "width": "9cm", "height": "10cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "preset": "ellipse", "x": "26cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "2563EB", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "JL", "x": "26cm", "y": "6.3cm", "width": "3cm", "height": "3cm", "fill": "none", "color": "FFFFFF", "size": "22", "bold": "true", "font": "Segoe UI", "align": "center", "valign": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "Jordan Lee", "x": "23.5cm", "y": "9.7cm", "width": "8cm", "height": "1.2cm", "fill": "none", "color": "FFFFFF", "size": "20", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "VP Sales", "x": "23.5cm", "y": "11cm", "width": "8cm", "height": "0.9cm", "fill": "none", "color": "3B82F6", "size": "13", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[6]", "type": "shape", "props": { "text": "ex-Brex · $50M+ ARR track record\nEnterprise GTM specialist", "x": "23.5cm", "y": "12cm", "width": "8cm", "height": "2cm", "fill": "none", "color": "94A3B8", "size": "12", "font": "Segoe UI", "align": "center", "line": "none" } }
-]
-```
-
-> Three `roundRect` profile cards span the slide. Each card stacks: a filled `ellipse` avatar placeholder with initials (using `valign: center`), the founder's name, title in electric blue, and a two-line bio in muted slate. The three avatar fills use subtly different shades of blue to distinguish the founders.
-
----
-
-**Step 8 — Slide 7: The Ask**
-
-```bash
-officecli batch payflow-pitch.pptx --input turn1-slide7-ask.json
-```
-
-**turn1-slide7-ask.json:**
-```json
-[
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "preset": "rect", "x": "0cm", "y": "0cm", "width": "33.87cm", "height": "0.6cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "07", "x": "2cm", "y": "1.2cm", "width": "2cm", "height": "1.2cm", "fill": "none", "color": "3B82F6", "size": "14", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "The Ask", "x": "2cm", "y": "2cm", "width": "22cm", "height": "2cm", "fill": "none", "color": "FFFFFF", "size": "40", "bold": "true", "font": "Segoe UI", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "Join us in building the payments infrastructure for the next decade.", "x": "2cm", "y": "4cm", "width": "28cm", "height": "1.2cm", "fill": "none", "color": "93C5FD", "size": "16", "font": "Segoe UI Light", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "preset": "rect", "x": "2cm", "y": "5.8cm", "width": "14cm", "height": "5.5cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "Raising $25M", "x": "2.5cm", "y": "6.3cm", "width": "13cm", "height": "2cm", "fill": "none", "color": "3B82F6", "size": "36", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "Series B · $180M Valuation", "x": "2.5cm", "y": "8.5cm", "width": "13cm", "height": "1.2cm", "fill": "none", "color": "94A3B8", "size": "14", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "Use of Funds", "x": "2cm", "y": "11.4cm", "width": "14cm", "height": "0.8cm", "fill": "none", "color": "FFFFFF", "size": "14", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  {
-    "op": "add", "path": "/slide[7]", "type": "chart",
-    "props": {
-      "chartType": "bar",
-      "x": "2cm", "y": "12cm", "width": "14cm", "height": "6cm",
-      "categories": "Engineering,Sales & GTM,Marketing,Operations",
-      "series1": "Use of Funds (%): 40, 30, 20, 10",
-      "colors": "3B82F6,1D4ED8,60A5FA,93C5FD",
-      "chartFill": "0A0F2E",
-      "plotFill": "0D1845",
-      "legend": "none",
-      "dataLabels": "true",
-      "labelPos": "outside",
-      "labelFont": "11:FFFFFF:true",
-      "gridlines": "none",
-      "axisfont": "11:94A3B8:Segoe UI",
-      "seriesoutline": "none",
-      "gapwidth": "50"
-    }
-  },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "preset": "rect", "x": "17.5cm", "y": "5.8cm", "width": "14.5cm", "height": "12.5cm", "gradient": "1E3A8A-0F2055-160", "line": "3B82F6", "lineWidth": "1.5" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "Investment Highlights", "x": "18cm", "y": "6.2cm", "width": "13.5cm", "height": "1cm", "fill": "none", "color": "FFFFFF", "size": "16", "bold": "true", "font": "Segoe UI", "align": "center", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "preset": "rect", "x": "18cm", "y": "7.4cm", "width": "13cm", "height": "0.05cm", "fill": "3B82F6", "line": "none" } },
-  { "op": "add", "path": "/slide[7]", "type": "shape", "props": { "text": "▶  $4.2M ARR growing 340% YoY\n▶  85 enterprise logos signed\n▶  NPS of 72 — best-in-class retention\n▶  Defensible IP: 3 patents filed\n▶  Clear path to $50M ARR in 24 months\n▶  Led by operators from Stripe, Plaid, Brex", "x": "18cm", "y": "7.8cm", "width": "13cm", "height": "8.5cm", "fill": "none", "color": "CBD5E1", "size": "14", "font": "Segoe UI", "lineSpacing": "22", "line": "none" } }
-]
-```
-
-> The left column holds the raise amount and a horizontal bar chart breaking down use of funds by category. The right column is a large "Investment Highlights" panel — a thin `rect` rule separates the heading from six bullet points using `▶` as the bullet character and `lineSpacing: 22` for breathing room.
 
 </details>
 
-**See also:** [Add Shapes](ppt-shape-add) · [Add Charts](ppt-chart-add) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Slide Backgrounds](ppt-slide-set) · [Create a File](command-create)
-
 ---
-*Based on OfficeCLI v1.0.35*
+*Based on OfficeCLI v1.0.34*
