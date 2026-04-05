@@ -19,6 +19,7 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
 | [Build a Q2 Headcount and Salary Budget Tracker](use-cases-excel-headcount) | HR Specialist | Intermediate | `excel` `create` `hr` |
+| [Build a Q2 Sales Pipeline Tracker with Stage Analysis](use-cases-excel-pipeline) | Sales Manager | Intermediate | `excel` `sales` `pipeline` `charts` `conditional-formatting` |
 | [Build a Multi-Department Q2 Budget vs. Actuals Workbook](use-cases-excel-budget) | Financial Analyst | Advanced | `excel` `create` `finance` |
 
 ## PowerPoint
