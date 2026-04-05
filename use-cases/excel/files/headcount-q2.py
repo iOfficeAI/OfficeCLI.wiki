@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Q2 Headcount Tracking Sheet — OfficeCLI use case script."""
+"""Generated OfficeCLI script for headcount-q2.xlsx"""
 
-import json
-import subprocess
-import tempfile
-import os
+import json, subprocess, tempfile, os
 
 FILE = "headcount-q2.xlsx"
 
@@ -26,60 +23,14 @@ def batch(commands):
 
 subprocess.run(["officecli", "create", FILE], check=True)
 
-# Turn 1: Create headers, data rows, totals, formatting
-H = {"bold": "true", "fill": "4472C4", "font.color": "FFFFFF", "halign": "center", "border.all": "thin"}
-T = {"bold": "true", "fill": "D9E1F2", "border.all": "thin"}
-B = {"border.all": "thin"}
+# Turn 1: headcount-turn1
+batch(json.loads('[\n  {\n    "command": "set",\n    "path": "/Sheet1/A1",\n    "props": {\n      "value": "Department",\n      "bold": "true",\n      "fill": "4472C4",\n      "font.color": "FFFFFF",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B1",\n    "props": {\n      "value": "Current Headcount",\n      "bold": "true",\n      "fill": "4472C4",\n      "font.color": "FFFFFF",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C1",\n    "props": {\n      "value": "Open Roles",\n      "bold": "true",\n      "fill": "4472C4",\n      "font.color": "FFFFFF",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D1",\n    "props": {\n      "value": "Monthly Salary Budget",\n      "bold": "true",\n      "fill": "4472C4",\n      "font.color": "FFFFFF",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/A2",\n    "props": {\n      "value": "Engineering",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B2",\n    "props": {\n      "value": "52",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C2",\n    "props": {\n      "value": "6",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D2",\n    "props": {\n      "value": "487000",\n      "type": "number",\n      "numFmt": "$#,##0",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/A3",\n    "props": {\n      "value": "Sales",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B3",\n    "props": {\n      "value": "31",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C3",\n    "props": {\n      "value": "4",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D3",\n    "props": {\n      "value": "298000",\n      "type": "number",\n      "numFmt": "$#,##0",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/A4",\n    "props": {\n      "value": "Marketing",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B4",\n    "props": {\n      "value": "18",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C4",\n    "props": {\n      "value": "2",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D4",\n    "props": {\n      "value": "164000",\n      "type": "number",\n      "numFmt": "$#,##0",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/A5",\n    "props": {\n      "value": "Operations",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B5",\n    "props": {\n      "value": "24",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C5",\n    "props": {\n      "value": "1",\n      "type": "number",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D5",\n    "props": {\n      "value": "201000",\n      "type": "number",\n      "numFmt": "$#,##0",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/A6",\n    "props": {\n      "value": "Total",\n      "bold": "true",\n      "fill": "D9E1F2",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/B6",\n    "props": {\n      "formula": "=SUM(B2:B5)",\n      "bold": "true",\n      "fill": "D9E1F2",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C6",\n    "props": {\n      "formula": "=SUM(C2:C5)",\n      "bold": "true",\n      "fill": "D9E1F2",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D6",\n    "props": {\n      "formula": "=SUM(D2:D5)",\n      "bold": "true",\n      "fill": "D9E1F2",\n      "numFmt": "$#,##0",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/col[A]",\n    "props": {\n      "width": "18"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/col[B]",\n    "props": {\n      "width": "20"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/col[C]",\n    "props": {\n      "width": "14"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/col[D]",\n    "props": {\n      "width": "24"\n    }\n  }\n]'))
 
-batch([
-    {"command": "set", "path": "/Sheet1/A1", "props": {"value": "Department", **H}},
-    {"command": "set", "path": "/Sheet1/B1", "props": {"value": "Current Headcount", **H}},
-    {"command": "set", "path": "/Sheet1/C1", "props": {"value": "Open Roles", **H}},
-    {"command": "set", "path": "/Sheet1/D1", "props": {"value": "Monthly Salary Budget", **H}},
-    {"command": "set", "path": "/Sheet1/A2", "props": {"value": "Engineering", **B}},
-    {"command": "set", "path": "/Sheet1/B2", "props": {"value": "52", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/C2", "props": {"value": "6", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/D2", "props": {"value": "487000", "type": "number", "numFmt": "$#,##0", **B}},
-    {"command": "set", "path": "/Sheet1/A3", "props": {"value": "Sales", **B}},
-    {"command": "set", "path": "/Sheet1/B3", "props": {"value": "31", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/C3", "props": {"value": "4", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/D3", "props": {"value": "298000", "type": "number", "numFmt": "$#,##0", **B}},
-    {"command": "set", "path": "/Sheet1/A4", "props": {"value": "Marketing", **B}},
-    {"command": "set", "path": "/Sheet1/B4", "props": {"value": "18", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/C4", "props": {"value": "2", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/D4", "props": {"value": "164000", "type": "number", "numFmt": "$#,##0", **B}},
-    {"command": "set", "path": "/Sheet1/A5", "props": {"value": "Operations", **B}},
-    {"command": "set", "path": "/Sheet1/B5", "props": {"value": "24", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/C5", "props": {"value": "1", "type": "number", "halign": "center", **B}},
-    {"command": "set", "path": "/Sheet1/D5", "props": {"value": "201000", "type": "number", "numFmt": "$#,##0", **B}},
-    {"command": "set", "path": "/Sheet1/A6", "props": {"value": "Total", **T}},
-    {"command": "set", "path": "/Sheet1/B6", "props": {"formula": "=SUM(B2:B5)", "halign": "center", **T}},
-    {"command": "set", "path": "/Sheet1/C6", "props": {"formula": "=SUM(C2:C5)", "halign": "center", **T}},
-    {"command": "set", "path": "/Sheet1/D6", "props": {"formula": "=SUM(D2:D5)", "numFmt": "$#,##0", **T}},
-    {"command": "set", "path": "/Sheet1/col[A]", "props": {"width": "18"}},
-    {"command": "set", "path": "/Sheet1/col[B]", "props": {"width": "20"}},
-    {"command": "set", "path": "/Sheet1/col[C]", "props": {"width": "14"}},
-    {"command": "set", "path": "/Sheet1/col[D]", "props": {"width": "24"}},
-])
+# Turn 2: headcount-turn2
+batch(json.loads('[\n  {\n    "command": "set",\n    "path": "/Sheet1/C3",\n    "props": {\n      "value": "5"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D3",\n    "props": {\n      "value": "312000"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/C6",\n    "props": {\n      "formula": "=SUM(C2:C5)"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D6",\n    "props": {\n      "formula": "=SUM(D2:D5)"\n    }\n  }\n]'))
 
-# Turn 2: Fix Sales open roles (4→5) and budget (298000→312000), refresh totals
-batch([
-    {"command": "set", "path": "/Sheet1/C3", "props": {"value": "5"}},
-    {"command": "set", "path": "/Sheet1/D3", "props": {"value": "312000"}},
-    {"command": "set", "path": "/Sheet1/C6", "props": {"formula": "SUM(C2:C5)"}},
-    {"command": "set", "path": "/Sheet1/D6", "props": {"formula": "SUM(D2:D5)"}},
-])
-
-# Turn 3: Insert Target Headcount column between Open Roles and Monthly Salary Budget
-batch([
-    {"command": "add", "parent": "/Sheet1", "type": "col", "index": 4},
-    {"command": "set", "path": "/Sheet1/D1", "props": {"value": "Target Headcount"}},
-    {"command": "set", "path": "/Sheet1/D2", "props": {"formula": "=B2+C2"}},
-    {"command": "set", "path": "/Sheet1/D3", "props": {"formula": "=B3+C3"}},
-    {"command": "set", "path": "/Sheet1/D4", "props": {"formula": "=B4+C4"}},
-    {"command": "set", "path": "/Sheet1/D5", "props": {"formula": "=B5+C5"}},
-    {"command": "set", "path": "/Sheet1/D6", "props": {"formula": "=B6+C6"}},
-])
+# Turn 3: headcount-turn3
+batch(json.loads('[\n  {\n    "command": "add",\n    "parent": "/Sheet1",\n    "type": "col",\n    "index": 4\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D1",\n    "props": {\n      "value": "Target Headcount",\n      "bold": "true",\n      "fill": "4472C4",\n      "font.color": "FFFFFF",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D2",\n    "props": {\n      "formula": "=B2+C2",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D3",\n    "props": {\n      "formula": "=B3+C3",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D4",\n    "props": {\n      "formula": "=B4+C4",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D5",\n    "props": {\n      "formula": "=B5+C5",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/D6",\n    "props": {\n      "formula": "=B6+C6",\n      "bold": "true",\n      "fill": "D9E1F2",\n      "halign": "center",\n      "border.all": "thin"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/col[D]",\n    "props": {\n      "width": "18"\n    }\n  },\n  {\n    "command": "set",\n    "path": "/Sheet1/E6",\n    "props": {\n      "formula": "=SUM(E2:E5)"\n    }\n  }\n]'))
 
 subprocess.run(["officecli", "validate", FILE], check=True)
 print(f"\nDone: {FILE}")
