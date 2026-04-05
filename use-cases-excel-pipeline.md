@@ -4,9 +4,9 @@
 
 Track 15 deals across stages with weighted pipeline value, rep performance charts, and color-coded aging alerts.
 
-**Download:** [sales-pipeline-q2.xlsx](files/sales-pipeline-q2.xlsx) · [sales-pipeline-q2.py](files/sales-pipeline-q2.py)
+**Download:** [sales-pipeline-q2.xlsx](use-cases/excel/files/sales-pipeline-q2.xlsx) · [sales-pipeline-q2.py](use-cases/excel/files/sales-pipeline-q2.py)
 
-![Build a Q2 Sales Pipeline Tracker with Stage Analysis](files/sales-pipeline-q2-screenshot.png)
+![Build a Q2 Sales Pipeline Tracker with Stage Analysis](use-cases/excel/files/sales-pipeline-q2-screenshot.png)
 
 **See also:** [Set Cell Values](excel-cell-set) · [Add a Chart](excel-chart-add) · [Batch Commands](command-batch) · [Create a Workbook](command-create)
 
