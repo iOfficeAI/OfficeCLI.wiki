@@ -1,6 +1,6 @@
 ### Rebrand a Spring One-Pager into a Summer Sizzle Campaign
 
-> **Persona:** Marketing Coordinator | **Difficulty:** Intermediate | **Tags:** `word` `edit` `one-pager` `campaign` `branding` `find-replace`
+> **Persona:** Marketing Coordinator | **Difficulty:** Beginner | **Tags:** `word` `edit` `one-pager` `campaign` `branding` `find-replace`
 
 Quickly refresh a seasonal one-pager with new branding, dates, and color scheme without rebuilding from scratch.
 
