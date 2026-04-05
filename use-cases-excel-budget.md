@@ -146,9 +146,9 @@ Setting `"freeze":"A2"` on a sheet locks row 1 in place; everything above A2 sta
 
 **Result:**
 
-![Q2 Budget vs. Actuals — Departments sheet with chart](files/Q2_Budget-screenshot.png)
+![Q2 Budget vs. Actuals — Departments sheet with chart](use-cases/excel/files/Q2_Budget-screenshot.png)
 
-**Download:** [Q2_Budget.xlsx](files/Q2_Budget.xlsx) · [Q2_Budget.py](files/Q2_Budget.py)
+**Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
 
 **See also:** [Add a Sheet](command-add) · [Set Cell Values](excel-cell-set) · [Batch Commands](command-batch) · [Create a Workbook](command-create) · [Add a Chart](command-chart) · [Cross-Sheet Formulas](excel-formulas)
 

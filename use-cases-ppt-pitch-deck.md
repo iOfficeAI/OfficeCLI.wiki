@@ -313,9 +313,9 @@ officecli batch payflow-pitch.pptx --input turn1-slide7-ask.json
 
 **Result:**
 
-![PayFlow Series B Pitch Deck](files/payflow-pitch-screenshot.png)
+![PayFlow Series B Pitch Deck](use-cases/ppt/files/payflow-pitch-screenshot.png)
 
-**Download:** [payflow-pitch.pptx](files/payflow-pitch.pptx) · [payflow-pitch.py](files/payflow-pitch.py)
+**Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
 
 **See also:** [Add Shapes](ppt-shape-add) · [Add Charts](ppt-chart-add) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Slide Backgrounds](ppt-slide-set) · [Create a File](command-create)
 

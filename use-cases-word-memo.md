@@ -62,9 +62,9 @@ officecli set nexora-pulse-memo.docx / --prop find="2:00 PM" --prop replace="3:0
 
 **Result:**
 
-![Internal Memo - Nexora Pulse Launch](files/nexora-pulse-memo.png)
+![Internal Memo - Nexora Pulse Launch](use-cases/word/files/nexora-pulse-memo.png)
 
-**Download:** [nexora-pulse-memo.docx](files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](files/nexora-pulse-memo.py)
+**Download:** [nexora-pulse-memo.docx](use-cases/word/files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](use-cases/word/files/nexora-pulse-memo.py)
 
 **See also:** [Add Paragraphs](word-paragraph-add) · [Batch Commands](command-batch) · [Find & Replace](command-set-word) · [Create a Document](command-create)
 

@@ -10,20 +10,20 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
-| [Writing an Internal Launch Memo in Two Minutes](use-cases/word/memo#writing-an-internal-launch-memo-in-two-minutes) | Marketing Manager | Beginner | `create` `add` `set` `marketing` |
+| [Writing an Internal Launch Memo in Two Minutes](use-cases-word-memo) | Marketing Manager | Beginner | `create` `add` `set` `marketing` |
 
 ## Excel
 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
-| [Build a Q2 Headcount and Salary Budget Tracker](use-cases/excel/headcount#build-a-q2-headcount-and-salary-budget-tracker) | HR Specialist | Intermediate | `excel` `create` `hr` |
-| [Build a Multi-Department Q2 Budget vs. Actuals Workbook](use-cases/excel/budget-vs-actuals#build-a-multi-department-q2-budget-vs-actuals-workbook) | Financial Analyst | Advanced | `excel` `create` `finance` |
+| [Build a Q2 Headcount and Salary Budget Tracker](use-cases-excel-headcount) | HR Specialist | Intermediate | `excel` `create` `hr` |
+| [Build a Multi-Department Q2 Budget vs. Actuals Workbook](use-cases-excel-budget) | Financial Analyst | Advanced | `excel` `create` `finance` |
 
 ## PowerPoint
 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
-| [Build a Branded Series B Pitch Deck from Scratch](use-cases/ppt/pitch-deck#build-a-branded-series-b-pitch-deck-from-scratch) | Startup Founder | Advanced | `ppt` `create` `batch` `charts` `branding` `finance` |
+| [Build a Branded Series B Pitch Deck from Scratch](use-cases-ppt-pitch-deck) | Startup Founder | Advanced | `ppt` `create` `batch` `charts` `branding` `finance` |
 
 ---
 *Based on OfficeCLI v1.0.34*

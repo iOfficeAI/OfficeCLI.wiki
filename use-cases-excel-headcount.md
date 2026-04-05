@@ -95,9 +95,9 @@ After the column insert, the old column D (Monthly Salary Budget) shifts to E au
 
 **Result:**
 
-![Q2 Headcount Tracker](files/headcount-q2-screenshot.png)
+![Q2 Headcount Tracker](use-cases/excel/files/headcount-q2-screenshot.png)
 
-**Download:** [headcount-q2.xlsx](files/headcount-q2.xlsx) · [headcount-q2.py](files/headcount-q2.py)
+**Download:** [headcount-q2.xlsx](use-cases/excel/files/headcount-q2.xlsx) · [headcount-q2.py](use-cases/excel/files/headcount-q2.py)
 
 **See also:** [Set Cell Values](excel-cell-set) · [Add a Column](command-add) · [Batch Commands](command-batch) · [Create a Workbook](command-create)
 
