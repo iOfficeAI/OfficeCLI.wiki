@@ -10,11 +10,9 @@ Real-world scenarios for building HR tracking spreadsheets with OfficeCLI.
 
 Create a department headcount spreadsheet with styled headers, salary budgets, a totals row, and a calculated target headcount column — all without opening Excel.
 
-**Result:**
+**Download:** [headcount-q2.xlsx](use-cases/excel/files/headcount-q2.xlsx) · [headcount-q2.py](use-cases/excel/files/headcount-q2.py)
 
 ![Q2 Headcount Tracker](use-cases/excel/files/headcount-q2-screenshot.png)
-
-**Download:** [headcount-q2.xlsx](use-cases/excel/files/headcount-q2.xlsx) · [headcount-q2.py](use-cases/excel/files/headcount-q2.py)
 
 ---
 

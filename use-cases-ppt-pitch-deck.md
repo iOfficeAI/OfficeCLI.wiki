@@ -10,11 +10,9 @@ Real-world scenarios for building polished, investor-ready pitch decks with Offi
 
 Go from a brand brief and talking points to a complete 7-slide investor deck — dark navy background, electric blue accents, gradient shapes, embedded bar charts — without opening PowerPoint.
 
-**Result:**
+**Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
 
 ![PayFlow Series B Pitch Deck](use-cases/ppt/files/payflow-pitch-screenshot.png)
-
-**Download:** [payflow-pitch.pptx](use-cases/ppt/files/payflow-pitch.pptx) · [payflow-pitch.py](use-cases/ppt/files/payflow-pitch.py)
 
 ---
 

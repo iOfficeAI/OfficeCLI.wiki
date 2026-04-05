@@ -10,11 +10,9 @@ Real-world scenarios for creating and editing Word memos with OfficeCLI.
 
 Go from a quick brief to a polished, ready-to-send memo without opening Word.
 
-**Result:**
+**Download:** [nexora-pulse-memo.docx](use-cases/word/files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](use-cases/word/files/nexora-pulse-memo.py)
 
 ![Internal Memo - Nexora Pulse Launch](use-cases/word/files/nexora-pulse-memo.png)
-
-**Download:** [nexora-pulse-memo.docx](use-cases/word/files/nexora-pulse-memo.docx) · [nexora-pulse-memo.py](use-cases/word/files/nexora-pulse-memo.py)
 
 ---
 

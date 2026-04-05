@@ -10,11 +10,9 @@ Real-world scenarios for building multi-sheet financial reports with OfficeCLI.
 
 Build a two-sheet quarterly budget workbook with department data, cross-sheet summary formulas, a comparison chart, and frozen header rows — all without opening Excel.
 
-**Result:**
+**Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
 
 ![Q2 Budget vs. Actuals — Departments sheet with chart](use-cases/excel/files/Q2_Budget-screenshot.png)
-
-**Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
 
 ---
 
