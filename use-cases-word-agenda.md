@@ -88,7 +88,7 @@ officecli add allhands.docx '/body' --type paragraph \
   --prop spaceAfter=240
 officecli add allhands.docx '/body' --type paragraph --prop text="Welcome & Logistics" --prop style=TealHeading1
 officecli add allhands.docx '/body' --type paragraph --prop text="Duration: 10 minutes" --prop style=TimeBlock
-officecli add allhands.docx '/body' --type paragraph --prop text="Opening remarks, housekeeping notes, and a brief overview of today's agenda. All attendees are encouraged to join on time and keep cameras on." --prop style=AgendaBody
+officecli add allhands.docx '/body' --type paragraph --prop text="Opening remarks, housekeeping notes, and a brief overview of today’s agenda. All attendees are encouraged to join on time and keep cameras on." --prop style=AgendaBody
 officecli add allhands.docx '/body' --type paragraph --prop text="Please ensure your microphone is muted when not speaking and use the chat window or hand-raise feature for questions during each segment." --prop style=AgendaBody
 officecli add allhands.docx '/body' --type paragraph --prop text="CEO Update" --prop style=TealHeading1
 officecli add allhands.docx '/body' --type paragraph --prop text="Duration: 20 minutes" --prop style=TimeBlock
@@ -134,11 +134,11 @@ officecli add allhands.docx '/footer[1]/p[1]' --type pagenum \
 **Agent** finds each duration label and adds bold formatting:
 
 ```bash
-officecli set allhands.docx '/' --prop find="Duration: 10 minutes" --prop bold=True
-officecli set allhands.docx '/' --prop find="Duration: 20 minutes" --prop bold=True
-officecli set allhands.docx '/' --prop find="Duration: 15 minutes" --prop bold=True
-officecli set allhands.docx '/' --prop find="Duration: 5 minutes" --prop bold=True
+officecli set allhands.docx '/' --prop find="Duration: 10 minutes" --prop bold=true
+officecli set allhands.docx '/' --prop find="Duration: 20 minutes" --prop bold=true
+officecli set allhands.docx '/' --prop find="Duration: 15 minutes" --prop bold=true
+officecli set allhands.docx '/' --prop find="Duration: 5 minutes" --prop bold=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.35*
+*Based on OfficeCLI v1.0.34*
