@@ -13,6 +13,7 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 | [Writing an Internal Launch Memo in Two Minutes](use-cases-word-memo) | Marketing Manager | Beginner | `create` `add` `set` `marketing` |
 | [Draft a Professional Legal Contract Review Memo](use-cases-word-legal-memo) | Legal Coordinator | Intermediate | `word` `create` `legal` |
 | [Create a Teal-Accented All-Hands Meeting Agenda](use-cases-word-agenda) | Event Coordinator | Intermediate | `word` `create` `corporate` |
+| [Rebrand a Spring One-Pager into a Summer Sizzle Campaign](use-cases-word-edit-onepager) | Marketing Coordinator | Intermediate | `word` `edit` `one-pager` `campaign` `branding` `find-replace` |
 
 ## Excel
 
