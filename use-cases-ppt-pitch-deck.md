@@ -320,4 +320,4 @@ officecli batch payflow-pitch.pptx --input turn1-slide7-ask.json
 **See also:** [Add Shapes](ppt-shape-add) · [Add Charts](ppt-chart-add) · [Add Slides](ppt-slide-add) · [Batch Commands](command-batch) · [Slide Backgrounds](ppt-slide-set) · [Create a File](command-create)
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

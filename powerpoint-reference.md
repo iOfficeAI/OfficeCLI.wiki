@@ -49,6 +49,10 @@ Elements can be referenced by stable ID or name instead of positional index:
 
 Get output now returns `@id=` paths when available, making them stable across insertions/deletions.
 
+**Deterministic IDs:** Shape IDs are assigned using a global increment counter (starting from max existing ID), ensuring reproducible results across identical batch scripts. Word paraId/textId use the same deterministic approach.
+
+**Morph name matching:** `shape[@name=MyBox]` matches both `MyBox` and `!!MyBox` (morph prefix). This means you don't need to know whether the `!!` prefix has been applied.
+
 ## View Modes
 
 ```bash
@@ -77,4 +81,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

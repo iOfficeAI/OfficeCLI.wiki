@@ -54,4 +54,4 @@ officecli add slides.pptx '/slide[1]/shape[1]' --type run --after 'find:\d+' --p
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

@@ -102,4 +102,4 @@ After the column insert, the old column D (Monthly Salary Budget) shifts to E au
 **See also:** [Set Cell Values](excel-cell-set) · [Add a Column](command-add) · [Batch Commands](command-batch) · [Create a Workbook](command-create)
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

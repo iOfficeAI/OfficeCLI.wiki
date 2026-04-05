@@ -141,4 +141,4 @@ officecli set allhands.docx '/' --prop find="Duration: 5 minutes" --prop bold=Tr
 ```
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

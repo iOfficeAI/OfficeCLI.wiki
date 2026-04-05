@@ -153,4 +153,4 @@ Setting `"freeze":"A2"` on a sheet locks row 1 in place; everything above A2 sta
 **See also:** [Add a Sheet](command-add) · [Set Cell Values](excel-cell-set) · [Batch Commands](command-batch) · [Create a Workbook](command-create) · [Add a Chart](command-chart) · [Cross-Sheet Formulas](excel-formulas)
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

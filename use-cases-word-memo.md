@@ -69,4 +69,4 @@ officecli set nexora-pulse-memo.docx / --prop find="2:00 PM" --prop replace="3:0
 **See also:** [Add Paragraphs](word-paragraph-add) · [Batch Commands](command-batch) · [Find & Replace](command-set-word) · [Create a Document](command-create)
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

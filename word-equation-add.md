@@ -45,4 +45,4 @@ officecli add report.docx /body --type equation --prop "formula=\\color{red}{E} 
 ```
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*

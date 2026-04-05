@@ -78,4 +78,4 @@ officecli set data.xlsx / --prop theme.font.major.latin=Arial
 ```
 
 ---
-*Based on OfficeCLI v1.0.34*
+*Based on OfficeCLI v1.0.35*
