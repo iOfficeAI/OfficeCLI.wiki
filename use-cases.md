@@ -17,6 +17,7 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 | Scenario | Persona | Difficulty | Tags |
 |----------|---------|------------|------|
 | [Build a Q2 Headcount and Salary Budget Tracker](use-cases/excel/headcount#build-a-q2-headcount-and-salary-budget-tracker) | HR Specialist | Intermediate | `excel` `create` `hr` |
+| [Build a Multi-Department Q1 Budget vs. Actuals Workbook](use-cases/excel/budget-vs-actuals#build-a-multi-department-q1-budget-vs-actuals-workbook) | Financial Analyst | Advanced | `excel` `create` `finance` |
 
 ## PowerPoint
 
