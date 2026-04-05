@@ -42,6 +42,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 
 - [Agent Guide](agent-guide) - How to navigate this wiki (start here)
 - [Examples](examples) - Real-world examples from the examples/ directory (formulas, charts, animations, tables)
+- [Use Cases](use-cases) - Conversational walkthroughs: real user goals, full dialogue, exact commands
 - [Workflows](workflows) - End-to-end recipes (create report, spreadsheet, presentation)
 - [Troubleshooting](troubleshooting) - Common errors and solutions
 - [Command Reference](command-reference) - Global options, operating modes, units, conventions
