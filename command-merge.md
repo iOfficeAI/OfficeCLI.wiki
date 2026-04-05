@@ -53,4 +53,4 @@ Keys are case-sensitive and must match the JSON property names exactly.
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.35*
+*Based on OfficeCLI v1.0.36*

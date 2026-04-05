@@ -40,4 +40,4 @@ officecli add data.xlsx /Sheet1 --type sparkline --prop cell=F3 --prop range=A3:
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.35*
+*Based on OfficeCLI v1.0.36*
