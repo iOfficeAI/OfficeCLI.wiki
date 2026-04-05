@@ -1,9 +1,3 @@
-# Use Cases: Excel — Finance & Budget Reporting
-
-Real-world scenarios for building multi-sheet financial reports with OfficeCLI.
-
----
-
 ### Build a Multi-Department Q2 Budget vs. Actuals Workbook
 
 > **Persona:** Financial Analyst | **Difficulty:** Advanced | **Tags:** `excel` `create` `finance`
@@ -12,7 +6,9 @@ Build a two-sheet quarterly budget workbook with department data, cross-sheet su
 
 **Download:** [Q2_Budget.xlsx](use-cases/excel/files/Q2_Budget.xlsx) · [Q2_Budget.py](use-cases/excel/files/Q2_Budget.py)
 
-![Q2 Budget vs. Actuals — Departments sheet with chart](use-cases/excel/files/Q2_Budget-screenshot.png)
+![Build a Multi-Department Q2 Budget vs. Actuals Workbook](use-cases/excel/files/Q2_Budget-screenshot.png)
+
+**See also:** [Add a Sheet](command-add) · [Set Cell Values](excel-cell-set) · [Batch Commands](command-batch) · [Create a Workbook](command-create) · [Add a Chart](command-chart) · [Cross-Sheet Formulas](excel-formulas)
 
 ---
 
@@ -27,51 +23,42 @@ Build a two-sheet quarterly budget workbook with department data, cross-sheet su
 **Agent** creates the workbook, renames Sheet1, adds the Summary sheet, writes the header row, and fills all five data rows with live Variance formulas in one batch:
 
 <details>
-<summary>Show commands (32 commands)</summary>
+<summary>Show commands (33 commands)</summary>
 
 ```bash
 officecli create Q2_Budget.xlsx
-
-officecli batch Q2_Budget.xlsx --commands '[
-  {"command":"set","path":"/Sheet1","props":{"name":"Departments"}},
-  {"command":"add","parent":"/","type":"sheet","props":{"name":"Summary"}},
-
-  {"command":"set","path":"/Departments/A1","props":{"value":"Department","bold":"true"}},
-  {"command":"set","path":"/Departments/B1","props":{"value":"Q1 Actual","bold":"true"}},
-  {"command":"set","path":"/Departments/C1","props":{"value":"Q2 Budget","bold":"true"}},
-  {"command":"set","path":"/Departments/D1","props":{"value":"Q2 Actual","bold":"true"}},
-  {"command":"set","path":"/Departments/E1","props":{"value":"Variance","bold":"true"}},
-
-  {"command":"set","path":"/Departments/A2","props":{"value":"Sales"}},
-  {"command":"set","path":"/Departments/B2","props":{"value":"120000"}},
-  {"command":"set","path":"/Departments/C2","props":{"value":"135000"}},
-  {"command":"set","path":"/Departments/D2","props":{"value":"128000"}},
-  {"command":"set","path":"/Departments/E2","props":{"formula":"=D2-C2"}},
-
-  {"command":"set","path":"/Departments/A3","props":{"value":"Marketing"}},
-  {"command":"set","path":"/Departments/B3","props":{"value":"45000"}},
-  {"command":"set","path":"/Departments/C3","props":{"value":"50000"}},
-  {"command":"set","path":"/Departments/D3","props":{"value":"52000"}},
-  {"command":"set","path":"/Departments/E3","props":{"formula":"=D3-C3"}},
-
-  {"command":"set","path":"/Departments/A4","props":{"value":"Operations"}},
-  {"command":"set","path":"/Departments/B4","props":{"value":"80000"}},
-  {"command":"set","path":"/Departments/C4","props":{"value":"85000"}},
-  {"command":"set","path":"/Departments/D4","props":{"value":"83000"}},
-  {"command":"set","path":"/Departments/E4","props":{"formula":"=D4-C4"}},
-
-  {"command":"set","path":"/Departments/A5","props":{"value":"HR"}},
-  {"command":"set","path":"/Departments/B5","props":{"value":"30000"}},
-  {"command":"set","path":"/Departments/C5","props":{"value":"32000"}},
-  {"command":"set","path":"/Departments/D5","props":{"value":"31000"}},
-  {"command":"set","path":"/Departments/E5","props":{"formula":"=D5-C5"}},
-
-  {"command":"set","path":"/Departments/A6","props":{"value":"IT"}},
-  {"command":"set","path":"/Departments/B6","props":{"value":"55000"}},
-  {"command":"set","path":"/Departments/C6","props":{"value":"60000"}},
-  {"command":"set","path":"/Departments/D6","props":{"value":"58000"}},
-  {"command":"set","path":"/Departments/E6","props":{"formula":"=D6-C6"}}
-]'
+officecli set Q2_Budget.xlsx '/Sheet1' --prop name=Departments
+officecli add Q2_Budget.xlsx '/' --type sheet --prop name=Summary
+officecli set Q2_Budget.xlsx '/Departments/A1' --prop value=Department --prop bold=true
+officecli set Q2_Budget.xlsx '/Departments/B1' --prop value="Q1 Actual" --prop bold=true
+officecli set Q2_Budget.xlsx '/Departments/C1' --prop value="Q2 Budget" --prop bold=true
+officecli set Q2_Budget.xlsx '/Departments/D1' --prop value="Q2 Actual" --prop bold=true
+officecli set Q2_Budget.xlsx '/Departments/E1' --prop value=Variance --prop bold=true
+officecli set Q2_Budget.xlsx '/Departments/A2' --prop value=Sales
+officecli set Q2_Budget.xlsx '/Departments/B2' --prop value=120000
+officecli set Q2_Budget.xlsx '/Departments/C2' --prop value=135000
+officecli set Q2_Budget.xlsx '/Departments/D2' --prop value=128000
+officecli set Q2_Budget.xlsx '/Departments/E2' --prop formula="=D2-C2"
+officecli set Q2_Budget.xlsx '/Departments/A3' --prop value=Marketing
+officecli set Q2_Budget.xlsx '/Departments/B3' --prop value=45000
+officecli set Q2_Budget.xlsx '/Departments/C3' --prop value=50000
+officecli set Q2_Budget.xlsx '/Departments/D3' --prop value=52000
+officecli set Q2_Budget.xlsx '/Departments/E3' --prop formula="=D3-C3"
+officecli set Q2_Budget.xlsx '/Departments/A4' --prop value=Operations
+officecli set Q2_Budget.xlsx '/Departments/B4' --prop value=80000
+officecli set Q2_Budget.xlsx '/Departments/C4' --prop value=85000
+officecli set Q2_Budget.xlsx '/Departments/D4' --prop value=83000
+officecli set Q2_Budget.xlsx '/Departments/E4' --prop formula="=D4-C4"
+officecli set Q2_Budget.xlsx '/Departments/A5' --prop value=HR
+officecli set Q2_Budget.xlsx '/Departments/B5' --prop value=30000
+officecli set Q2_Budget.xlsx '/Departments/C5' --prop value=32000
+officecli set Q2_Budget.xlsx '/Departments/D5' --prop value=31000
+officecli set Q2_Budget.xlsx '/Departments/E5' --prop formula="=D5-C5"
+officecli set Q2_Budget.xlsx '/Departments/A6' --prop value=IT
+officecli set Q2_Budget.xlsx '/Departments/B6' --prop value=55000
+officecli set Q2_Budget.xlsx '/Departments/C6' --prop value=60000
+officecli set Q2_Budget.xlsx '/Departments/D6' --prop value=58000
+officecli set Q2_Budget.xlsx '/Departments/E6' --prop formula="=D6-C6"
 ```
 
 </details>
@@ -82,40 +69,29 @@ officecli batch Q2_Budget.xlsx --commands '[
 **Agent** inserts the Product row, corrects the Sales Q2 Actual, and populates the Summary sheet with cross-sheet SUM formulas in one batch:
 
 <details>
-<summary>Show commands (18 commands)</summary>
+<summary>Show commands (17 commands)</summary>
 
 ```bash
-officecli batch Q2_Budget.xlsx --commands '[
-  {"command":"add","parent":"/Departments","type":"row","index":4},
-
-  {"command":"set","path":"/Departments/A4","props":{"value":"Product"}},
-  {"command":"set","path":"/Departments/B4","props":{"value":"60000"}},
-  {"command":"set","path":"/Departments/C4","props":{"value":"65000"}},
-  {"command":"set","path":"/Departments/D4","props":{"value":"63000"}},
-  {"command":"set","path":"/Departments/E4","props":{"formula":"=D4-C4"}},
-
-  {"command":"set","path":"/Departments/D2","props":{"value":"138000"}},
-  {"command":"set","path":"/Departments/E2","props":{"formula":"=D2-C2"}},
-
-  {"command":"set","path":"/Summary/A1","props":{"value":"Q2 Budget Summary"}},
-
-  {"command":"set","path":"/Summary/A3","props":{"value":"Total Q1 Actual"}},
-  {"command":"set","path":"/Summary/B3","props":{"formula":"=SUM(Departments!B2:B7)"}},
-
-  {"command":"set","path":"/Summary/A4","props":{"value":"Total Q2 Budget"}},
-  {"command":"set","path":"/Summary/B4","props":{"formula":"=SUM(Departments!C2:C7)"}},
-
-  {"command":"set","path":"/Summary/A5","props":{"value":"Total Q2 Actual"}},
-  {"command":"set","path":"/Summary/B5","props":{"formula":"=SUM(Departments!D2:D7)"}},
-
-  {"command":"set","path":"/Summary/A6","props":{"value":"Total Variance"}},
-  {"command":"set","path":"/Summary/B6","props":{"formula":"=SUM(Departments!E2:E7)"}}
-]'
+officecli add Q2_Budget.xlsx '/Departments' --type row --index 4
+officecli set Q2_Budget.xlsx '/Departments/A4' --prop value=Product
+officecli set Q2_Budget.xlsx '/Departments/B4' --prop value=60000
+officecli set Q2_Budget.xlsx '/Departments/C4' --prop value=65000
+officecli set Q2_Budget.xlsx '/Departments/D4' --prop value=63000
+officecli set Q2_Budget.xlsx '/Departments/E4' --prop formula="=D4-C4"
+officecli set Q2_Budget.xlsx '/Departments/D2' --prop value=138000
+officecli set Q2_Budget.xlsx '/Departments/E2' --prop formula="=D2-C2"
+officecli set Q2_Budget.xlsx '/Summary/A1' --prop value="Q2 Budget Summary"
+officecli set Q2_Budget.xlsx '/Summary/A3' --prop value="Total Q1 Actual"
+officecli set Q2_Budget.xlsx '/Summary/B3' --prop formula="=SUM(Departments!B2:B7)"
+officecli set Q2_Budget.xlsx '/Summary/A4' --prop value="Total Q2 Budget"
+officecli set Q2_Budget.xlsx '/Summary/B4' --prop formula="=SUM(Departments!C2:C7)"
+officecli set Q2_Budget.xlsx '/Summary/A5' --prop value="Total Q2 Actual"
+officecli set Q2_Budget.xlsx '/Summary/B5' --prop formula="=SUM(Departments!D2:D7)"
+officecli set Q2_Budget.xlsx '/Summary/A6' --prop value="Total Variance"
+officecli set Q2_Budget.xlsx '/Summary/B6' --prop formula="=SUM(Departments!E2:E7)"
 ```
 
 </details>
-
-Inserting a row at index 4 shifts Operations, HR, and IT down by one — so the Summary SUM ranges `B2:B7` now correctly span all six departments including the new Product row.
 
 **User:**
 > On the Departments sheet, add a bar chart that shows each department on the x-axis and plots both Q2 Budget and Q2 Actual side by side so I can see how we tracked against budget. Also freeze the header row on both sheets so it stays visible when I scroll.
@@ -123,34 +99,25 @@ Inserting a row at index 4 shifts Operations, HR, and IT down by one — so the 
 **Agent** adds the clustered bar chart and freezes row 1 on both sheets:
 
 ```bash
-officecli batch Q2_Budget.xlsx --commands '[
-  {
-    "command":"add",
-    "parent":"/Departments",
-    "type":"chart",
-    "props":{
-      "chartType":"bar",
-      "title":"Q2 Budget vs Actual by Department",
-      "series1.name":"Q2 Budget",
-      "series1.values":"Departments!C2:C7",
-      "series1.categories":"Departments!A2:A7",
-      "series2.name":"Q2 Actual",
-      "series2.values":"Departments!D2:D7",
-      "series2.categories":"Departments!A2:A7",
-      "catTitle":"Department",
-      "axisTitle":"Amount ($)",
-      "x":6,"y":1,"width":10,"height":14,
-      "legend":true
-    }
-  },
-  {"command":"set","path":"/Departments","props":{"freeze":"A2"}},
-  {"command":"set","path":"/Summary","props":{"freeze":"A2"}}
-]'
+officecli add Q2_Budget.xlsx '/Departments' --type chart \
+  --prop chartType=bar \
+  --prop title="Q2 Budget vs Actual by Department" \
+  --prop series1.name="Q2 Budget" \
+  --prop series1.values=Departments!C2:C7 \
+  --prop series1.categories=Departments!A2:A7 \
+  --prop series2.name="Q2 Actual" \
+  --prop series2.values=Departments!D2:D7 \
+  --prop series2.categories=Departments!A2:A7 \
+  --prop catTitle=Department \
+  --prop axisTitle="Amount ($)" \
+  --prop x=6 \
+  --prop y=1 \
+  --prop width=10 \
+  --prop height=14 \
+  --prop legend=True
+officecli set Q2_Budget.xlsx '/Departments' --prop freeze=A2
+officecli set Q2_Budget.xlsx '/Summary' --prop freeze=A2
 ```
 
-Setting `"freeze":"A2"` on a sheet locks row 1 in place; everything above A2 stays fixed when scrolling.
-
-**See also:** [Add a Sheet](command-add) · [Set Cell Values](excel-cell-set) · [Batch Commands](command-batch) · [Create a Workbook](command-create) · [Add a Chart](command-chart) · [Cross-Sheet Formulas](excel-formulas)
-
 ---
-*Based on OfficeCLI v1.0.35*
+*Based on OfficeCLI v1.0.34*
