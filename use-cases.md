@@ -21,7 +21,9 @@ These are narrative walkthroughs, not abstract recipes. Read them when you want 
 
 ## PowerPoint
 
-*No cases yet.*
+| Scenario | Persona | Difficulty | Tags |
+|----------|---------|------------|------|
+| [Build a Branded Series B Pitch Deck from Scratch](use-cases/ppt/pitch-deck#build-a-branded-series-b-pitch-deck-from-scratch) | Startup Founder | Advanced | `ppt` `create` `batch` `charts` `branding` `finance` |
 
 ---
 *Based on OfficeCLI v1.0.34*
