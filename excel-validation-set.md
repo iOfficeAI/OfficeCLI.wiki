@@ -29,4 +29,4 @@ officecli set data.xlsx /Sheet1/validation[2] --prop formula2=200 --prop error="
 ```
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

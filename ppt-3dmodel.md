@@ -47,4 +47,4 @@ officecli remove slides.pptx /slide[1]/model3d[1]
 - Morph animation between slides works with 3D models sharing the same name (with `!!` prefix).
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

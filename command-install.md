@@ -44,4 +44,4 @@ officecli install cursor
 - [mcp](command-mcp) - MCP server registration only
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

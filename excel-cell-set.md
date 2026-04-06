@@ -19,7 +19,7 @@ Modify cell content, style, and row/column properties.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `font.name` | font name | Font family |
-| `font.size` | number (pt) | Font size |
+| `font.size` / `size` | number (pt) | Font size |
 | `font.bold` / `bold` | bool | Bold |
 | `font.italic` / `italic` | bool | Italic |
 | `font.strike` / `strike` / `font.strikethrough` | bool | Strikethrough |
@@ -149,4 +149,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

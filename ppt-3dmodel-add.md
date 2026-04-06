@@ -50,4 +50,4 @@ officecli add slides.pptx /slide[1] --type 3dmodel --prop path=model.glb --prop 
 ```
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

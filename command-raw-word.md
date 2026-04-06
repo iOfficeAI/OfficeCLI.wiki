@@ -108,4 +108,4 @@ officecli add-part report.docx / --type header
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*

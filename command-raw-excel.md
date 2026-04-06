@@ -102,4 +102,4 @@ officecli add-part data.xlsx /Sheet1 --type chart
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.36*
+*Based on OfficeCLI v1.0.37*
