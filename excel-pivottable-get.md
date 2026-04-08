@@ -12,11 +12,12 @@ Get pivot table properties and field configuration.
 | `cacheId` | number | Cache definition ID |
 | `location` | string | Cell range where the pivot table is placed |
 | `fieldCount` | number | Total number of fields |
-| `rowFields` | string | Comma-separated list of row field names |
-| `colFields` | string | Comma-separated list of column field names |
+| `rows` | string | Comma-separated list of row field names |
+| `cols` | string | Comma-separated list of column field names |
 | `filters` | string | Comma-separated list of filter field names |
 | `dataFieldCount` | number | Number of data (value) fields |
-| `dataField1`..`dataFieldN` | string | Data field info, format: `name:func:fieldIdx` |
+| `dataField1`..`dataFieldN` | string | Data field info, format: `name:func:fieldIdx` (e.g. `Sum of Sales:sum:2`) |
+| `dataField{N}.showAs` | string | Optional `showAs` token (e.g. `percent_of_row`) |
 | `style` | string | Applied pivot table style name |
 
 ## Examples
@@ -32,12 +33,12 @@ officecli get data.xlsx /Sheet1/pivottable[1]
   cacheId: 1
   location: H1:K15
   fieldCount: 5
-  rowFields: Region,Category
-  colFields: Year
+  rows: Region,Category
+  cols: Year
   filters: Status
   dataFieldCount: 2
-  dataField1: Sales:sum:3
-  dataField2: Qty:count:4
+  dataField1: Sum of Sales:sum:3
+  dataField2: Count of Qty:count:4
   style: PivotStyleMedium9
 ```
 
