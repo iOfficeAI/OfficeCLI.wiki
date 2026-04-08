@@ -73,4 +73,4 @@ officecli move report.docx /body/p[5] --before /body/p[2]
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

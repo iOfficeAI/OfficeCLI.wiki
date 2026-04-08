@@ -27,8 +27,11 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [raw](command-raw) | View/modify raw XML of document parts | Varies | [details](command-raw) |
 | [validate](command-validate) | Validate document against OpenXML schema | No | [details](command-validate) |
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
-| [watch](command-watch) | Live HTML preview with auto-refresh (PPT) | No | [details](command-watch) |
+| [watch](command-watch) | Live HTML preview with auto-refresh (PPT, Word, Excel) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
+| [mark](command-mark) | Attach review annotations to elements (requires watch) | No | [details](command-mark) |
+| [unmark](command-mark) | Remove marks by path or all | No | [details](command-mark) |
+| [get-marks](command-mark) | List all marks in the document | No | [details](command-mark) |
 | [merge](command-merge) | Template merge with `{{key}}` placeholders | Yes | [details](command-merge) |
 | [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
 | [skills](command-skills) | Install skill definitions for AI agent clients | No | [details](command-skills) |
@@ -254,4 +257,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

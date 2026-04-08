@@ -82,4 +82,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

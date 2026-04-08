@@ -17,7 +17,7 @@ Retrieves a document element at the specified path, returning its properties and
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
 | `file` | FileInfo | Yes | - | Office document path |
-| `path` | string | No | `/` | DOM path to the element |
+| `path` | string | No | `/` | DOM path to the element, or `selected` to query currently-selected elements in watch preview |
 
 ## Options
 
@@ -120,6 +120,19 @@ For each node:
 - [Excel get](command-get-excel) - Excel paths and examples
 - [PowerPoint get](command-get-ppt) - PowerPoint paths and examples
 
+## `selected` Pseudo-Path
+
+When a [`watch`](command-watch) process is running, you can query the elements currently selected in the browser preview:
+
+```bash
+# Returns an array of DocumentNode objects for all selected elements
+officecli get slides.pptx selected
+officecli get slides.pptx selected --json
+officecli get slides.pptx selected --depth 2
+```
+
+Returns an empty array if nothing is selected, or an error if no watch process is running. Click elements (or drag a rubber-band box) in the browser preview to select.
+
 ## Notes
 
 - The root path `/` returns different information per format:
@@ -135,4 +148,4 @@ For each node:
 - [set](command-set) - Modify element properties
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

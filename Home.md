@@ -33,6 +33,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [validate](command-validate) | Validate against OpenXML schema |
 | [batch](command-batch) | Execute multiple commands atomically |
 | [watch / unwatch](command-watch) | Live HTML preview with auto-refresh (PPT, Word, Excel) |
+| [mark / unmark / get-marks](command-mark) | Review annotations on document elements |
 | [mcp](command-mcp) | Built-in MCP server for AI agent integration |
 | [merge](command-merge) | Template merge with `{{key}}` placeholders |
 | [skills](command-skills) | Install skill definitions for AI agent clients |
@@ -49,4 +50,4 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 - [Version](version) - Wiki version and source mapping ([JSON](version.json))
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

@@ -241,5 +241,15 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Install skill definitions for AI tools | [command-skills](command-skills) |
 | One-step setup (binary + skills + MCP) | [command-install](command-install) |
 
+### Interactive selection and review (watch-based)
+
+| Task | Page |
+|---|---|
+| Live browser preview with click/rubber-band selection | [command-watch](command-watch) |
+| Query currently-selected elements | [command-get](command-get) |
+| Apply properties to selected elements (`set ... selected`) | [command-set](command-set) |
+| Attach review annotations (marks with find, color, note, tofix) | [command-mark](command-mark) |
+| List/remove marks | [command-mark](command-mark) |
+
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

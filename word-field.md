@@ -18,4 +18,4 @@ officecli query report.docx "field[fieldType=page]"
 ```
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*

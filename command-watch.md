@@ -67,6 +67,45 @@ Stops the watch preview server for the specified document from another terminal.
 officecli unwatch slides.pptx
 ```
 
+## Interactive Selection
+
+The watch preview supports interactive element selection for collaborative workflows with AI agents:
+
+**Click selection:**
+- Click any element to select it
+- Shift/Ctrl/Cmd+click to toggle element in/out of selection
+
+**Rubber-band selection:**
+- Drag from empty space to draw a selection box
+- Any element intersecting the box is selected
+- Shift+drag adds to current selection
+- Esc cancels mid-drag
+
+**CLI integration:**
+
+```bash
+# Query currently-selected elements
+officecli get slides.pptx selected --json
+
+# Apply properties to all selected elements
+officecli set slides.pptx selected --prop bold=true --prop color=FF0000
+
+# Mark selected elements for review
+officecli mark slides.pptx selected --prop color=yellow --prop note="Review"
+```
+
+Supports PowerPoint (shapes, pictures, tables, charts, connectors, groups) and Word (top-level paragraphs, tables).
+
+## Marks (Review Annotations)
+
+Attach live annotations to elements via the [`mark`](command-mark) command. Marks render as highlights with tooltips in the browser preview and sync across all connected clients via SSE.
+
+```bash
+officecli mark report.docx /p[3] --prop find="TODO" --prop color=yellow --prop tofix="Add details"
+officecli get-marks report.docx --json
+officecli unmark report.docx --path /p[3]
+```
+
 ## Notes
 
 - Available for `.pptx`, `.docx`, and `.xlsx` files.
@@ -78,7 +117,10 @@ officecli unwatch slides.pptx
 
 - [view html](command-view-ppt) - One-time HTML preview
 - [open / close](command-open) - Resident mode for fast workflows
+- [mark / unmark / get-marks](command-mark) - Live review annotations
+- [get selected](command-get) - Query selected elements
+- [set selected](command-set) - Apply changes to selected elements
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.37*
+*Based on OfficeCLI v1.0.38*
