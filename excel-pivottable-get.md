@@ -14,7 +14,7 @@ Get pivot table properties and field configuration.
 | `fieldCount` | number | Total number of fields |
 | `rowFields` | string | Comma-separated list of row field names |
 | `colFields` | string | Comma-separated list of column field names |
-| `filterFields` | string | Comma-separated list of filter field names |
+| `filters` | string | Comma-separated list of filter field names |
 | `dataFieldCount` | number | Number of data (value) fields |
 | `dataField1`..`dataFieldN` | string | Data field info, format: `name:func:fieldIdx` |
 | `style` | string | Applied pivot table style name |
@@ -34,7 +34,7 @@ officecli get data.xlsx /Sheet1/pivottable[1]
   fieldCount: 5
   rowFields: Region,Category
   colFields: Year
-  filterFields: Status
+  filters: Status
   dataFieldCount: 2
   dataField1: Sales:sum:3
   dataField2: Qty:count:4
