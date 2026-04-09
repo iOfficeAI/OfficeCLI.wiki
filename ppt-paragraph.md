@@ -49,4 +49,4 @@ officecli get pres.pptx /slide[1]/shape[1]/paragraph[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

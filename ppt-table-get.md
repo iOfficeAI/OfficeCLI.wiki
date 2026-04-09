@@ -102,4 +102,4 @@ officecli get slides.pptx /slide[1]/table[1] --depth 3
 ```
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

@@ -20,6 +20,7 @@ Create a pivot table from a data range.
 | `grandTotals` | | `both` \| `rows` \| `cols` \| `none` | Row/column grand total visibility (default: `both`) |
 | `subtotals` | | `on` \| `off` | Subtotal rows for row/col fields (default: `on`) |
 | `name` | | text | Pivot table name |
+| `layout` | | `compact` (default), `outline`, `tabular` | Row label layout form |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
 
 ## Aggregation Functions
@@ -93,4 +94,4 @@ officecli add data.xlsx /Sheet1 --type pivottable \
 - [add - Excel](command-add-excel) - All addable Excel elements
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

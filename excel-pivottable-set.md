@@ -40,6 +40,7 @@ Singular aliases accepted: `row`, `col`, `filter`, `value`. Legacy `rowFields`/`
 | `rowGrandTotals` / `colGrandTotals` | `true` / `false` | Per-axis grand total toggle |
 | `subtotals` | `on` / `off` | Subtotal rows/columns for hierarchical fields |
 | `sort` | `asc`, `desc`, `locale`, `locale-desc`, `none` | Sort axis labels |
+| `layout` | `compact`, `outline`, `tabular` | Row label layout form (compact = single indent column, outline/tabular = one column per row field) |
 | `name` | text (max 255 chars) | Pivot table name (unique within workbook) |
 | `style` | style name | Pivot table style (e.g., `PivotStyleLight16`, `PivotStyleMedium9`) |
 
@@ -90,4 +91,4 @@ officecli set data.xlsx /Sheet1/pivottable[1] --prop style=PivotStyleMedium9
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

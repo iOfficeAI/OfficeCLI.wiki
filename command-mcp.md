@@ -91,4 +91,4 @@ Returns a strategy guide and format-specific property reference for the specifie
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

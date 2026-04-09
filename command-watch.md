@@ -111,7 +111,7 @@ officecli unmark report.docx --path /p[3]
 - Available for `.pptx`, `.docx`, and `.xlsx` files.
 - **PowerPoint:** Slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (Three.js), zoom objects. Equations via KaTeX.
 - **Word:** Full formatting with style inheritance, tables (floating, conditional formatting, theme borders), images (anchored, crop), drop caps, multi-column sections, footnotes/endnotes (numbering format), TOC, charts (SVG), equations (KaTeX), run borders/shading, CJK support, headers/footers, page layout from OOXML.
-- **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG), sheet tabs, RTL/i18n support, formula evaluation.
+- **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG), sheet tabs, RTL/i18n support, formula evaluation. Row-level incremental diff — only changed rows are sent via SSE, with fallback to full refresh for structural changes.
 
 ## See Also
 
@@ -123,4 +123,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

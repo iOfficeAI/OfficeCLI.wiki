@@ -51,4 +51,4 @@ officecli get report.docx /styles/Heading1
 ```
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*

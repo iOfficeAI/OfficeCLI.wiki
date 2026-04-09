@@ -112,4 +112,4 @@ officecli remove report.docx /endnote[1]
 - [move](command-move) - Move elements
 
 ---
-*Based on OfficeCLI v1.0.39*
+*Based on OfficeCLI v1.0.40*
