@@ -21,6 +21,7 @@ Create a pivot table from a data range.
 | `subtotals` | | `on` \| `off` | Subtotal rows for row/col fields (default: `on`) |
 | `name` | | text | Pivot table name |
 | `layout` | | `compact` (default), `outline`, `tabular` | Row label layout form |
+| `repeatLabels` | | `true` \| `false` | Repeat outer row labels on every data row (default: `false`). Excel's "Repeat All Item Labels" in Report Layout menu. |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
 
 ## Aggregation Functions
