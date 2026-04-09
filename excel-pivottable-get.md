@@ -18,7 +18,14 @@ Get pivot table properties and field configuration.
 | `dataFieldCount` | number | Number of data (value) fields |
 | `dataField1`..`dataFieldN` | string | Data field info, format: `name:func:fieldIdx` (e.g. `Sum of Sales:sum:2`) |
 | `dataField{N}.showAs` | string | Optional `showAs` token (e.g. `percent_of_row`) |
+| `grandTotals` | string | Grand total visibility: `both` \| `rows` \| `cols` \| `none` |
+| `subtotals` | string | Subtotal rows for row/col fields: `on` \| `off` |
 | `style` | string | Applied pivot table style name |
+| `showRowHeaders` | bool | Row headers visible (default `true`) |
+| `showColHeaders` | bool | Column headers visible (default `true`) |
+| `showRowStripes` | bool | Row banding/stripes enabled (default `false`) |
+| `showColStripes` | bool | Column banding/stripes enabled (default `false`) |
+| `showLastColumn` | bool | Special formatting on last column (default `true`) |
 
 ## Examples
 
