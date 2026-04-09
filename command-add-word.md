@@ -72,4 +72,4 @@ officecli add doc.docx '/body/p[1]' --type run --after 'find:\d+' --prop regex=t
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

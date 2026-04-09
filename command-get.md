@@ -148,4 +148,4 @@ Returns an empty array if nothing is selected, or an error if no watch process i
 - [set](command-set) - Modify element properties
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

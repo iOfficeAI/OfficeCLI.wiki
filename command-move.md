@@ -58,6 +58,10 @@ officecli move slides.pptx /slide[1]/shape[3] --after /slide[2]/shape[1]
 
 # Move paragraph before another paragraph
 officecli move report.docx /body/p[5] --before /body/p[2]
+
+# Reorder Excel sheets using --after/--before
+officecli move data.xlsx /Sheet3 --after /Sheet1
+officecli move data.xlsx /Summary --before /Sheet1
 ```
 
 ## Notes
@@ -73,4 +77,4 @@ officecli move report.docx /body/p[5] --before /body/p[2]
 - [remove](command-remove) - Remove elements
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

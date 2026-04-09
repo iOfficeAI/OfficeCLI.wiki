@@ -54,4 +54,4 @@ officecli add slides.pptx /slide[2] --from /slide[1]/shape[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

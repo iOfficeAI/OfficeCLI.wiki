@@ -32,8 +32,23 @@ Create a pivot table from a data range.
 | `max` | - | Maximum value |
 | `min` | - | Minimum value |
 | `product` | - | Product of values |
-| `stddev` | - | Standard deviation |
-| `var` | - | Variance |
+| `stddev` | `stdDev` | Standard deviation (sample) |
+| `stddevp` | `stdDevp` | Standard deviation (population) |
+| `var` | - | Variance (sample) |
+| `varp` | - | Variance (population) |
+| `countnums` | `countNums` | Count of numeric values |
+
+## Date Auto-Grouping
+
+Date columns in the source range are automatically grouped using native Excel `fieldGroup` XML. Excel renders these as Year > Month > Day hierarchy.
+
+## Multi-Field Support
+
+- Up to N row fields and N col fields (hierarchical subtotals in compact mode)
+- Multiple data fields: `values=Sales:sum,Qty:count,Price:average`
+- Cross-product rendering for 2+ rows x 2+ cols x K data fields
+- Number format inherited from source column
+- Page filter fields rendered above the pivot table area
 
 ## Examples
 
@@ -78,4 +93,4 @@ officecli add data.xlsx /Sheet1 --type pivottable \
 - [add - Excel](command-add-excel) - All addable Excel elements
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

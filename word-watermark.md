@@ -22,4 +22,4 @@ officecli remove report.docx /watermark
 ```
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

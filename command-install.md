@@ -37,6 +37,7 @@ officecli install cursor
 - Skips binary copy if already running from `~/.local/bin/officecli`.
 - Skills are only installed on first run; upgrades skip skill installation to preserve customizations.
 - MCP is installed for tools without skill equivalents (VS Code, LM Studio) if their config directories exist.
+- **Auto self-install:** Running bare `officecli` without any arguments automatically triggers the install flow.
 
 ## See Also
 
@@ -44,4 +45,4 @@ officecli install cursor
 - [mcp](command-mcp) - MCP server registration only
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

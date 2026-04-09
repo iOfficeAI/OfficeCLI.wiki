@@ -348,4 +348,4 @@ See: [command-raw-word](command-raw-word)
 | `gen-video-pptx.py` | PowerPoint | Video/audio embedding (Python) |
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

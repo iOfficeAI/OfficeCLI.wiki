@@ -69,4 +69,4 @@ officecli get pres.pptx /slide[1]/zoom[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

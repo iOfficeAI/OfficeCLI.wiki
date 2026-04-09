@@ -28,4 +28,4 @@ officecli add report.docx / --type watermark --prop text=CONFIDENTIAL --prop col
 ```
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*

@@ -21,8 +21,12 @@ Pivot table operations.
 | `filters` | comma list of header names or column indices | Replace the page (filter) fields |
 | `aggregate` | comma list, positional with `values` | Override per-value-field aggregate function (`sum`, `count`, `average`, `max`, `min`, `product`, `countNums`, `stdDev`, `stdDevp`, `var`, `varp`) without restating `values=` |
 | `showDataAs` (alias `showdataas`) | comma list, positional with `values` | Override per-value-field display calculation (`normal`, `percent_of_total`, `percent_of_row`, `percent_of_col`, `running_total`, `difference`, `percent_diff`, `index`) |
-| `sort` | `asc` \| `desc` \| `none` | Sort row/column labels by the first value field |
-| `grandTotals` (aliases `rowGrandTotals`, `colGrandTotals` / `columnGrandTotals`) | `true` \| `false` | Show or hide grand-total rows/columns |
+| `sort` | `asc` \| `desc` \| `locale` \| `locale-desc` \| `none` | Sort axis labels |
+| `grandTotals` | `both` \| `rows` \| `cols` \| `none` | Grand total visibility |
+| `rowGrandTotals` / `colGrandTotals` | `true` \| `false` | Per-axis grand total toggle |
+| `subtotals` | `on` \| `off` | Subtotal rows/columns for hierarchical fields |
+| `source` | range ref | Change source data range (refreshes cache headers) |
+| `dataField{N}.showAs` | showDataAs token | Per-data-field display calculation (round-trip with Get) |
 
 Setting any of `rows`, `cols`, `values`, or `filters` rebuilds the affected
 field areas in place. A field cannot live in two axes at once: when one
@@ -34,7 +38,9 @@ officecli set data.xlsx /Sheet1/pivottable[1] --prop style=PivotStyleMedium9
 officecli set data.xlsx /Sheet1/pivottable[1] --prop rows=Region --prop values=Sales:sum
 officecli set data.xlsx /Sheet1/pivottable[1] --prop aggregate=average
 officecli set data.xlsx /Sheet1/pivottable[1] --prop sort=desc
-officecli set data.xlsx /Sheet1/pivottable[1] --prop grandTotals=false
+officecli set data.xlsx /Sheet1/pivottable[1] --prop grandTotals=none
+officecli set data.xlsx /Sheet1/pivottable[1] --prop subtotals=off
+officecli set data.xlsx /Sheet1/pivottable[1] --prop source="Sheet1!A1:F200"
 ```
 
 ## query
@@ -53,4 +59,4 @@ officecli remove data.xlsx /Sheet1/pivottable[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.38*
+*Based on OfficeCLI v1.0.39*
