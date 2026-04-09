@@ -9,10 +9,10 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Sheet](excel-sheet) | `/{SheetName}` or `/[N]` | [add](excel-sheet-add), move |
 | [Cell](excel-cell) | `/{SheetName}/A1` | [add](excel-cell-add), [set](excel-cell-set) |
 | [Validation](excel-validation) | `/{SheetName}/validation[N]` | [add](excel-validation-add), [set](excel-validation-set) |
-| [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set), remove |
-| [Comment](excel-comment) | `/{SheetName}/comment[N]` | [add](excel-comment-add) |
+| [Table](excel-table) | `/{SheetName}/table[N]` | [add](excel-table-add), [set](excel-table-set), [get](excel-table-get), remove |
+| [Comment](excel-comment) | `/{SheetName}/comment[N]` | [add](excel-comment-add), [set](excel-comment-set), [get](excel-comment-get) |
 | [Named Range](excel-namedrange) | `/namedrange[Name]` | [add](excel-namedrange-add), [set](excel-namedrange-set) |
-| [Picture](excel-picture) | `/{SheetName}/picture[N]` | [add](excel-picture-add), [set](excel-picture-set) |
+| [Picture](excel-picture) | `/{SheetName}/picture[N]` | [add](excel-picture-add), [set](excel-picture-set), [get](excel-picture-get) |
 | [Shape / Textbox](excel-shape) | `/{SheetName}/shape[N]` | [add](excel-shape-add) |
 | [Chart](excel-chart) | `/{SheetName}/chart[N]` | [add](excel-chart-add), [set](excel-chart-set), remove |
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |

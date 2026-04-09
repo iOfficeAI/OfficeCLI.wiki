@@ -6,7 +6,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 
 | Element | Path | Operations |
 |---------|------|------------|
-| [Presentation](ppt-presentation) | `/` | [set](ppt-presentation-set), get |
+| [Presentation](ppt-presentation) | `/` | [set](ppt-presentation-set), [get](ppt-presentation-get) |
 | [Slide](ppt-slide) | `/slide[N]` | [add](ppt-slide-add), [set](ppt-slide-set) |
 | [Shape](ppt-shape) | `/slide[N]/shape[M]` | [add](ppt-shape-add), [set](ppt-shape-set) |
 | [Placeholder](ppt-placeholder) | `/slide[N]/placeholder[X]` | set (same as Shape) |
@@ -15,9 +15,9 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Chart](ppt-chart) | `/slide[N]/chart[M]` | [add](ppt-chart-add), [set](ppt-chart-set) |
 | [Theme](ppt-theme) | `/theme` | get, set |
 | [Morph Check](ppt-morph-check) | `/morph-check` | get |
-| [Connector](ppt-connector) | via shape index | [add](ppt-connector-add), set, get |
+| [Connector](ppt-connector) | via shape index | [add](ppt-connector-add), [set](ppt-connector-set), get |
 | [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add), set, get |
-| [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set) |
+| [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set), [get](ppt-video-get) |
 | [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add), set |
 | Slide Master | `/slidemaster[N]` | get, set (name, shapes) |
 | Slide Layout | `/slidelayout[N]` | get, set (name, shapes) |
