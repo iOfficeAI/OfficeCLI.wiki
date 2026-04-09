@@ -17,6 +17,8 @@ Settable elements in Excel documents.
 | Chart | `/{Sheet}/chart[N]` | [Excel-Chart-Set](excel-chart-set) |
 | Conditional Formatting | `/{Sheet}/cf[N]` | [Excel-ConditionalFormatting](excel-conditionalformatting) |
 | AutoFilter | `/{Sheet}/autofilter` | [Excel-AutoFilter](excel-autofilter) |
+| Sparkline | `/{Sheet}/sparkline[N]` | [Excel-Sparkline](excel-sparkline) |
+| Pivot Table | `/{Sheet}/pivottable[N]` | [Excel-PivotTable-Set](excel-pivottable-set) |
 
 ## See Also
 
