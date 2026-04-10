@@ -243,7 +243,7 @@ officecli batch report.docx --input commands.json --force
 - Returns **non-zero exit code** when any command fails.
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
 - Add commands accept `path` as fallback when `parent` is not set.
-- When using resident mode (`open`), each batch item is forwarded individually to the resident process.
+- When using resident mode (`open`), the entire batch is forwarded as a single command so all items execute in one open/save cycle inside the resident process.
 
 ## See Also
 
@@ -251,4 +251,4 @@ officecli batch report.docx --input commands.json --force
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.41*

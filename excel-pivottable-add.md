@@ -23,6 +23,7 @@ Create a pivot table from a data range.
 | `layout` | | `compact` (default), `outline`, `tabular` | Row label layout form |
 | `repeatLabels` | | `true` \| `false` | Repeat outer row labels on every data row (default: `false`). Excel's "Repeat All Item Labels" in Report Layout menu. |
 | `blankRows` | | `true` \| `false` | Insert blank line after each outer group (default: `false`). Excel's "Insert Blank Line After Each Item" in Report Layout menu. |
+| `grandTotalCaption` | | text | Custom label for the grand total row/column (default: `Grand Total`) |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
 
 ## Aggregation Functions
@@ -96,4 +97,4 @@ officecli add data.xlsx /Sheet1 --type pivottable \
 - [add - Excel](command-add-excel) - All addable Excel elements
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.41*
