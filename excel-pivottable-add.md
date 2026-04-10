@@ -22,6 +22,7 @@ Create a pivot table from a data range.
 | `name` | | text | Pivot table name |
 | `layout` | | `compact` (default), `outline`, `tabular` | Row label layout form |
 | `repeatLabels` | | `true` \| `false` | Repeat outer row labels on every data row (default: `false`). Excel's "Repeat All Item Labels" in Report Layout menu. |
+| `blankRows` | | `true` \| `false` | Insert blank line after each outer group (default: `false`). Excel's "Insert Blank Line After Each Item" in Report Layout menu. |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
 
 ## Aggregation Functions

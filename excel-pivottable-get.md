@@ -21,6 +21,7 @@ Get pivot table properties and field configuration.
 | `grandTotals` | string | Grand total visibility: `both` \| `rows` \| `cols` \| `none` |
 | `subtotals` | string | Subtotal rows for row/col fields: `on` \| `off` |
 | `repeatLabels` | bool | Repeat outer row labels on every row (only present when `true`) |
+| `blankRows` | bool | Blank line after each outer group (only present when `true`) |
 | `style` | string | Applied pivot table style name |
 | `showRowHeaders` | bool | Row headers visible (default `true`) |
 | `showColHeaders` | bool | Column headers visible (default `true`) |

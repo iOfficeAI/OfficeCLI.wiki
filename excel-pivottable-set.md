@@ -42,6 +42,7 @@ Singular aliases accepted: `row`, `col`, `filter`, `value`. Legacy `rowFields`/`
 | `sort` | `asc`, `desc`, `locale`, `locale-desc`, `none` | Sort axis labels |
 | `layout` | `compact`, `outline`, `tabular` | Row label layout form (compact = single indent column, outline/tabular = one column per row field) |
 | `repeatLabels` | `true` / `false` | Repeat outer row labels on every data row (Excel's "Repeat All Item Labels") |
+| `blankRows` | `true` / `false` | Insert blank line after each outer group (Excel's "Insert Blank Line After Each Item") |
 | `name` | text (max 255 chars) | Pivot table name (unique within workbook) |
 | `style` | style name | Pivot table style (e.g., `PivotStyleLight16`, `PivotStyleMedium9`) |
 
