@@ -34,4 +34,4 @@ officecli get data.xlsx /Sheet1/table[1] --json
 - [Table set](excel-table-set) - Modify tables
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

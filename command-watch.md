@@ -31,7 +31,7 @@ Starts an HTTP server that serves a live HTML preview of an Office document. The
 - **Word block-level diff:** Word watch uses server-side block diff with incremental SSE patches (replace/add/remove/style). Only changed blocks are sent, with fallback to full refresh when >60% blocks change. Supports version numbering with gap detection for disconnect recovery.
 - Press `Ctrl+C` to stop the server, or use `unwatch` from another terminal.
 - Works with both direct mode and resident mode.
-- **Idle timeout:** Automatically shuts down after 5 minutes of inactivity (no connected clients and no file changes). This prevents orphaned watch servers from running indefinitely.
+- **Idle timeout:** Automatically shuts down after 5 minutes of inactivity (no connected clients and no file changes). Override with `OFFICECLI_WATCH_IDLE_SECONDS` environment variable (mirrors `OFFICECLI_RESIDENT_IDLE_SECONDS`).
 
 ### Examples
 
@@ -123,4 +123,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

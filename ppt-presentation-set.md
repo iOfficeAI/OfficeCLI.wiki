@@ -94,4 +94,4 @@ officecli set slides.pptx / --prop 'find=\d+%' --prop regex=true --prop color=re
 ```
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

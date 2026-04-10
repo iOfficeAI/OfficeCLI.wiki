@@ -57,4 +57,4 @@ officecli set report.docx /body/p[3] --prop listStyle=bullet
 ```
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

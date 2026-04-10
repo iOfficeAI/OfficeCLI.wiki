@@ -50,4 +50,4 @@ officecli add report.docx /body/p[1] --type field --prop instruction=" PAGE " --
 ```
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

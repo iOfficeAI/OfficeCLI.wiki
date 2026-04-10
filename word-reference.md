@@ -13,7 +13,8 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Header/Footer](word-header-footer) | `/header[N]`, `/footer[N]` | [add](word-header-footer-add), [set](word-header-footer-set) |
 | [Watermark](word-watermark) | `/watermark` | [add](word-watermark-add), [set](word-watermark-set) |
 | [Section](word-section) | `/section[N]` | [add](word-section-add), [set](word-section-set) |
-| [Picture](word-picture) | (inline/floating) | [add](word-picture-add) |
+| [Picture](word-picture) | (inline/floating) | [add](word-picture-add), set, get |
+| [OLE Object](word-ole) | (via `w:object`) | get, query |
 | [Bookmark](word-bookmark) | `/bookmark[Name]` | [add](word-bookmark-add), [set](word-bookmark-set) |
 | [Footnote/Endnote](word-footnote) | `/footnote[N]`, `/endnote[N]` | [add](word-footnote-add), remove |
 | [Hyperlink](word-hyperlink) | (inline) | [add](word-hyperlink-add) |
@@ -118,4 +119,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

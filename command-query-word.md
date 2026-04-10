@@ -22,6 +22,7 @@ Query selectors for Word documents.
 | `endnote` | - | Endnotes |
 | `style` | - | Style definitions |
 | `hyperlink` | - | Hyperlinks (returns link, color, underline) |
+| `ole` | `object`, `embed` | OLE embedded objects (Visio, Excel, equations) |
 
 ## Paragraph Attributes
 
@@ -137,4 +138,4 @@ officecli query report.docx "paragraph[numid]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

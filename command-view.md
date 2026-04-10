@@ -165,4 +165,4 @@ With `--json`, issues are wrapped in the standard envelope:
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

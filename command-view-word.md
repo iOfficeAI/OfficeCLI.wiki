@@ -137,7 +137,7 @@ Content Issues ({count}):
 
 Renders the document as a self-contained HTML page with full formatting fidelity.
 
-**Supports:** paragraph/run formatting with style inheritance (font-metrics-based line-height per paragraph), tables (including borderless layout tables, merged cells, floating tables with text wrapping, table style conditional formatting, theme border colors), images with crop and anchored positioning, text boxes, shape groups, drop caps, multi-column sections, footnotes/endnotes (configurable numbering format, pagination, style-resolved font size), TOC rendering, embedded charts (SVG), math equations (KaTeX), run borders/shading, headers/footers, page layout/margins from OOXML, tracked insertions, CJK fonts with visual punctuation and auto-spacing, theme colors, font loading.
+**Supports:** paragraph/run formatting with style inheritance (font-metrics-based line-height per paragraph), tables (including borderless layout tables, merged cells, floating tables with text wrapping, table style conditional formatting, theme border colors), images with crop and anchored positioning, OLE object preview (EMF/WMF auto-converted to PNG), text boxes, shape groups, drop caps, multi-column sections, heading auto-numbering (resolved from style chain, multi-level counters), footnotes/endnotes (configurable numbering format, pagination, style-resolved font size), TOC rendering, embedded charts (SVG), math equations (KaTeX), run borders/shading, headers/footers, page layout/margins from OOXML, tracked insertions, CJK fonts with visual punctuation and auto-spacing, theme colors, font loading.
 
 **Behavior:**
 - Default: outputs raw HTML to stdout.
@@ -183,4 +183,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*

@@ -92,6 +92,13 @@ OfficeCLI includes a built-in formula evaluator with 150+ functions. Formulas ar
 
 **Supported categories:** Math (42), Trig (16), Statistical (15), Logical (11), Text (27), Lookup (6: VLOOKUP, HLOOKUP, INDEX, MATCH, OFFSET, INDIRECT), Date/Time (18), Financial (12: FV, PV, PMT, IRR, etc.), Info (12), Conditional aggregation (8: SUMIF, COUNTIF, AVERAGEIF, etc.), Conversion (12).
 
+**Reference styles supported:**
+- Single cell: `A1`, `Sheet2!B5`
+- Range: `A1:D10`, `'Sheet Name'!A1:D10`
+- Entire column: `A:A`, `A:C`, `Sheet2!A:A`
+- Entire row: `1:1`, `2:5`
+- Defined names: unqualified identifiers resolve to their target (e.g., `StageTable` → `Data!A2:B7`)
+
 ```bash
 # Formula is auto-evaluated and result cached
 officecli set data.xlsx /Sheet1/B10 --prop formula="=SUM(B2:B9)"
@@ -134,4 +141,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.40*
+*Based on OfficeCLI v1.0.42*
