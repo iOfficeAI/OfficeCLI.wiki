@@ -26,6 +26,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
 | [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 | [3D Model](ppt-3dmodel) | `/slide[N]/model3d[M]` | [add](ppt-3dmodel-add), set, get, remove |
+| OLE Object | `/slide[N]/ole[M]` | [add](command-add-ppt#ole--embedded-object), set, get, query, remove |
 
 ## Path Shortcuts
 
@@ -81,4 +82,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

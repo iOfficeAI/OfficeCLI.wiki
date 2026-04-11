@@ -35,4 +35,4 @@ officecli set data.xlsx /Sheet1/picture[1] --prop softedge=5
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

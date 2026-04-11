@@ -84,6 +84,11 @@ Modify an existing chart's properties.
 | `errBars`/`errorBars` | error bar type | Error bars |
 | `chartArea.border`/`chartBorder` | border format | Chart area border |
 | `plotArea.border`/`plotBorder` | border format | Plot area border |
+| `x`, `y` | EMU or units | Chart position (top-left corner) |
+| `width`, `height` | EMU or units | Chart size |
+
+**Extended chart types (`cx:chart` — histogram, funnel, treemap, sunburst, boxWhisker):**
+All properties above are supported on extended charts via the same `set` command, including: title/title.color/.size/.font/.bold, xAxisTitle/yAxisTitle, axisTitle.color/.size/.font/.bold, axisfont, gridlineColor/xGridlineColor, gridlines/xGridlines/tickLabels toggles, dataLabels, legend, fill/colors (per-series), binCount/binSize/intervalClosed/underflowBin/overflowBin/gapWidth (histogram), parentLabelLayout (treemap), quartileMethod (boxWhisker).
 
 ## Examples
 
@@ -121,4 +126,4 @@ officecli set data.xlsx /Sheet1/chart[1] --prop axisLine="333333:1:solid" --prop
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

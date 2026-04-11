@@ -78,4 +78,4 @@ Form fields appear in `view text` and `view annotated` output:
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

@@ -96,4 +96,4 @@ officecli add-part slides.pptx /slide[1] --type chart
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

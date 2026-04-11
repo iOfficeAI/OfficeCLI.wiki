@@ -81,6 +81,10 @@ Modify chart title, legend, and other properties.
 | `invertIfNeg` | - | Invert bars for negative values |
 | `explosion`/`explode` | - | Pie slice explosion |
 | `errBars`/`errorBars` | - | Error bars |
+| `x`, `y`, `width`, `height` | - | Chart position and size (EMU or units) |
+
+**Extended chart types (`cx:chart` — histogram, funnel, treemap, sunburst, boxWhisker):**
+Full Set vocabulary supported via the same command. Includes title/axis text styling, gridline color, binCount/binSize/intervalClosed (histogram), parentLabelLayout (treemap), quartileMethod (boxWhisker), and all regular-chart parity knobs.
 
 ## Examples
 
@@ -104,4 +108,4 @@ officecli set report.docx /chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

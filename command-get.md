@@ -25,6 +25,7 @@ Retrieves a document element at the specified path, returning its properties and
 |------|------|:--------:|---------|-------------|
 | `--depth` | int | No | `1` | Depth of child nodes to include. `0` = node only, `1` = immediate children. |
 | `--json` | bool | No | `false` | Output as structured JSON |
+| `--save` | string | No | - | For OLE objects: extract embedded binary to the specified file path. Returns `savedTo` and `savedBytes`. |
 
 ## Output Format
 
@@ -148,4 +149,4 @@ Returns an empty array if nothing is selected, or an error if no watch process i
 - [set](command-set) - Modify element properties
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

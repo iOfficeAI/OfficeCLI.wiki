@@ -25,6 +25,37 @@ Addable element types in Excel documents.
 | `textbox` | - | `/{SheetName}` | [Excel-Shape-Add](excel-shape-add) |
 | `sparkline` | - | `/{SheetName}` | [Excel-Sparkline-Add](excel-sparkline-add) |
 | `csv` | `tsv` | `/{SheetName}` | Import CSV/TSV data (see [Command Reference](command-reference)) |
+| `ole` | `oleobject`, `embed`, `embeddedobject` | `/{SheetName}` | [Excel-OLE-Add](#ole--embedded-object) |
+
+## OLE / Embedded Object
+
+Embed an Office (or other OLE-compatible) document as an object inside the
+worksheet. Excel anchors the object to a cell range.
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `src` | yes | Path to the file to embed (`.docx`, `.xlsx`, `.pptx`, `.pdf`, etc.). Alias: `path`. |
+| `progId` | no | OLE ProgID (e.g. `Word.Document.12`, `Excel.Sheet.12`, `Package`). Auto-detected from `src` extension when omitted. |
+| `width` | no | Display width as unit-qualified size (`6cm`, `2in`, `160pt`) or raw EMU. |
+| `height` | no | Display height as unit-qualified size (`4cm`, `1.5in`, `120pt`) or raw EMU. |
+| `icon` | no | Path to a custom icon image used when the object is rendered as an icon. |
+| `name` | no | Display name shown under the icon. |
+
+Note: Excel OLE objects do not accept the `display` property — use `anchor`
+(e.g. `anchor=B2:E6`) or `x`/`y`/`width`/`height` for positioning instead.
+
+### Examples
+
+```bash
+# Embed a Word document at cell A1 with default size
+officecli add book.xlsx /Sheet1/A1 --type ole --prop src=memo.docx
+
+# Embed a PowerPoint deck at 6cm × 4cm
+officecli add book.xlsx /Sheet1/B2 --type ole --prop src=deck.pptx --prop width=6cm --prop height=4cm
+
+# Embed a PDF with a custom display name
+officecli add book.xlsx /Sheet1/C3 --type ole --prop src=report.pdf --prop name="Q3 Report"
+```
 
 ## See Also
 
@@ -32,4 +63,4 @@ Addable element types in Excel documents.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

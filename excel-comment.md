@@ -41,4 +41,4 @@ officecli remove data.xlsx /Sheet1/comment[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

@@ -18,7 +18,9 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Conditional Formatting](excel-conditionalformatting) | `/{SheetName}/cf[N]` | [add](excel-conditionalformatting-add) |
 | [AutoFilter](excel-autofilter) | `/{SheetName}/autofilter` | [add](excel-autofilter-add), remove |
 | [Sparkline](excel-sparkline) | `/{SheetName}/sparkline[N]` | [add](excel-sparkline-add), set, remove |
-| [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set) |
+| [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set), [get](excel-pivottable-get), remove |
+| [Slicer](excel-slicer) | `/{SheetName}/slicer[N]` | [add](excel-slicer), get, query, remove |
+| OLE Object | `/{SheetName}/ole[N]` | [add](command-add-excel#ole--embedded-object), set, get, query, remove |
 
 ## Path Notation
 
@@ -141,4 +143,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*

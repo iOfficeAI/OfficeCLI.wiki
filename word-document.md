@@ -18,4 +18,4 @@ officecli get report.docx / --depth 2
 ```
 
 ---
-*Based on OfficeCLI v1.0.42*
+*Based on OfficeCLI v1.0.43*
