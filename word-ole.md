@@ -7,9 +7,9 @@ Embedded OLE objects (Visio diagrams, Excel charts, equations, Word documents, e
 ## Operations
 
 - [add](command-add-word#ole--embedded-object) - Embed an OLE object
-- set - Modify display properties (see below)
-- get - Read OLE object properties and optionally extract embedded binary
-- query - Find OLE objects by selector
+- [set](#set) - Modify display properties (progId, name, display, width, height)
+- [get](#get-attributes) - Read OLE object properties and optionally extract the embedded binary
+- [query](#query) - Find OLE objects by selector
 
 ## set
 

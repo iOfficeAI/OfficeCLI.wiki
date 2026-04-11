@@ -9,10 +9,10 @@ Aliases accepted in selectors and `--type`: `ole`, `oleobject`, `object`, `embed
 ## Operations
 
 - [add](command-add-ppt#ole--embedded-object) - Embed an OLE object on a slide
-- set - Replace source, toggle display, reposition, or rename (see below)
-- get - Read OLE object properties and optionally extract the embedded binary (see below)
-- query - Find OLE objects by selector (see below)
-- remove - Delete the graphic frame + backing embedded part + icon image (no orphans)
+- [set](#set) - Replace source, toggle display, reposition, or rename
+- [get](#get-attributes) - Read OLE object properties and optionally extract the embedded binary
+- [query](#query) - Find OLE objects by selector
+- [remove](#remove) - Delete the graphic frame + backing embedded part + icon image (no orphans)
 
 ## set
 

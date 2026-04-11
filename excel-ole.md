@@ -9,9 +9,9 @@ Aliases accepted in selectors and `--type`: `ole`, `oleobject`, `object`, `embed
 ## Operations
 
 - [add](command-add-excel#ole--embedded-object) - Embed an OLE object
-- set - Replace source, refresh ProgID, resize, or re-anchor (see below)
-- get - Read OLE object properties and optionally extract the embedded binary (see below)
-- query - Find OLE objects by selector (see below)
+- [set](#set) - Replace source, refresh ProgID, resize, or re-anchor
+- [get](#get-attributes) - Read OLE object properties and optionally extract the embedded binary
+- [query](#query) - Find OLE objects by selector
 - remove - Not supported yet (use [raw-set](command-raw-excel) or re-create the sheet)
 
 ## set
