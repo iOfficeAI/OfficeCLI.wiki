@@ -20,7 +20,7 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Sparkline](excel-sparkline) | `/{SheetName}/sparkline[N]` | [add](excel-sparkline-add), set, remove |
 | [Pivot Table](excel-pivottable) | `/{SheetName}/pivottable[N]` | [add](excel-pivottable-add), [set](excel-pivottable-set), [get](excel-pivottable-get), remove |
 | [Slicer](excel-slicer) | `/{SheetName}/slicer[N]` | [add](excel-slicer), get, query, remove |
-| OLE Object | `/{SheetName}/ole[N]` | [add](command-add-excel#ole--embedded-object), set, get, query, remove |
+| [OLE Object](excel-ole) | `/{SheetName}/ole[N]` | [add](command-add-excel#ole--embedded-object), [set](excel-ole#set), [get](excel-ole#get-attributes), [query](excel-ole#query) (no remove yet) |
 
 ## Path Notation
 

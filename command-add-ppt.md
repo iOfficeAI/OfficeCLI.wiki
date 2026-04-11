@@ -34,7 +34,7 @@ either as an inline preview or as a clickable icon.
 | `progId` | no | OLE ProgID (e.g. `Word.Document.12`, `Excel.Sheet.12`, `Package`). Auto-detected from `src` extension when omitted. |
 | `width` | no | Display width as unit-qualified size (`6cm`, `2in`, `160pt`) or raw EMU. |
 | `height` | no | Display height as unit-qualified size (`4cm`, `1.5in`, `120pt`) or raw EMU. |
-| `display` | no | `content` (default, shows live preview) or `icon` (shows an icon + filename). |
+| `display` | no | `icon` (default, shows an icon + filename) or `content` (shows a live inline preview). |
 | `icon` | no | Path to a custom icon image (only meaningful with `display=icon`). |
 | `name` | no | Display name shown under the icon. |
 
@@ -81,6 +81,7 @@ officecli add slides.pptx '/slide[1]/shape[1]' --type run --after 'find:\d+' --p
 ## See Also
 
 - [add](command-add) - Command syntax
+- [PowerPoint OLE Object](ppt-ole) - Full set/get/query/remove reference for PPT OLE
 - [PowerPoint Reference](powerpoint-reference) - All PowerPoint elements
 
 ---

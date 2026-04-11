@@ -26,7 +26,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
 | [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 | [3D Model](ppt-3dmodel) | `/slide[N]/model3d[M]` | [add](ppt-3dmodel-add), set, get, remove |
-| OLE Object | `/slide[N]/ole[M]` | [add](command-add-ppt#ole--embedded-object), set, get, query, remove |
+| [OLE Object](ppt-ole) | `/slide[N]/ole[M]` | [add](command-add-ppt#ole--embedded-object), [set](ppt-ole#set), [get](ppt-ole#get-attributes), [query](ppt-ole#query), [remove](ppt-ole#remove) |
 
 ## Path Shortcuts
 

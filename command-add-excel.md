@@ -39,10 +39,12 @@ worksheet. Excel anchors the object to a cell range.
 | `width` | no | Display width as unit-qualified size (`6cm`, `2in`, `160pt`) or raw EMU. |
 | `height` | no | Display height as unit-qualified size (`4cm`, `1.5in`, `120pt`) or raw EMU. |
 | `icon` | no | Path to a custom icon image used when the object is rendered as an icon. |
-| `name` | no | Display name shown under the icon. |
+| `anchor` | no | Cell range (`B2:E6`) or single cell (`B2`). When provided, `width`/`height` in the same call are ignored (anchor defines the full rectangle). |
+| `x`, `y` | no | Alternative to `anchor` — 0-based column/row index for the top-left anchor cell. |
 
-Note: Excel OLE objects do not accept the `display` property — use `anchor`
-(e.g. `anchor=B2:E6`) or `x`/`y`/`width`/`height` for positioning instead.
+Note: Excel OLE objects do not accept the `display` property (Excel always
+renders worksheet OLE as an icon) or the `name` property (the SpreadsheetML
+`x:oleObject` schema has no Name attribute). Both will throw if passed.
 
 ### Examples
 
@@ -53,13 +55,14 @@ officecli add book.xlsx /Sheet1/A1 --type ole --prop src=memo.docx
 # Embed a PowerPoint deck at 6cm × 4cm
 officecli add book.xlsx /Sheet1/B2 --type ole --prop src=deck.pptx --prop width=6cm --prop height=4cm
 
-# Embed a PDF with a custom display name
-officecli add book.xlsx /Sheet1/C3 --type ole --prop src=report.pdf --prop name="Q3 Report"
+# Embed a PDF anchored to a specific cell range
+officecli add book.xlsx /Sheet1/A1 --type ole --prop src=report.pdf --prop anchor=D4:H12
 ```
 
 ## See Also
 
 - [add](command-add) - Command syntax
+- [Excel OLE Object](excel-ole) - Full set/get/query reference for Excel OLE
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
