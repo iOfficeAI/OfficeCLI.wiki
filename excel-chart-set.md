@@ -88,7 +88,11 @@ Modify an existing chart's properties.
 | `width`, `height` | EMU or units | Chart size |
 
 **Extended chart types (`cx:chart` — histogram, funnel, treemap, sunburst, boxWhisker):**
-All properties above are supported on extended charts via the same `set` command, including: title/title.color/.size/.font/.bold, xAxisTitle/yAxisTitle, axisTitle.color/.size/.font/.bold, axisfont, gridlineColor/xGridlineColor, gridlines/xGridlines/tickLabels toggles, dataLabels, legend, fill/colors (per-series), binCount/binSize/intervalClosed/underflowBin/overflowBin/gapWidth (histogram), parentLabelLayout (treemap), quartileMethod (boxWhisker).
+All properties above are supported on extended charts via the same `set` command, plus each cx type has its own knob vocabulary. For the complete histogram vocabulary (binning + styling + layout + axis scaling + plot/chart area fills + shadows + legend + data labels), see the dedicated page:
+
+- [excel-chart-histogram](excel-chart-histogram) — full cx histogram reference
+
+Other cx types keep their specific knobs (`parentLabelLayout` for treemap, `quartileMethod` for boxWhisker) and share the same cx styling vocabulary documented on the histogram page.
 
 ## Examples
 

@@ -108,7 +108,7 @@ Add an embedded chart for data visualization.
 | `funnel` | `funnel` |
 | `treemap` | `treemap` |
 | `sunburst` | `sunburst` |
-| `histogram` | `histogram` |
+| `histogram` | `histogram` — see [excel-chart-histogram](excel-chart-histogram) for the full binning + styling vocabulary |
 | `boxWhisker` | `boxWhisker` |
 
 ## Examples
