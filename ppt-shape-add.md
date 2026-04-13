@@ -97,7 +97,20 @@ Example: `animation=flyIn-left-300-after-delay=200-easein=50`
 
 ## Shape Presets
 
-`rect`, `roundRect`, `ellipse`, `diamond`, `triangle`, `rtTriangle`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`, `star4`, `star5`, `star6`, `star8`, `star10`, `star12`, `star16`, `star24`, `star32`, `heart`, `cloud`, `lightning`, `sun`, `moon`, `rightArrow`, `leftArrow`, `upArrow`, `downArrow`, `chevron`, `plus`, `cross`, `ribbon`
+See [Shape](ppt-shape#shape-preset-gallery) for the full categorized
+gallery (70+ presets). Common presets:
+
+**Basic:** `rect`, `roundRect`, `ellipse`, `diamond`, `triangle`, `rtTriangle`, `parallelogram`, `trapezoid`, `pentagon`, `hexagon`, `octagon`, `decagon`, `dodecagon`
+
+**Stars:** `star4`, `star5`, `star6`, `star8`, `star10`, `star12`, `star16`, `star24`, `star32`
+
+**Arrows:** `rightArrow`, `leftArrow`, `upArrow`, `downArrow`, `leftRightArrow`, `chevron`, `homePlate`, `notchedRightArrow`, `uturnArrow`, `circularArrow`
+
+**Callouts:** `callout1`, `callout2`, `callout3`, `wedgeRoundRectCallout`, `wedgeEllipseCallout`, `cloudCallout`
+
+**Flowchart:** `process`, `decision`, `terminator`, `document`, `io`, `data`, `predefinedprocess`, `preparation`, `manualinput`, `manualoperation`, `flowconnector`, `offpageconnector`, `multidocument`, `sort`, `merge`, `extract`, `delay`, `display`, `alternateprocess`
+
+**Symbols:** `plus`, `heart`, `cloud`, `lightning`, `sun`, `moon`, `arc`, `donut`, `cube`, `can`, `line`, `ribbon`, `smiley`, `frame`, `gear6`, `gear9`
 
 ## Examples
 
