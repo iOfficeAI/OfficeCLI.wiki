@@ -55,6 +55,10 @@ Modify an existing chart's properties.
 | `colorRule`/`conditionalColor` | rule expression | Conditional coloring for data points |
 | `smooth` | bool | Smooth line curves (line/scatter) |
 | `showMarker`/`showMarkers` | bool | Toggle markers on line charts |
+| `dropLines` | bool | Show vertical drop lines from data points to X axis (line charts) |
+| `hiLowLines` | bool | Show high-low lines connecting highest/lowest series values (line/stock) |
+| `upDownBars` | bool | Show gain/loss bars between first and last series (line/stock) |
+| `serLines`/`seriesLines` | bool | Show series connector lines (stacked bar/pie-of-pie) |
 | `dataTable` | bool | Show data table below chart |
 | `roundedCorners` | bool | Rounded corners on chart area |
 | `preset`/`theme` | preset name | Chart style preset |

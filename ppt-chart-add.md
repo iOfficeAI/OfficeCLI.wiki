@@ -35,6 +35,12 @@ Add charts to a slide with data, series, and styling.
 | `lineWidth` | - | Line width in pt |
 | `lineDash`/`dash` | - | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot`, `longdashdotdot` |
 | `marker`/`markers` | - | `"style:size:color"` e.g. `"circle:8:FF0000"`. Styles: `circle`, `diamond`, `square`, `triangle`, `star`, `x`, `plus`, `dash`, `dot`, `none` |
+| `smooth` | `false` | Smooth line curves (line/scatter only) |
+| `showMarker`/`showMarkers` | - | Toggle markers on line charts |
+| `dropLines` | `false` | Show vertical drop lines from data points to X axis (line charts) |
+| `hiLowLines` | `false` | Show high-low lines (line/stock) |
+| `upDownBars` | `false` | Show gain/loss bars between first and last series (line/stock) |
+| `dataTable` | `false` | Show data table below chart |
 | `style`/`styleId` | - | Chart style (1-48, or `none`) |
 | `transparency` | - | Series transparency (0-100%) |
 | `opacity`/`alpha` | - | Series opacity (0-100%) |

@@ -55,6 +55,9 @@ Modify chart properties including title, legend, data labels, and position.
 | `colorRule`/`conditionalColor` | rule expression | Conditional coloring |
 | `smooth` | bool | Smooth line curves (line/scatter) |
 | `showMarker`/`showMarkers` | bool | Toggle markers |
+| `dropLines` | bool | Show vertical drop lines (line charts) |
+| `hiLowLines` | bool | Show high-low lines (line/stock) |
+| `upDownBars` | bool | Show gain/loss bars (line/stock) |
 | `dataTable` | bool | Show data table below chart |
 | `roundedCorners` | bool | Rounded corners |
 | `preset`/`theme` | preset name | Chart style preset |

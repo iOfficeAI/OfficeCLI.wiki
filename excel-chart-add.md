@@ -61,6 +61,10 @@ Add an embedded chart for data visualization.
 | `totalColor` | | Waterfall total color (hex) |
 | `smooth` | `false` | Smooth line curves (line/scatter only) |
 | `showMarker`/`showMarkers` | | Toggle markers on line charts |
+| `dropLines` | `false` | Show vertical drop lines from data points to X axis (line charts) |
+| `hiLowLines` | `false` | Show high-low lines connecting highest/lowest series values (line/stock) |
+| `upDownBars` | `false` | Show gain/loss bars between first and last series (line/stock) |
+| `serLines`/`seriesLines` | `false` | Show series connector lines (stacked bar/pie-of-pie) |
 | `dataTable` | `false` | Show data table below chart |
 | `roundedCorners` | `false` | Rounded corners on chart area |
 | `preset`/`theme` | | Chart style preset |
