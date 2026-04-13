@@ -96,7 +96,7 @@ officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop "shd=gradient;FF0000;0
 officecli set report.docx /body/tbl[1]/tr[1]/tc[1] --prop "border.tl2br=single;4;000000;0"
 
 # Add image inside a table cell
-officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop path=photo.jpg
+officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type image --prop src=photo.jpg
 ```
 
 ---

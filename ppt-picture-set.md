@@ -31,7 +31,7 @@ officecli set slides.pptx /slide[1]/picture[1] --prop alt="Updated alt text" --p
 officecli set slides.pptx /slide[1]/picture[1] --prop cropLeft=10 --prop cropRight=10
 
 # Replace image source
-officecli set slides.pptx /slide[1]/picture[1] --prop path=/tmp/updated-photo.png
+officecli set slides.pptx /slide[1]/picture[1] --prop src=/tmp/updated-photo.png
 
 # Reposition
 officecli set slides.pptx /slide[1]/picture[1] --prop x=5cm --prop y=3cm --prop width=15cm --prop height=10cm

@@ -79,7 +79,7 @@ After creating a header or footer, you can add paragraphs, pictures, and other e
 officecli add report.docx /header[1] --type paragraph --prop text="Additional line" --prop alignment=right
 
 # Add a picture to a footer
-officecli add report.docx /footer[1] --type picture --prop path=logo.png --prop width=2cm
+officecli add report.docx /footer[1] --type picture --prop src=logo.png --prop width=2cm
 ```
 
 ## Document settings related to headers/footers

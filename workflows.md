@@ -61,7 +61,7 @@ officecli set report.docx /body/tbl[1] --prop alignment=center --prop width=100%
 
 # Add an image (e.g., a chart screenshot)
 officecli add report.docx /body --type picture \
-  --prop path=sales-chart.png --prop width=5in --prop height=3in --prop alt="Q4 Sales Chart"
+  --prop src=sales-chart.png --prop width=5in --prop height=3in --prop alt="Q4 Sales Chart"
 
 # Add a CONFIDENTIAL watermark
 officecli add report.docx / --type watermark --prop text=CONFIDENTIAL --prop color=FF0000 --prop opacity=0.2
@@ -258,7 +258,7 @@ officecli add deck.pptx /slide[4] --type shape \
   --prop x=1cm --prop y=0.5cm --prop width=22cm --prop height=2cm \
   --prop font=Arial --prop size=28 --prop bold=true --prop color=1A1A2E --prop fill=none
 officecli add deck.pptx /slide[4] --type picture \
-  --prop path=team-photo.jpg --prop x=4cm --prop y=3.5cm --prop width=16cm --prop height=10cm \
+  --prop src=team-photo.jpg --prop x=4cm --prop y=3.5cm --prop width=16cm --prop height=10cm \
   --prop alt="Team photo from the annual offsite"
 
 # Add animations to shapes on slide 1

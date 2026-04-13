@@ -37,16 +37,16 @@ Insert a 3D model (.glb file) into a slide.
 
 ```bash
 # Insert 3D model centered on slide
-officecli add slides.pptx /slide[1] --type 3dmodel --prop path=model.glb
+officecli add slides.pptx /slide[1] --type 3dmodel --prop src=model.glb
 
 # Insert with position and size
-officecli add slides.pptx /slide[1] --type 3dmodel --prop path=model.glb --prop x=2cm --prop y=1cm --prop width=12cm --prop height=12cm
+officecli add slides.pptx /slide[1] --type 3dmodel --prop src=model.glb --prop x=2cm --prop y=1cm --prop width=12cm --prop height=12cm
 
 # Insert with initial rotation
-officecli add slides.pptx /slide[1] --type 3dmodel --prop path=model.glb --prop rotx=30 --prop roty=45
+officecli add slides.pptx /slide[1] --type 3dmodel --prop src=model.glb --prop rotx=30 --prop roty=45
 
 # Insert with name (for morph animation)
-officecli add slides.pptx /slide[1] --type 3dmodel --prop path=model.glb --prop name="MyModel" --prop x=5cm --prop y=3cm
+officecli add slides.pptx /slide[1] --type 3dmodel --prop src=model.glb --prop name="MyModel" --prop x=5cm --prop y=3cm
 ```
 
 ---

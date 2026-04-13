@@ -51,7 +51,7 @@ officecli set report.docx /body/p[1]/r[1] --prop font=Arial --prop size=14 --pro
 officecli set report.docx /body/p[1]/r[1] --prop link=https://example.com
 
 # Replace an embedded image
-officecli set report.docx /body/p[3]/r[1] --prop path=new-logo.png
+officecli set report.docx /body/p[3]/r[1] --prop src=new-logo.png
 
 # Add text outline
 officecli set report.docx /body/p[1]/r[1] --prop textOutline="0.5pt;FF0000"

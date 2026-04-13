@@ -22,16 +22,16 @@ Embed video and audio media on a slide.
 
 ```bash
 # Add a video with autoplay
-officecli add slides.pptx /slide[1] --type video --prop path=demo.mp4 --prop x=3cm --prop y=3cm --prop width=18cm --prop height=10cm --prop autoplay=true
+officecli add slides.pptx /slide[1] --type video --prop src=demo.mp4 --prop x=3cm --prop y=3cm --prop width=18cm --prop height=10cm --prop autoplay=true
 
 # Add a video with poster
-officecli add slides.pptx /slide[1] --type video --prop path=/tmp/clip.mp4 --prop poster=/tmp/thumb.png --prop name="Demo"
+officecli add slides.pptx /slide[1] --type video --prop src=/tmp/clip.mp4 --prop poster=/tmp/thumb.png --prop name="Demo"
 
 # Add background audio
-officecli add slides.pptx /slide[1] --type audio --prop path=bgm.mp3 --prop volume=50
+officecli add slides.pptx /slide[1] --type audio --prop src=bgm.mp3 --prop volume=50
 
 # Add trimmed audio
-officecli add slides.pptx /slide[1] --type audio --prop path=/tmp/music.mp3 --prop trimStart=1000 --prop trimEnd=30000 --prop autoplay=true
+officecli add slides.pptx /slide[1] --type audio --prop src=/tmp/music.mp3 --prop trimStart=1000 --prop trimEnd=30000 --prop autoplay=true
 ```
 
 ---
