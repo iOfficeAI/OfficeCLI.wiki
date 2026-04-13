@@ -55,6 +55,10 @@ Modify chart title, legend, and other properties.
 | `colorRule`/`conditionalColor` | - | Conditional coloring rule |
 | `smooth` | - | Smooth line curves (line/scatter) |
 | `showMarker`/`showMarkers` | - | Toggle markers on line charts |
+| `dropLines` | - | Show vertical drop lines (line charts) |
+| `hiLowLines` | - | Show high-low lines (line/stock) |
+| `upDownBars` | - | Show gain/loss bars (line/stock) |
+| `serLines`/`seriesLines` | - | Show series connector lines |
 | `dataTable` | - | Show data table below chart |
 | `roundedCorners` | - | Rounded corners on chart area |
 | `preset`/`theme` | - | Chart style preset |
