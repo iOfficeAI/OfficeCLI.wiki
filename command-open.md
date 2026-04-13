@@ -17,7 +17,7 @@ Starts a background resident process that keeps the document loaded in memory. A
 
 If a resident process is already running for the file, the command sends a `__set-idle-timeout__` RPC to upgrade the child's idle timeout to the interactive default (12 min), ensuring long-session contracts are honored even for residents auto-started by `create`.
 
-**Auto-start on `create`:** `officecli create` now forks a resident process immediately after writing the blank file (60-second idle timeout). Any follow-up add/set/query routes through the in-memory handler automatically — no need to call `open` first for the typical create → edit → close workflow.
+**Auto-start on any first command:** Every command (not just `create`) now auto-starts a resident process on first access if none is running (60-second idle timeout). This eliminates file-lock conflicts when multiple commands run in quick succession without an explicit `open`. Opt out with `OFFICECLI_NO_AUTO_RESIDENT=1` (e.g. sandbox environments where named pipes may be unreliable).
 
 ### close
 
@@ -88,4 +88,4 @@ officecli close data.xlsx
 - [batch](command-batch) - Alternative for multi-command workflows
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

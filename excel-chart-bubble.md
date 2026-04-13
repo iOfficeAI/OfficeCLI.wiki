@@ -322,4 +322,4 @@ officecli view data.xlsx html > preview.html
 - [Chart get](excel-chart-get) - Read back chart properties
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

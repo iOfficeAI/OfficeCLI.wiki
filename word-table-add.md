@@ -77,4 +77,4 @@ officecli add report.docx /body/tbl[1]/tr[1]/tc[1] --type paragraph --prop text=
 ```
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

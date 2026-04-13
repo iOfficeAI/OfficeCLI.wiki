@@ -71,15 +71,20 @@ officecli unwatch slides.pptx
 
 The watch preview supports interactive element selection for collaborative workflows with AI agents:
 
-**Click selection:**
-- Click any element to select it
+**Click selection (PPT / Word):**
+- Click any element to select it (blue outline)
 - Shift/Ctrl/Cmd+click to toggle element in/out of selection
 
-**Rubber-band selection:**
+**Rubber-band selection (PPT / Word):**
 - Drag from empty space to draw a selection box
 - Any element intersecting the box is selected
-- Shift+drag adds to current selection
-- Esc cancels mid-drag
+- Shift+drag adds to current selection; Esc cancels mid-drag
+
+**Excel cell range selection:**
+- Click a cell to select it (native green highlight + crosshair row/col headers)
+- Click+drag across cells to select a rectangular range (fill handle shown at bottom-right)
+- Shift+click extends the selection from the last anchor cell
+- Ctrl/Cmd+click toggles individual cells in/out of the selection
 
 **CLI integration:**
 
@@ -94,7 +99,29 @@ officecli set slides.pptx selected --prop bold=true --prop color=FF0000
 officecli mark slides.pptx selected --prop color=yellow --prop note="Review"
 ```
 
-Supports PowerPoint (shapes, pictures, tables, charts, connectors, groups) and Word (top-level paragraphs, tables). Excel watch uses a native-style green selection highlight (#217346 border + fill handle) with crosshair row/column header highlighting when cells are clicked.
+Supports PowerPoint (shapes, pictures, tables, charts, connectors, groups), Word (top-level paragraphs, tables), and Excel (individual cells and rectangular cell ranges).
+
+## Excel Inline Cell Editing
+
+Double-click any Excel cell in the watch preview to edit its value inline:
+
+- The inline editor shows the cell's **formula** if one exists (e.g. `=SUM(A1:A10)`), otherwise the displayed text
+- Press **Enter** or **Tab** to commit, **Esc** to cancel
+- The editor auto-widens to fit long formula content
+- On commit, the watch server spawns `officecli set` in the background and triggers an SSE refresh — the file is updated exactly as if you had run the CLI command manually
+
+```bash
+# Equivalent to double-clicking cell B2 and typing a new value
+officecli set data.xlsx /Sheet1/B2 --prop value="=SUM(A1:A10)"
+```
+
+## Excel Chart Drag-to-Reposition
+
+Charts in the Excel watch preview are rendered as absolute-positioned overlays (not inside the spreadsheet table). You can drag any chart to reposition it:
+
+- Drag the chart to move it; a placeholder box shows the target position while dragging
+- On drop, the watch server writes the new position via `officecli set`
+- The position persists across subsequent SSE refreshes
 
 ## Marks (Review Annotations)
 
@@ -111,7 +138,7 @@ officecli unmark report.docx --path /p[3]
 - Available for `.pptx`, `.docx`, and `.xlsx` files.
 - **PowerPoint:** Slide navigation UI, connector arrowheads, custom geometry, 3D effects, gradients, 3D models (Three.js), zoom objects. Equations via KaTeX.
 - **Word:** Full formatting with style inheritance, tables (floating, conditional formatting, theme borders), images (anchored, crop), drop caps, multi-column sections, footnotes/endnotes (numbering format), TOC, charts (SVG), equations (KaTeX), run borders/shading, CJK support, headers/footers, page layout from OOXML.
-- **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG), sheet tabs, RTL/i18n support, formula evaluation. Row-level incremental diff — only changed rows are sent via SSE, with fallback to full refresh for structural changes. Excel-native green selection highlight with cell crosshair and fill handle. Initial HTML render now uses the resident handler to avoid file lock contention.
+- **Excel:** Cell formatting, merged cells, frozen panes, hidden rows/cols, embedded charts (SVG, absolute-positioned overlays), sheet tabs, RTL/i18n support, formula evaluation. Row-level incremental diff with fallback to full refresh on structural change or chart reposition. Native green cell selection with range highlight and fill handle. Double-click inline cell editing. Drag-to-reposition charts.
 
 ## See Also
 
@@ -123,4 +150,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

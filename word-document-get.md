@@ -43,4 +43,4 @@ officecli get report.docx /
 ```
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

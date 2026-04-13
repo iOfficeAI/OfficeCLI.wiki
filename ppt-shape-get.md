@@ -137,4 +137,4 @@ officecli get slides.pptx /slide[1]/placeholder[0]
 ```
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

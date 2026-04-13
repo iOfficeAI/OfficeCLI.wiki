@@ -94,4 +94,4 @@ officecli set data.xlsx /Sheet1/pivottable[1] --prop style=PivotStyleMedium9
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

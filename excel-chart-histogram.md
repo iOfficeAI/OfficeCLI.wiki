@@ -318,4 +318,4 @@ officecli view charts-histogram.xlsx html > preview.html
   Runnable py/md/xlsx triad: 6 sheets × 29 histograms covering every knob on this page
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*

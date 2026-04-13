@@ -25,4 +25,4 @@ officecli remove data.xlsx /Sheet1/validation[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.44*
+*Based on OfficeCLI v1.0.45*
