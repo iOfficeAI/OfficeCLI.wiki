@@ -59,9 +59,12 @@ Notes:
 
 ## Sheet Prefix
 
-Filter by sheet using `!` separator: `Sheet1!cell[value="100"]`
+Filter by sheet using `!` or `/` separator:
 
-> **Note:** Do not use `/` as the sheet separator — this is not a DOM path. `Sheet1/cell` will be rejected with a helpful error suggesting `Sheet1!cell`. Use `!` to prefix by sheet, `/` is reserved for DOM paths in `get`/`set`/`add`.
+- Excel style: `Sheet1!cell[value="100"]`
+- DOM path style: `/Sheet1/cell[value="100"]`
+
+Both forms are equivalent. Use whichever feels natural.
 
 ## Examples
 
