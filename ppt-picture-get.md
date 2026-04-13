@@ -34,4 +34,4 @@ officecli get slides.pptx /slide[1]/picture[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

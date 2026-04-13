@@ -498,4 +498,4 @@ officecli view charts-line.xlsx html > preview.html
   Runnable py/md/xlsx triad: 7 sheets x 28 line charts covering every knob on this page
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

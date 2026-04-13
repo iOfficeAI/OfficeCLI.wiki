@@ -355,4 +355,4 @@ officecli add slides.pptx /slide[1] --type shape \
 ```
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

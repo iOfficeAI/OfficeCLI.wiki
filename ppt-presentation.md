@@ -16,4 +16,4 @@ officecli get slides.pptx / --depth 2
 ```
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

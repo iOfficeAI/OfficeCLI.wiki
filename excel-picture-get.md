@@ -28,4 +28,4 @@ officecli get data.xlsx /Sheet1/picture[1] --json
 - [Picture set](excel-picture-set) - Modify pictures
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

@@ -214,4 +214,4 @@ officecli view data.xlsx html > preview.html
 - [pie](excel-chart-pie) - Filled variant (shared properties)
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

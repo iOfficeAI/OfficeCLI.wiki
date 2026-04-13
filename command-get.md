@@ -33,25 +33,17 @@ The `get` command returns a DocumentNode tree. The output varies depending on wh
 
 ### Text Output (default)
 
-Each node is printed with its path, type, text preview (truncated to 60 characters), style name, and child count. Attributes are listed as indented key-value pairs, and children are displayed recursively.
+Each node is printed as a **single-line, grep-friendly record**: path, type, quoted text, and all attributes as `key=value` pairs. Children are printed as separate lines (one per node, recursively). This format is designed for piping to `grep`, `awk`, or `jq -R`.
 
 ```
-{path} ({Type}) "text content truncated to 60 chars" [StyleName] ({N} children)
-  key: value
-  key: value
-  {child.path} ({child.Type}) "text"
-    key: value
+{path} ({type}) "text" children=N style=X key=val key=val ...
 ```
 
 Example:
 
 ```
-/body/p[1] (Paragraph) "Introduction to the document which may be..." [Heading1] (3 children)
-  alignment: center
-  font: Arial
-  /body/p[1]/r[1] (Run) "Introduction"
-    bold: true
-    size: 14
+/body/p[1] (Paragraph) "Introduction to the document which may be..." children=3 style=Heading1 alignment=center font=Arial
+/body/p[1]/r[1] (Run) "Introduction" bold=true size=14
 ```
 
 ### JSON Output (`--json`)
@@ -149,4 +141,4 @@ Returns an empty array if nothing is selected, or an error if no watch process i
 - [set](command-set) - Modify element properties
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

@@ -46,4 +46,4 @@ officecli remove report.docx /body/sdt[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

@@ -18,4 +18,4 @@ officecli get report.docx /section[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

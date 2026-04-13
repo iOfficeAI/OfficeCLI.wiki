@@ -172,4 +172,4 @@ where `N` is the 1-based index among all sparkline groups in the sheet.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*

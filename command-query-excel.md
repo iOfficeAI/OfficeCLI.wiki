@@ -59,7 +59,9 @@ Notes:
 
 ## Sheet Prefix
 
-Filter by sheet: `Sheet1!cell[value="100"]`
+Filter by sheet using `!` separator: `Sheet1!cell[value="100"]`
+
+> **Note:** Do not use `/` as the sheet separator — this is not a DOM path. `Sheet1/cell` will be rejected with a helpful error suggesting `Sheet1!cell`. Use `!` to prefix by sheet, `/` is reserved for DOM paths in `get`/`set`/`add`.
 
 ## Examples
 
@@ -122,4 +124,4 @@ officecli query data.xlsx "cell[formula]"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.43*
+*Based on OfficeCLI v1.0.44*
