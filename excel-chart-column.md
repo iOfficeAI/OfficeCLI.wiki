@@ -1,28 +1,23 @@
-# Excel: Chart - column / bar
+# Excel: Chart - column
 
-A dedicated page for `column` and `bar` chart types. Both are rendered
-by the same OOXML element (`c:barChart` / `c:bar3DChart`) with
-`c:barDir` controlling the orientation. Column = vertical bars, bar =
-horizontal bars.
+A dedicated page for the `column` chart type. Column charts display data
+as vertical bars, ideal for comparing values across categories.
 
 **Path:** `/{SheetName}/chart[N]`
 
-See also: [Chart - add](excel-chart-add), [Chart - set](excel-chart-set).
+See also: [Chart - add](excel-chart-add), [Chart - set](excel-chart-set),
+[bar](excel-chart-bar) for the horizontal variant.
 
 ## Chart type variants
 
-| Type string | Direction | Grouping | 3D |
-|-------------|-----------|----------|-----|
-| `column` | Vertical | Clustered | No |
-| `columnStacked` | Vertical | Stacked | No |
-| `columnPercentStacked` | Vertical | PercentStacked | No |
-| `column3d` | Vertical | Clustered | Yes |
-| `bar` | Horizontal | Clustered | No |
-| `barStacked` | Horizontal | Stacked | No |
-| `barPercentStacked` | Horizontal | PercentStacked | No |
-| `bar3d` | Horizontal | Clustered | Yes |
+| Type string | Grouping | 3D |
+|-------------|----------|-----|
+| `column` | Clustered | No |
+| `columnStacked` | Stacked | No |
+| `columnPercentStacked` | PercentStacked | No |
+| `column3d` | Clustered | Yes |
 
-## Column/bar-specific properties
+## Column-specific properties
 
 ### Gap width
 
@@ -85,13 +80,6 @@ officecli add data.xlsx /Sheet1 --type chart \
   --prop data="East:120,180,210,250;West:90,140,160,200" \
   --prop categories="Q1,Q2,Q3,Q4"
 
-# Horizontal bar chart
-officecli add data.xlsx /Sheet1 --type chart \
-  --prop chartType=bar \
-  --prop title="Department Budget" \
-  --prop data="Budget:50,80,120,60" \
-  --prop categories="Engineering,Sales,Marketing,Support"
-
 # Stacked column with reference line
 officecli add data.xlsx /Sheet1 --type chart \
   --prop chartType=columnStacked \
@@ -106,19 +94,17 @@ officecli add data.xlsx /Sheet1 --type chart \
 | Feature | Preview | Notes |
 |---------|---------|-------|
 | Vertical columns | Yes | |
-| Horizontal bars | Yes | |
 | Stacked / percent stacked | Yes | |
 | Gap width | Yes | |
 | Data labels | Yes | Positioned at bar center |
-| Reference lines | Yes | Horizontal (column) or vertical (bar) |
-| 3D bars | Yes | Isometric projection |
+| Reference lines | Yes | Horizontal overlays |
+| 3D columns | Yes | Isometric projection |
 | Custom axis scale | Yes | |
 
 ## See Also
 
 - [Chart](excel-chart) - Overview
-- [Chart add](excel-chart-add) - Add a chart
-- [Chart set](excel-chart-set) - Modify chart properties
+- [bar](excel-chart-bar) - Horizontal variant
 
 ---
 *Based on OfficeCLI v1.0.43*

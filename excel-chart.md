@@ -20,13 +20,16 @@ funnel / treemap / sunburst / boxWhisker). The shared vocabulary lives in
 [add](excel-chart-add) and [set](excel-chart-set), but each type also has
 type-specific knobs that deserve their own page.
 
-- [column / bar](excel-chart-column) — gap width, overlap, bar shape,
+- [column](excel-chart-column) — gap width, overlap, bar shape,
   invert-if-negative, stacked/percent/3D variants
+- [bar](excel-chart-bar) — horizontal variant of column, same properties
 - [line](excel-chart-line) — smooth curves, dash patterns, markers (10
   shapes), drop lines, high-low lines, up-down bars, data tables,
   reference lines, log scale, reversed axis, dual axis, 3D variant
-- [pie / doughnut](excel-chart-pie) — hole size, explosion, first slice
-  angle, per-slice colors, percentage labels
+- [pie](excel-chart-pie) — explosion, first slice angle, per-slice
+  colors, percentage labels, 3D variant
+- [doughnut](excel-chart-doughnut) — ring chart with hole size,
+  explosion, per-slice colors
 - [area](excel-chart-area) — filled regions, stacked/percent/3D variants,
   gradient fill, transparency
 - [scatter](excel-chart-scatter) — XY numeric axes, 5 scatter styles
