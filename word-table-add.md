@@ -14,6 +14,7 @@ Add tables, rows, and cells to the document.
 |----------|---------|-------------|
 | `rows` | `1` | Number of rows |
 | `cols` | `1` | Number of columns |
+| `data` | - | Table data: inline (`H1,H2;R1C1,R1C2`) or CSV source (local path, HTTP URL, or `data:` URI) |
 | `colWidths` | auto | Comma-separated widths (twips) |
 | `alignment` | - | `left`, `center`, `right` |
 | `width` | - | Width (twips or percentage, e.g. `100%`) |
@@ -32,6 +33,15 @@ officecli add report.docx /body --type table --prop rows=3 --prop cols=4
 
 # Add styled table
 officecli add report.docx /body --type table --prop rows=5 --prop cols=3 --prop style=TableGrid --prop alignment=center
+
+# Add table from inline data (semicolons separate rows, commas separate cells)
+officecli add report.docx /body --type table --prop "data=Name,Score;Alice,95;Bob,88"
+
+# Add table from CSV file
+officecli add report.docx /body --type table --prop data=/tmp/scores.csv
+
+# Add table from CSV URL
+officecli add report.docx /body --type table --prop data=https://example.com/data.csv
 ```
 
 ---

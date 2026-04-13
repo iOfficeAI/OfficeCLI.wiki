@@ -57,6 +57,18 @@ officecli add slides.pptx / --type slide --index 1
 officecli add slides.pptx /slide[1] --type shape --prop text="Hello" --prop left=100 --prop top=100
 ```
 
+## Input Sources
+
+Properties that accept file input (`src`, `path`, `data`, `poster`, etc.) support three source formats:
+
+| Format | Example |
+|--------|---------|
+| Local file path | `--prop src=/tmp/photo.png` |
+| HTTP(S) URL | `--prop src=https://example.com/video.mp4` |
+| Data URI (base64) | `--prop "src=data:image/png;base64,iVBOR..."` |
+
+This applies to images, media (video/audio), 3D models, CSV table data, and any other file-based property.
+
 ## Format-Specific References
 
 - [Word add](command-add-word) - All addable elements in `.docx`

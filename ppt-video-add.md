@@ -8,7 +8,7 @@ Embed video and audio media on a slide.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `path` | **(required)** | Media file path |
+| `path` | **(required)** | Media source: local file path, `https://...` HTTP URL, or `data:` URI |
 | `name` | `video` / `audio` | Element name |
 | `poster` | 1x1 PNG | Poster/thumbnail image |
 | `volume` | `80` | Playback volume (0-100) |
@@ -32,6 +32,9 @@ officecli add slides.pptx /slide[1] --type audio --prop src=bgm.mp3 --prop volum
 
 # Add trimmed audio
 officecli add slides.pptx /slide[1] --type audio --prop src=/tmp/music.mp3 --prop trimStart=1000 --prop trimEnd=30000 --prop autoplay=true
+
+# Add video from HTTP URL
+officecli add slides.pptx /slide[1] --type video --prop src=https://example.com/demo.mp4 --prop width=18cm --prop height=10cm
 ```
 
 ---
