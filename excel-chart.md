@@ -41,6 +41,14 @@ type-specific knobs that deserve their own page.
   combo split, per-series type assignment, dual axis
 - [waterfall](excel-chart-waterfall) — bridge chart with
   increase/decrease/total colors, floating bar effect
+- [funnel](excel-chart-funnel) — cx extended chart, progressive narrowing
+  bars for pipeline/conversion stages
+- [treemap](excel-chart-treemap) — cx extended chart, nested rectangles
+  with proportional areas (`parentLabelLayout`)
+- [sunburst](excel-chart-sunburst) — cx extended chart, concentric ring
+  segments for hierarchical data
+- [boxWhisker](excel-chart-boxwhisker) — cx extended chart, statistical
+  box plot with quartiles, whiskers, outliers (`quartileMethod`)
 - [histogram](excel-chart-histogram) — cx extended chart with binning
   (`binCount` / `binSize` / `underflowBin` / `overflowBin` /
   `intervalClosed`) plus the full cx styling vocabulary

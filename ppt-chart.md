@@ -39,6 +39,11 @@ chart-type pages apply identically to PowerPoint charts.
   combo split, per-series type assignment, dual axis
 - [waterfall](excel-chart-waterfall) — bridge chart with
   increase/decrease/total colors, floating bar effect
+- [funnel](excel-chart-funnel) — cx extended chart, pipeline stages
+- [treemap](excel-chart-treemap) — cx extended chart, nested rectangles
+- [sunburst](excel-chart-sunburst) — cx extended chart, concentric rings
+- [boxWhisker](excel-chart-boxwhisker) — cx extended chart, statistical
+  box plot
 - [histogram](excel-chart-histogram) — cx extended chart with binning
 
 The only PowerPoint-specific difference is the outer container: charts
