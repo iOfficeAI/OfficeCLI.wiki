@@ -20,16 +20,30 @@ funnel / treemap / sunburst / boxWhisker). The shared vocabulary lives in
 [add](excel-chart-add) and [set](excel-chart-set), but each type also has
 type-specific knobs that deserve their own page.
 
+- [column / bar](excel-chart-column) — gap width, overlap, bar shape,
+  invert-if-negative, stacked/percent/3D variants
+- [line](excel-chart-line) — smooth curves, dash patterns, markers (10
+  shapes), drop lines, high-low lines, up-down bars, data tables,
+  reference lines, log scale, reversed axis, dual axis, 3D variant
+- [pie / doughnut](excel-chart-pie) — hole size, explosion, first slice
+  angle, per-slice colors, percentage labels
+- [area](excel-chart-area) — filled regions, stacked/percent/3D variants,
+  gradient fill, transparency
+- [scatter](excel-chart-scatter) — XY numeric axes, 5 scatter styles
+  (marker, line, lineMarker, smooth, smoothMarker)
+- [bubble](excel-chart-bubble) — bubble scale, size-represents
+  (width/area), negative bubbles, XY + size data
+- [radar](excel-chart-radar) — polar grid, 3 radar styles (standard,
+  filled, marker)
+- [stock](excel-chart-stock) — OHLC candlestick, high-low wicks,
+  up/down bars, 3 or 4 series order
+- [combo](excel-chart-combo) — multi-type overlay (column + line),
+  combo split, per-series type assignment, dual axis
+- [waterfall](excel-chart-waterfall) — bridge chart with
+  increase/decrease/total colors, floating bar effect
 - [histogram](excel-chart-histogram) — cx extended chart with binning
   (`binCount` / `binSize` / `underflowBin` / `overflowBin` /
-  `intervalClosed`) plus the full cx styling vocabulary (plot / chart area
-  fills and borders, axis scaling, gridline / axis line colors, data
-  labels, axis-title typography, shadows, legend font).
-
-More type-specific pages coming; until then use the generic
-[add](excel-chart-add) and [set](excel-chart-set) pages plus the
-[examples/excel/](https://github.com/quantumworm/office-cli/tree/main/examples/excel)
-runnable demos.
+  `intervalClosed`) plus the full cx styling vocabulary
 
 ## get
 
