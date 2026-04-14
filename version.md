@@ -4,9 +4,9 @@ This wiki was generated based on OfficeCLI source code.
 
 ## Current Version
 
-- **Version:** v1.0.45
-- **Commit:** f9c80c4
-- **Date:** 2026-04-13
+- **Version:** v1.0.46
+- **Commit:** 616e4d3
+- **Date:** 2026-04-14
 
 ## Source File → Wiki Page Mapping
 
