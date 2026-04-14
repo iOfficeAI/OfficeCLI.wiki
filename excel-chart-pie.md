@@ -282,4 +282,4 @@ officecli view charts-pie.xlsx html > preview.html
 - [doughnut](excel-chart-doughnut) - Ring variant with center hole
 
 ---
-*Based on OfficeCLI v1.0.45*
+*Based on OfficeCLI v1.0.46*

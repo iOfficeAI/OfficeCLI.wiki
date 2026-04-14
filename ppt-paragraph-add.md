@@ -41,4 +41,4 @@ officecli add slides.pptx /slide[1]/shape[1] --type paragraph --prop text="Space
 ```
 
 ---
-*Based on OfficeCLI v1.0.45*
+*Based on OfficeCLI v1.0.46*

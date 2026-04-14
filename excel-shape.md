@@ -65,4 +65,4 @@ officecli remove data.xlsx /Sheet1/shape[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.45*
+*Based on OfficeCLI v1.0.46*

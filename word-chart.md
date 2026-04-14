@@ -59,4 +59,4 @@ officecli remove report.docx /chart[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.45*
+*Based on OfficeCLI v1.0.46*
