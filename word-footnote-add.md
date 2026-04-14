@@ -18,4 +18,4 @@ officecli add report.docx /body/p[5] --type endnote --prop text="See appendix fo
 ```
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

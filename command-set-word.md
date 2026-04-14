@@ -55,4 +55,4 @@ officecli set doc.docx '/body/p[1]' --prop find=TODO --prop replace=DONE --prop 
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

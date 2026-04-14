@@ -1,7 +1,7 @@
 {
-  "version": "1.0.46",
-  "commit": "616e4d3",
-  "date": "2026-04-13",
+  "version": "1.0.47",
+  "commit": "17b26be",
+  "date": "2026-04-15",
   "mapping": {
     "src/officecli/Program.cs": ["command-*.md", "Home.md"],
     "src/officecli/BlankDocCreator.cs": ["command-create.md"],

@@ -26,4 +26,4 @@ officecli get data.xlsx /Sheet1/comment[1] --json
 - [Comment set](excel-comment-set) - Modify comments
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

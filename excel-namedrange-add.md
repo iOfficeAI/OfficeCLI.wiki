@@ -22,4 +22,4 @@ officecli add data.xlsx / --type namedrange --prop name="LocalName" --prop ref="
 ```
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

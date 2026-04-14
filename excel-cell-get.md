@@ -8,7 +8,7 @@ Get cell values, formatting, and row/column properties.
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
-| `value` | any | The cell's display value |
+| `value` | any | The cell's display value. Date/percent cells are formatted via the cell's number format — e.g. `"2024-01-15"` (not `45306`), `"42.50%"` (not `0.425`). |
 | `type` | string | `Number`, `String`, `SharedString`, `Boolean`, `Error` |
 | `formula` | string | Formula expression (e.g., `=SUM(A1:A10)`) |
 | `empty` | boolean | Whether the cell is empty |
@@ -134,4 +134,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

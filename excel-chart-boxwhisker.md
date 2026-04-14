@@ -65,6 +65,21 @@ These are set at creation and not currently user-configurable:
 | `nonoutliers` | `false` | Show non-outlier data points |
 | `outliers` | `true` | Show outlier data points beyond 1.5x IQR |
 
+## Multi-group series
+
+Each `seriesN` creates its own `cx:series` block, so multi-group box plots
+render as separate boxes with distinct X-axis labels and per-group colors
+(via `colors=`). The series name is used as the X-axis category label.
+
+```bash
+officecli add data.xlsx /Sheet1 --type chart \
+  --prop chartType=boxWhisker \
+  --prop series1="Team A:45,52,58,61,63,65,67,68,70" \
+  --prop series2="Team B:50,55,60,63,67,71,75,80,88" \
+  --prop series3="Team C:40,48,52,58,62,66,70,74,82" \
+  --prop colors="4472C4,ED7D31,70AD47"
+```
+
 ## Layout knobs
 
 | Property | Default | Notes |
@@ -240,10 +255,7 @@ officecli add data.xlsx /Sheet1 --type chart \
 
 | Feature | Preview | Notes |
 |---------|---------|-------|
-| Box-whisker rendering | No | Falls back to histogram-like display |
-
-**Note:** The HTML preview does not have a dedicated box-whisker
-renderer. Use Excel for visual QA of boxWhisker charts.
+| Box-whisker rendering | Yes | Q1/Q3 box, median line, whiskers extend to last non-outlier within 1.5×IQR, outliers as open circles, mean as × marker; Y scale auto-padded 5% so edge outliers are not clipped |
 
 ## Known quirks and limitations
 
@@ -257,9 +269,6 @@ renderer. Use Excel for visual QA of boxWhisker charts.
 - **Built-in visibilities are not user-configurable.** `meanLine`,
   `meanMarker`, `nonoutliers`, and `outliers` are set at creation time.
   Future versions may expose these as `Set` properties.
-- **No dedicated HTML preview.** Box-whisker charts fall back to a
-  simplified histogram-like display in the HTML preview. Use Excel for
-  visual QA.
 - **Preview font fallback.** The HTML preview does not reproduce custom
   axis-label font families — tick labels fall back to the preview's
   default sans font.
@@ -288,4 +297,4 @@ officecli view data.xlsx html > preview.html
 - [treemap](excel-chart-treemap) — Hierarchical area
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*

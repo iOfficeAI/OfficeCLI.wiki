@@ -53,4 +53,4 @@ officecli add slides.pptx /slide[1] --type 3dmodel --prop src=https://example.co
 ```
 
 ---
-*Based on OfficeCLI v1.0.46*
+*Based on OfficeCLI v1.0.47*
