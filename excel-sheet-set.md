@@ -1,0 +1,86 @@
+# Excel: Sheet - set
+
+Modify worksheet-level properties: freeze panes, zoom, tab color, protection, page setup, and bulk operations like sort and merge.
+
+**Path:** `/{SheetName}`
+
+## Properties
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `name` | string | Rename the sheet |
+| `freeze` | cell ref (e.g. `A2`, `B2`) or `none` | Freeze panes anchor. `A2` freezes row 1; `B2` freezes row 1 + column A |
+| `zoom` | 10-400 | Zoom scale percentage (default 100) |
+| `tabColor` | hex RGB (e.g. `4472C4`) or `none` | Sheet tab color |
+| `protect` | true / false | Protect the sheet (prevents editing locked cells) |
+| `password` | string | Protection password (use with `protect=true`) |
+| `orientation` | `portrait` / `landscape` | Page orientation |
+| `paperSize` | number | Paper size (1 = Letter, 9 = A4) |
+| `printArea` | range (e.g. `A1:F20`) | Print area |
+| `fitToPage` | true / false | Fit content to page when printing |
+| `header` | string | Print header text |
+| `footer` | string | Print footer text |
+
+## Sort
+
+Reorder rows in the used range (or the currently set autofilter range) by one or more columns.
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `sort` | `COL DIR[, COL DIR ...]` | Sort spec. `COL` is a column header name or letter; `DIR` is `asc` or `desc` (defaults to `asc`). Multi-key sorts are comma-separated. |
+| `sortHeader` | true / false | Treat the first row of the sort range as a header (excluded from the reorder) |
+
+Limitations: ranges that contain merged cells or shared formulas are rejected.
+
+## AutoFilter (via `/{Sheet}/autofilter`)
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `range` | range (e.g. `A1:F100`) | Set or update the autofilter range |
+
+To remove the autofilter, `set /{Sheet}/autofilter --prop range=none`.
+
+## Merge (via range path `/{Sheet}/A1:D1`)
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `merge` | true / false | `true` merges the range; `false` unmerges |
+
+## Examples
+
+```bash
+# Freeze the top row
+officecli set data.xlsx /Sheet1 --prop freeze=A2
+
+# Zoom and tab color
+officecli set data.xlsx /Sheet1 --prop zoom=125 --prop tabColor=4472C4
+
+# Protect the sheet with a password
+officecli set data.xlsx /Sheet1 --prop protect=true --prop password="s3cret"
+
+# Sort by Salary descending (keeping header row 1 pinned)
+officecli set data.xlsx /Sheet1 --prop sort="Salary desc" --prop sortHeader=true
+
+# Multi-key sort
+officecli set data.xlsx /Sheet1 --prop sort="Dept asc, Salary desc" --prop sortHeader=true
+
+# Landscape A4 with fit-to-page
+officecli set data.xlsx /Sheet1 --prop orientation=landscape --prop paperSize=9 --prop fitToPage=true
+
+# Set / update / remove autofilter
+officecli set data.xlsx /Sheet1/autofilter --prop range=A1:F100
+officecli set data.xlsx /Sheet1/autofilter --prop range=none
+
+# Merge and unmerge a range
+officecli set data.xlsx '/Sheet1/A1:D1' --prop merge=true
+officecli set data.xlsx '/Sheet1/A1:D1' --prop merge=false
+```
+
+## See Also
+
+- [Sheet get](excel-sheet-get) - Read sheet properties
+- [Sheet add](excel-sheet-add) - Add a new sheet
+- [set - Excel](command-set-excel) - All Excel set paths
+
+---
+*Based on OfficeCLI v1.0.47*
