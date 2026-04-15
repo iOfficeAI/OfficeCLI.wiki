@@ -27,8 +27,10 @@ Reorder rows in the used range (or the currently set autofilter range) by one or
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `sort` | `COL DIR[, COL DIR ...]` | Sort spec. `COL` is a column header name or letter; `DIR` is `asc` or `desc` (defaults to `asc`). Multi-key sorts are comma-separated. |
+| `sort` | `COL DIR[, COL DIR ...]` | Sort spec. `COL` must be a column letter (`A`, `B`, ..., `AA`, ..., up to `XFD`); `DIR` is `asc` or `desc` (defaults to `asc`). Multi-key sorts are comma-separated. |
 | `sortHeader` | true / false | Treat the first row of the sort range as a header (excluded from the reorder) |
+
+> Note: `sort` does not accept header names. To find the column letter for a named header, run `officecli get data.xlsx /Sheet1/1:1` (or query the header row) first, then pass the corresponding letter.
 
 Limitations: ranges that contain merged cells or shared formulas are rejected.
 
@@ -58,11 +60,11 @@ officecli set data.xlsx /Sheet1 --prop zoom=125 --prop tabColor=4472C4
 # Protect the sheet with a password
 officecli set data.xlsx /Sheet1 --prop protect=true --prop password="s3cret"
 
-# Sort by Salary descending (keeping header row 1 pinned)
-officecli set data.xlsx /Sheet1 --prop sort="Salary desc" --prop sortHeader=true
+# Sort by column C descending (keeping header row 1 pinned)
+officecli set data.xlsx /Sheet1 --prop sort="C desc" --prop sortHeader=true
 
-# Multi-key sort
-officecli set data.xlsx /Sheet1 --prop sort="Dept asc, Salary desc" --prop sortHeader=true
+# Multi-key sort (column A ascending, then column C descending)
+officecli set data.xlsx /Sheet1 --prop sort="A asc, C desc" --prop sortHeader=true
 
 # Landscape A4 with fit-to-page
 officecli set data.xlsx /Sheet1 --prop orientation=landscape --prop paperSize=9 --prop fitToPage=true
