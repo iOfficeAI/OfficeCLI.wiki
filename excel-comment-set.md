@@ -24,4 +24,4 @@ officecli set data.xlsx /Sheet1/comment[1] --prop author="Jane"
 - [Comment get](excel-comment-get) - Read comments
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

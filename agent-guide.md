@@ -252,4 +252,4 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | List/remove marks | [command-mark](command-mark) |
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

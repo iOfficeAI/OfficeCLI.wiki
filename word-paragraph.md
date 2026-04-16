@@ -54,4 +54,4 @@ officecli move report.docx /body/p[5] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

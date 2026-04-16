@@ -112,4 +112,4 @@ officecli set report.docx /chart[1] --prop series.outline="FFFFFF-0.5"
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

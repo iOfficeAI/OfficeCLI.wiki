@@ -1,6 +1,6 @@
 # Word: Field
 
-Document fields (page numbers, dates, etc.).
+Document fields (page numbers, dates, mail merge, cross-references, sequences, conditionals, etc.).
 
 **Path:** inline within paragraphs
 
@@ -18,4 +18,4 @@ officecli query report.docx "field[fieldType=page]"
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

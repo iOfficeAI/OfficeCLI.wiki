@@ -38,4 +38,4 @@ officecli remove data.xlsx /Sheet1/cf[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

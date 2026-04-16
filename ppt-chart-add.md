@@ -107,4 +107,4 @@ officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop c
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*

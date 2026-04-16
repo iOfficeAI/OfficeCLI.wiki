@@ -20,4 +20,4 @@ officecli add report.docx /body/p[1] --type comment --prop text="Please review t
 ```
 
 ---
-*Based on OfficeCLI v1.0.48*
+*Based on OfficeCLI v1.0.49*
