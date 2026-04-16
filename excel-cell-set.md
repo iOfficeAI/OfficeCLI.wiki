@@ -115,10 +115,15 @@ Style and content properties (bold, color, font size, etc.) are applied to **eve
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `merge` | bool | `true` = merge, `false` = unmerge |
+| `sort` | `COL DIR[, COL DIR ...]` | Sort rows within the range (see [Sheet set — Sort](excel-sheet-set#sort)) |
+| `sortHeader` | bool | Treat the first row of the range as a header |
 
 ```bash
 officecli set data.xlsx /Sheet1/A1:D1 --prop merge=true
 officecli set data.xlsx /Sheet1/A1:D1 --prop merge=false
+
+# Sort a specific range
+officecli set data.xlsx '/Sheet1/A1:D100' --prop sort="B desc" --prop sortHeader=true
 
 # Apply formatting to every cell in range
 officecli set data.xlsx /Sheet1/A1:D10 --prop bold=true --prop font.color=FF0000
@@ -149,4 +154,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

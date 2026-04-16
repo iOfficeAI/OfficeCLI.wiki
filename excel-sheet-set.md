@@ -23,7 +23,10 @@ Modify worksheet-level properties: freeze panes, zoom, tab color, protection, pa
 
 ## Sort
 
-Reorder rows in the used range (or the currently set autofilter range) by one or more columns.
+Reorder rows by one or more columns. Works at two levels:
+
+- **Sheet-level** (`set /Sheet1 --prop sort=...`) — sorts the entire used range (or the autofilter range if set).
+- **Range-level** (`set '/Sheet1/A1:D100' --prop sort=...`) — sorts only the specified range.
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
@@ -32,7 +35,9 @@ Reorder rows in the used range (or the currently set autofilter range) by one or
 
 > Note: `sort` does not accept header names. To find the column letter for a named header, run `officecli get data.xlsx /Sheet1/1:1` (or query the header row) first, then pass the corresponding letter.
 
-Limitations: ranges that contain merged cells or shared formulas are rejected.
+**Sidecar metadata:** Hyperlinks, comments, threaded comments, data validations, conditional formatting, and drawing anchors automatically follow their rows during sort.
+
+**Rejections:** Ranges containing merged cells or shared formulas are rejected. Protected sheets are rejected unless `sheetProtection@sort` is explicitly set to `false`. Reversed ranges (e.g. `C5:A1`) are auto-normalized.
 
 ## AutoFilter (via `/{Sheet}/autofilter`)
 
@@ -60,11 +65,14 @@ officecli set data.xlsx /Sheet1 --prop zoom=125 --prop tabColor=4472C4
 # Protect the sheet with a password
 officecli set data.xlsx /Sheet1 --prop protect=true --prop password="s3cret"
 
-# Sort by column C descending (keeping header row 1 pinned)
+# Sheet-level sort by column C descending (keeping header row 1 pinned)
 officecli set data.xlsx /Sheet1 --prop sort="C desc" --prop sortHeader=true
 
 # Multi-key sort (column A ascending, then column C descending)
 officecli set data.xlsx /Sheet1 --prop sort="A asc, C desc" --prop sortHeader=true
+
+# Range-level sort (only rows within A1:D100)
+officecli set data.xlsx '/Sheet1/A1:D100' --prop sort="A asc" --prop sortHeader=true
 
 # Landscape A4 with fit-to-page
 officecli set data.xlsx /Sheet1 --prop orientation=landscape --prop paperSize=9 --prop fitToPage=true
@@ -85,4 +93,4 @@ officecli set data.xlsx '/Sheet1/A1:D1' --prop merge=false
 - [set - Excel](command-set-excel) - All Excel set paths
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*
