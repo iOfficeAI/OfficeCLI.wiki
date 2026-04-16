@@ -113,7 +113,8 @@ Add an embedded chart for data visualization.
 | `treemap` | `treemap` |
 | `sunburst` | `sunburst` |
 | `histogram` | `histogram` — see [excel-chart-histogram](excel-chart-histogram) for the full binning + styling vocabulary |
-| `boxWhisker` | `boxWhisker` |
+| `boxWhisker` | `boxWhisker` — see [excel-chart-boxwhisker](excel-chart-boxwhisker) |
+| `pareto` | `pareto` — auto-sorts descending, adds cumulative-% overlay line (0–100% secondary axis) |
 
 ## Examples
 
@@ -194,7 +195,14 @@ officecli add data.xlsx /Sheet1 --type chart \
   --prop series2="High:105,108,106" \
   --prop series3="Low:98,100,99" \
   --prop series4="Close:103,101,104"
+
+# Pareto chart (auto-sorted descending with cumulative-% line)
+officecli add data.xlsx /Sheet1 --type chart \
+  --prop chartType=pareto \
+  --prop title="Defect Pareto" \
+  --prop series1="Count:45,30,25,15,10,5" \
+  --prop categories="Cracks,Scratches,Chips,Dents,Stains,Other"
 ```
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

@@ -18,6 +18,7 @@ Add an inline or floating image to the document.
 | `hRelative` | - | `margin`, `page`, `column` |
 | `vRelative` | - | `margin`, `page`, `paragraph` |
 | `behindText` | `false` | Floating image appears behind text |
+| `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
 
@@ -33,9 +34,15 @@ officecli add report.docx /body --type picture --prop "path=data:image/png;base6
 
 # Add image from HTTP URL
 officecli add report.docx /body --type picture --prop src=https://example.com/chart.png --prop width=5in --prop height=3in
+
+# Add SVG image (dual representation: SVG + PNG fallback)
+officecli add report.docx /body --type picture --prop src=diagram.svg --prop width=6in --prop height=4in
+
+# Add SVG with custom raster fallback for older Office versions
+officecli add report.docx /body --type picture --prop src=icon.svg --prop fallback=icon.png --prop width=2in --prop height=2in
 ```
 
-> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
+> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

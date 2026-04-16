@@ -14,6 +14,7 @@ Add an embedded image to a worksheet.
 | `width` | `5` | Image width (EMU or pixels) |
 | `height` | `5` | Image height (EMU or pixels) |
 | `alt` | | Alt text description |
+| `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
 
@@ -29,7 +30,14 @@ officecli add data.xlsx /Sheet1 --type picture --prop "path=data:image/png;base6
 officecli add data.xlsx /Sheet1 --type picture --prop src=https://example.com/chart.png --prop x=1 --prop y=5 --prop width=400 --prop height=300
 ```
 
-> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
+# Add SVG image
+officecli add data.xlsx /Sheet1 --type picture --prop src=diagram.svg --prop x=1 --prop y=1
+
+# Add SVG with custom raster fallback
+officecli add data.xlsx /Sheet1 --type picture --prop src=icon.svg --prop fallback=icon.png --prop x=1 --prop y=1
+```
+
+> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

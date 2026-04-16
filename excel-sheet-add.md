@@ -17,4 +17,4 @@ officecli add data.xlsx / --type sheet --prop name="Summary"
 ```
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

@@ -297,4 +297,4 @@ officecli view data.xlsx html > preview.html
 - [treemap](excel-chart-treemap) — Hierarchical area
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

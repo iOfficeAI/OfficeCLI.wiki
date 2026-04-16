@@ -32,4 +32,4 @@ officecli get slides.pptx /slide[1]/video[1] --json
 - [Video set](ppt-video-set) - Modify video properties
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*

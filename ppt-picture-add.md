@@ -16,6 +16,7 @@ Insert images on a slide with positioning and alt text.
 | `x` / `left` | centered | Left position (EMU or units) |
 | `y` / `top` | centered | Top position (EMU or units) |
 | `geometry` / `shape` | `rect` | Clip shape geometry (e.g., `roundRect`, `ellipse`, `heart`) |
+| `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
 
@@ -42,7 +43,14 @@ officecli add slides.pptx /slide[1] --type picture --prop "path=data:image/png;b
 officecli add slides.pptx /slide[1] --type picture --prop src=https://example.com/logo.png --prop width=5cm --prop height=5cm
 ```
 
-> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout.
+# Add SVG image (dual representation: SVG + PNG fallback)
+officecli add slides.pptx /slide[1] --type picture --prop src=diagram.svg --prop width=10cm --prop height=8cm
+
+# Add SVG with custom raster fallback for older Office versions
+officecli add slides.pptx /slide[1] --type picture --prop src=icon.svg --prop fallback=icon.png --prop width=3cm --prop height=3cm
+```
+
+> **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.47*
+*Based on OfficeCLI v1.0.48*
