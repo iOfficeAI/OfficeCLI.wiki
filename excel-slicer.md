@@ -73,4 +73,4 @@ officecli query data.xlsx "slicer"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.49*
+*Based on OfficeCLI v1.0.50*

@@ -41,4 +41,4 @@ officecli add report.docx /body --type sdt --prop sdtType=combobox --prop alias=
 ```
 
 ---
-*Based on OfficeCLI v1.0.49*
+*Based on OfficeCLI v1.0.50*

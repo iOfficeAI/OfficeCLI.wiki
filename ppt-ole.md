@@ -124,4 +124,4 @@ OLE object count appears in `view outline` per slide. Preview images are surface
 - [Word OLE](word-ole), [Excel OLE](excel-ole) - Cross-format reference
 
 ---
-*Based on OfficeCLI v1.0.49*
+*Based on OfficeCLI v1.0.50*
