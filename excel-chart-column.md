@@ -387,4 +387,4 @@ officecli view data.xlsx html > preview.html
 - [bar](excel-chart-bar) - Horizontal variant of column charts
 
 ---
-*Based on OfficeCLI v1.0.50*
+*Based on OfficeCLI v1.0.51*

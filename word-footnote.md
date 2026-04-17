@@ -28,4 +28,4 @@ officecli remove report.docx /footnote[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.50*
+*Based on OfficeCLI v1.0.51*

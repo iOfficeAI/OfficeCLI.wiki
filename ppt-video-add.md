@@ -38,4 +38,4 @@ officecli add slides.pptx /slide[1] --type video --prop src=https://example.com/
 ```
 
 ---
-*Based on OfficeCLI v1.0.50*
+*Based on OfficeCLI v1.0.51*

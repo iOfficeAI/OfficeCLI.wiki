@@ -53,4 +53,4 @@ officecli add slides.pptx /slide[1] --type picture --prop src=icon.svg --prop fa
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.50*
+*Based on OfficeCLI v1.0.51*
