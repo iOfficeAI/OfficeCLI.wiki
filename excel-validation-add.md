@@ -20,6 +20,17 @@ Add data validation rules to cells and ranges.
 | `showInput` | `true` | Show input prompt when cell is selected |
 | `promptTitle` | | Input prompt title |
 | `prompt` | | Input prompt message |
+| `errorStyle` | `stop` | Error severity: `stop`, `warning`, `information` |
+| `inCellDropdown` | `true` | Show the in-cell dropdown arrow for `type=list`. Set `false` to hide the arrow but keep validation. Raw OOXML `showDropDown` (inverted) also accepted. |
+
+## Formula normalization
+
+Validation formulas are normalized per `type`:
+
+- **`type=time`** — `formula1=HH:MM` converts to the time serial fraction (e.g. `09:00` → `0.375`).
+- **`type=date`** — `formula1=YYYY-MM-DD` converts to the date serial.
+- **`type=custom`** — leading `=` is stripped (OOXML `<x:formula1>` expects the body without one).
+- **`type=list`** — cell references (e.g. `$A$1:$A$10` or `Sheet2!$A$1:$A$10`) pass through unchanged.
 
 ## Dropdown list
 
@@ -60,4 +71,4 @@ officecli add data.xlsx /Sheet1 --type validation \
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

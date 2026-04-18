@@ -23,7 +23,7 @@ officecli get data.xlsx /Sheet1 --depth 2
 |----------|----------------|-------------|
 | `freeze` | cell ref (e.g., `A2`, `B3`) or `none`/`false` | Freeze panes |
 | `zoom` / `zoomscale` | 10-400 | Zoom scale percentage |
-| `tabColor` / `tab_color` | hex RGB or `none` | Sheet tab color |
+| `tabColor` / `tab_color` | hex RGB, scheme name, or `none` | Sheet tab color. Scheme color names: `accent1`–`accent6`, `lt1`, `dk1`, `lt2`, `dk2`, `bg1`, `bg2`, `tx1`, `tx2`, `hlink`, `folHlink` (writes theme-indexed `TabColor@theme`; query readback echoes the symbolic name). |
 | `name` | new sheet name | Rename sheet (updates named range references and formula references across all sheets) |
 | `sort` | sort spec | Sort rows — see [Sort](excel-sort) for full syntax, examples, and rejection rules |
 | `sortHeader` | `false` | Treat the first row as a header (excluded from reorder). Used with `sort`. |
@@ -48,4 +48,4 @@ officecli remove data.xlsx /Sheet2
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

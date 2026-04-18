@@ -127,4 +127,4 @@ officecli query data.xlsx "cell[formula]"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

@@ -4,6 +4,14 @@ Add conditional formatting rules for dynamic cell styling.
 
 **Path:** `/{SheetName}`
 
+## Shared properties
+
+All CF types accept these properties:
+
+| Property | Default | Description |
+|----------|---------|-------------|
+| `stopIfTrue` | `false` | Stop evaluating later CF rules on a matching cell. Honored on every CF type. |
+
 ## Data Bar
 
 | Property | Default | Description |
@@ -13,6 +21,7 @@ Add conditional formatting rules for dynamic cell styling.
 | `color` | `638EC6` | Bar fill color (hex RGB) |
 | `min` | `0` | Minimum bound value |
 | `max` | `1` | Maximum bound value |
+| `showValue` | `true` | Show the numeric value under the bar. Set `false` to hide. |
 
 ```bash
 officecli add data.xlsx /Sheet1 --type cf \
@@ -30,6 +39,7 @@ officecli add data.xlsx /Sheet1 --type cf \
 | `minColor` | `F8696B` | Color for minimum value (hex RGB) |
 | `midColor` | | Color for midpoint (hex RGB, omit for 2-color scale) |
 | `maxColor` | `63BE7B` | Color for maximum value (hex RGB) |
+| `midpoint` | `50` | Midpoint percentile for 3-color scale (only used when `midColor` is set) |
 
 ```bash
 officecli add data.xlsx /Sheet1 --type cf \
@@ -72,6 +82,21 @@ officecli add data.xlsx /Sheet1 --type cf \
   --prop showValue=false
 ```
 
+## Other supported CF types
+
+These `type=` values are wired to their OOXML CF types:
+
+| Type | Behavior |
+|------|----------|
+| `cellIs` | Compare cell value to `formula` (uses `operator`) |
+| `topN` / `topn` | Top/bottom N values; `rank=N` (alias: `topn`) selects N, defaults to 10; `bottom=true` for bottom-N |
+| `aboveAverage` / `belowAverage` | Above or below the range's average |
+| `containsBlanks` / `notContainsBlanks` | Blank / non-blank cells |
+| `containsErrors` / `notContainsErrors` | Error / non-error cells |
+| `contains` / `notContains` | Substring match via `text=...` |
+| `beginsWith` / `endsWith` | Prefix/suffix match via `text=...` |
+| `dateoccurring` | Date range; `timePeriod`/`timeperiod`=`today`/`yesterday`/`tomorrow`/`last7Days`/`lastWeek`/`thisWeek`/`nextWeek`/`lastMonth`/`thisMonth`/`nextMonth` |
+
 ## Formula-based
 
 | Property | Default | Description |
@@ -99,4 +124,4 @@ officecli add data.xlsx /Sheet1 --type cf \
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

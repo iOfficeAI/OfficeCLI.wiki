@@ -208,4 +208,4 @@ officecli view data.xlsx html > preview.html
 - [histogram](excel-chart-histogram) — Full cx styling reference
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

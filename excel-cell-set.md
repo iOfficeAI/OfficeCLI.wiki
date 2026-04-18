@@ -12,7 +12,8 @@ Modify cell content, style, and row/column properties.
 | `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`). Leading `=` is auto-stripped |
 | `type` | `string`/`str`, `number`/`num`, `boolean`/`bool` | Value type |
 | `clear` | (any value) | Clear content, formula, and style |
-| `link` | URL or `none` | Hyperlink |
+| `link` | URL or `none` | Hyperlink. Internal references (`#Sheet!A1`) are written as the `location` attr. |
+| `tooltip` / `screenTip` | text | Hyperlink tooltip (`@tooltip`). Set alone updates the tooltip without touching the URL. |
 
 ## Style Properties
 
@@ -133,7 +134,7 @@ officecli set data.xlsx /Sheet1/A1:D10 --prop bold=true --prop font.color=FF0000
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `height` | number (points) | Row height |
+| `height` | number or unit-qualified | Row height. Accepts bare numbers (points) or unit-qualified strings: `40pt`, `40px`, `1cm`, `0.5in`. |
 | `hidden` | bool | Hide/show row |
 
 ```bash
@@ -145,7 +146,7 @@ officecli set data.xlsx /Sheet1/row[3] --prop hidden=true
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `width` | number (characters) | Column width |
+| `width` | number or unit-qualified | Column width. Accepts bare numbers (character units) or unit-qualified strings: `40pt`, `40px`, `1cm`, `0.5in` (converted via 7px/char). |
 | `hidden` | bool | Hide/show column |
 
 ```bash
@@ -154,4 +155,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

@@ -8,8 +8,8 @@ Add a named range (defined name) to the workbook.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `name` | *(required)* | Name identifier (e.g., `TaxRate`) |
-| `ref` | *(required)* | Cell/range reference (e.g., `Sheet1!A1`, `Sheet1!A1:B10`) |
+| `name` | *(required)* | Name identifier (e.g., `TaxRate`). Must start with a letter or underscore, no spaces, and must not parse as a cell reference — validated per OOXML §18.2.5; invalid names throw at add. |
+| `ref` / `refersTo` | *(required)* | Cell/range reference (e.g., `Sheet1!A1`, `Sheet1!A1:B10`) |
 | `scope` | workbook | `workbook` or sheet name for sheet-level scope |
 | `comment` | | Description of the named range |
 
@@ -22,4 +22,4 @@ officecli add data.xlsx / --type namedrange --prop name="LocalName" --prop ref="
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

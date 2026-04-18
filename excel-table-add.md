@@ -11,10 +11,15 @@ Add a table (ListObject) for structured data ranges.
 | `ref` | *(required)* | Table range (e.g., `A1:D10`) |
 | `name` | `Table{N}` | Table name |
 | `displayName` | same as `name` | Display name |
-| `style` | `TableStyleMedium2` | Table style name |
-| `headerRow` | `true` | First row is header |
-| `totalRow` | `false` | Show totals row |
+| `style` | `TableStyleMedium2` | Table style name. Validated against built-in whitelist + workbook custom styles; unknown names throw. |
+| `headerRow` / `showHeader` | `true` | First row is header. `showHeader=false` sets `HeaderRowCount=0`. |
+| `totalRow` | `false` | Show totals row (appended below data, does not overwrite last row) |
+| `totalsRowFunction` | | Per-column totals function, comma-separated. Tokens: `none`, `sum`, `average`, `count`, `max`, `min`, `stdDev`, `var`, `countNums`, `custom`. Each token also emits the matching `SUBTOTAL()` formula. |
 | `columns` | | Column names (comma-separated, e.g., `Name,Revenue,Quantity`) |
+| `showBandedRows` | `true` | Banded row stripes |
+| `showBandedColumns` | `false` | Banded column stripes |
+| `showFirstColumn` | `false` | Emphasize first column |
+| `showLastColumn` | `false` | Emphasize last column |
 
 ## Examples
 
@@ -41,4 +46,4 @@ Pick unambiguous names like `Table1`, `tbl_1`, `MyTable` to avoid relying on
 auto-sanitization.
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

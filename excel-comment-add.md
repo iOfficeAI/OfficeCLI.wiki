@@ -8,8 +8,8 @@ Add a comment or note to a cell.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `ref` | *(required)* | Cell reference (e.g., `A1`) |
-| `text` | *(required)* | Comment text |
+| `ref` | *(required)* | Cell reference (e.g., `A1`). Rejects if the cell already has a comment — remove the existing one first. |
+| `text` | *(required)* | Comment text. Literal `\n` sequences are converted to line breaks. |
 | `author` | | Comment author name |
 
 ## Examples
@@ -20,4 +20,4 @@ officecli add data.xlsx /Sheet1 --type comment --prop ref=B2 --prop text="Needs 
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

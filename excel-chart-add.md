@@ -20,7 +20,7 @@ Add an embedded chart for data visualization.
 | `y` | `0` | Vertical position |
 | `width` | `8` | Chart width (column units) |
 | `height` | `15` | Chart height (row units) |
-| `legend` | `true` | Show legend (`true`/`false`; position defaults to bottom). Use `none` to hide |
+| `legend` | `true` | Show legend (`true`/`false`; position defaults to bottom). Use `none` to hide. Positions: `top`, `bottom`, `left`, `right`, `topRight` (maps to OOXML `tr`). |
 | `catTitle` / `htitle` | | Category (X) axis title |
 | `axisTitle` / `vtitle` | | Value (Y) axis title |
 | `comboSplit` | | Number of bar series in combo chart (integer) |
@@ -205,4 +205,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

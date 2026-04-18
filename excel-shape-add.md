@@ -28,6 +28,9 @@ Insert a shape or textbox into a worksheet.
 | `y` | No | 1 | Row offset |
 | `width` | No | 5 | Column span |
 | `height` | No | 3 | Row span |
+| `preset` / `geometry` | No | `rect` | Shape preset geometry (e.g. `rect`, `roundRect`, `ellipse`, `triangle`, `rightArrow`, `star5`, `cloud`, ...). Sets `prstGeom@prst`. |
+| `rotation` | No | 0 | Rotation in degrees (±angles with wraparound; stored as 60000ths of a degree) |
+| `flip` | No | - | `h` (horizontal), `v` (vertical), or `both` |
 
 > **Note:** When `fill=none`, effects (shadow, glow, reflection, softedge) apply to text runs instead of the shape.
 
@@ -44,4 +47,4 @@ officecli add data.xlsx /Sheet1 --type textbox --prop text="Transparent note" --
 - [add - Excel](command-add-excel) - All addable element types
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

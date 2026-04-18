@@ -19,7 +19,7 @@ is stored in the worksheet's extension list as an OOXML `x14:sparklineGroup`.
 
 | Property | Default | Notes |
 |---|---|---|
-| `type` | `line` | Sparkline type: `line`, `column`, `stacked` |
+| `type` | `line` | Sparkline type: `line`, `column`, `stacked` (aliases for stacked: `winloss`, `win-loss`) |
 
 ### Series color
 
@@ -172,4 +172,4 @@ where `N` is the 1-based index among all sparkline groups in the sheet.
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

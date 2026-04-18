@@ -138,4 +138,4 @@ officecli query report.docx "paragraph[numid]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*

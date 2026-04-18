@@ -11,9 +11,13 @@ Add an embedded image to a worksheet.
 | `path` / `src` | *(required)* | Image source: local file path, `data:image/png;base64,...` data URI, or `https://...` HTTP URL |
 | `x` | `0` | Horizontal position (EMU or column index) |
 | `y` | `0` | Vertical position (EMU or row index) |
-| `width` | `5` | Image width (EMU or pixels) |
-| `height` | `5` | Image height (EMU or pixels) |
-| `alt` | | Alt text description |
+| `width` | `5` | Image width (EMU or pixels). Bare integers exceeding the sheet's column max are treated as EMU. |
+| `height` | `5` | Image height (EMU or pixels). Bare integers exceeding the sheet's row max are treated as EMU. |
+| `alt` / `altText` | | Alt text description |
+| `title` | | Picture title (`xdr:cNvPr@title`, distinct from alt text) |
+| `name` | `Picture {id}` | Override the auto-generated picture name (`xdr:cNvPr@name`) |
+| `rotation` | `0` | Rotation in degrees (±angles with wraparound; stored as 60000ths of a degree) |
+| `flip` | - | `h` (horizontal), `v` (vertical), or `both` |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
@@ -40,4 +44,4 @@ officecli add data.xlsx /Sheet1 --type picture --prop src=icon.svg --prop fallba
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.51*
+*Based on OfficeCLI v1.0.52*
