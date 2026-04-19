@@ -21,7 +21,7 @@ Modify paragraph formatting, style, indentation, spacing, and borders.
 | `highlight` | highlight color | Apply highlight to all runs |
 | `vertAlign` | `superscript`/`super`, `subscript`/`sub`, `baseline` | Vertical alignment on runs |
 | `smallCaps` | bool | Small capitals |
-| `firstLineIndent` | decimal (inches, x480) | First line indent |
+| `firstLineIndent` | twips or unit-qualified | First line indent. Accepts bare twips (OOXML native) or unit-qualified strings: `2cm`, `0.5in`, `18pt`. Max 31680 twips (22 inches). |
 | `leftIndent`/`indentLeft`/`indent` | integer (twips) | Left indent |
 | `rightIndent`/`indentRight` | integer (twips) | Right indent |
 | `hangingIndent`/`hanging` | integer (twips) | Hanging indent |
@@ -57,4 +57,4 @@ officecli set report.docx /body/p[3] --prop listStyle=bullet
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

@@ -39,6 +39,10 @@ Add an embedded chart for data visualization.
 | `opacity`/`alpha` | | Series opacity (0-100%) |
 | `gradient` | | `"color1-color2:angle"` |
 | `gradients` | | Per-series gradients (semicolon-separated) |
+| `gradientFill` | | Chart area gradient fill (e.g. `C1-C2:angle`) |
+| `series{N}.color` | | Per-series solid fill color (e.g. `series1.color=FF0000`) |
+| `name` | | Chart name (surfaced in Selection Pane and accessibility tools) |
+| `anchor` | | Cell-range anchor: `A1:J20` (spans range) or `A1` (single-cell top-left). Alternative to `x`/`y`/`width`/`height`. |
 | `secondaryAxis`/`secondary` | | Comma-separated 1-based series indices for secondary axis |
 | `title.font`/`titlefont` | | Title typeface (font name) |
 | `title.size`/`titlesize` | | Title font size (pt) |
@@ -78,6 +82,11 @@ Add an embedded chart for data visualization.
 | `dataLabels.separator` | | Label part separator |
 | `dataLabels.numFmt` | | Label number format (e.g., `"0.0%"`) |
 | `dataLabels.showLeaderLines` | | Toggle leader lines |
+| `dataLabels.showValue` / `showVal` | | Toggle value flag on data labels |
+| `dataLabels.showPercent` / `showPct` | | Toggle percent flag (useful for pie) |
+| `dataLabels.showCatName` / `showCategoryName` | | Toggle category-name flag |
+| `dataLabels.showSerName` / `showSeriesName` | | Toggle series-name flag |
+| `dataLabels.showLegendKey` | | Toggle legend-key flag |
 | `axisLine`/`axis.line` | | Value axis line: `"color:width:dash"` |
 | `catAxisLine` | | Category axis line: `"color:width:dash"` |
 | `axisVisible`/`axis.visible` | | Hide/show axes |
@@ -85,7 +94,8 @@ Add an embedded chart for data visualization.
 | `minorTickMark`/`minorTick` | | Minor tick style |
 | `tickLabelPos` | | Tick label position |
 | `axisOrientation`/`axisReverse` | | Reverse axis direction |
-| `logBase`/`logScale` | | Logarithmic scale base |
+| `logBase`/`logScale` / `yAxisScale` | | Logarithmic value-axis scale. Accepts `logBase=10`, `logScale=true`, or `yAxisScale=log`. |
+| `xAxis.labelRotation` / `valAxis.labelRotation` | | Tick-label rotation in degrees per axis |
 | `dispUnits`/`displayUnits` | | Display units (thousands, millions) |
 | `point{N}.color` | | Individual data point color |
 | `invertIfNeg`/`invertIfNegative` | | Invert bars for negative values |
@@ -205,4 +215,4 @@ officecli add data.xlsx /Sheet1 --type chart \
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

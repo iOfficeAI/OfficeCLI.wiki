@@ -25,6 +25,8 @@ Set workbook-level properties such as calculation settings, protection, and meta
 | `workbook.showObjects` | `all`, `placeholders`, `none` | Object display mode |
 | `workbook.backupFile` | `true`/`false` | Create backup on save |
 | `workbook.dateCompatibility` | `true`/`false` | Date compatibility mode |
+| `activeTab` | integer (0-based) or sheet name | Active tab on open |
+| `firstSheet` | integer (0-based) or sheet name | Leftmost visible tab on open |
 
 ### Calculation Properties
 
@@ -78,4 +80,4 @@ officecli set data.xlsx / --prop theme.font.major.latin=Arial
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

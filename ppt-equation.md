@@ -13,4 +13,4 @@ officecli query slides.pptx "equation"
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

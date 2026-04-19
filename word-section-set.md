@@ -2,7 +2,7 @@
 
 Modify section page layout, orientation, and margins.
 
-**Path:** `/section[N]`
+**Path:** `/section[N]` or `/body/sectPr[N]` (canonical form returned by `get`/`query`; both accepted on `set`)
 
 ## Properties
 
@@ -45,4 +45,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

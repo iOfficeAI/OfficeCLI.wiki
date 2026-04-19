@@ -2,7 +2,7 @@
 
 Add a named range (defined name) to the workbook.
 
-**Path:** `/` (workbook root)
+**Path:** `/` (workbook root), or `/namedrange[NAME]` to address an existing name by identifier
 
 ## Properties
 
@@ -22,4 +22,4 @@ officecli add data.xlsx / --type namedrange --prop name="LocalName" --prop ref="
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

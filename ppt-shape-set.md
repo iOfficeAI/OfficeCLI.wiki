@@ -31,6 +31,8 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 | `flipH` | bool | Flip horizontally |
 | `flipV` | bool | Flip vertically |
 | `softEdge` | points or `none` | Soft edge radius |
+| `blur` | points or `none` | Blur effect radius (e.g. `4`, `4pt`) |
+| `pattern` | `<preset>` or `<preset>:fg[:bg]` | Pattern fill: preset (e.g. `pct25`, `ltHorz`, `dkCross`, `weave`, `zigZag`, `diagCross`) plus optional foreground/background colors (default fg=black, bg=white). Mutually exclusive with `fill`/`gradient`. |
 | `rot3d` / `rotation3d` | `"rotX,rotY,rotZ"` or `none` | 3D rotation |
 | `rotX` | degrees | 3D rotation X-axis |
 | `rotY` | degrees | 3D rotation Y-axis |
@@ -111,6 +113,14 @@ officecli set slides.pptx /slide[1]/shape[1] --prop animation=none
 
 # Set hyperlink
 officecli set slides.pptx /slide[1]/shape[1] --prop link=https://example.com
+
+# Hyperlink with tooltip
+officecli set slides.pptx /slide[1]/shape[1] --prop link=https://example.com --prop tooltip="Open docs"
+
+# Internal slide-jump link
+officecli set slides.pptx /slide[1]/shape[1] --prop link="slide[3]"
+officecli set slides.pptx /slide[1]/shape[1] --prop link=nextslide
+officecli set slides.pptx /slide[1]/shape[1] --prop link=firstslide  # firstslide / lastslide / nextslide / previousslide
 ```
 
 ## Run Properties
@@ -167,4 +177,4 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

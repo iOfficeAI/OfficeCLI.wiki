@@ -90,7 +90,8 @@ These `type=` values are wired to their OOXML CF types:
 |------|----------|
 | `cellIs` | Compare cell value to `formula` (uses `operator`) |
 | `topN` / `topn` | Top/bottom N values; `rank=N` (alias: `topn`) selects N, defaults to 10; `bottom=true` for bottom-N |
-| `aboveAverage` / `belowAverage` | Above or below the range's average |
+| `aboveAverage` / `belowAverage` | Above or below the range's average. Extra props: `stdDev=N` (standard-deviation band, ±N), `equalAverage=true` (include the average itself) |
+| `cellIs` (with operators) | `cellIs` + `operator=equal/notEqual/greaterThan/lessThan/greaterThanOrEqual/lessThanOrEqual/between/notBetween` + `formula=`/`formula2=`, plus dxf style props (`font.bold`, `font.color`, `fill`, etc.) |
 | `containsBlanks` / `notContainsBlanks` | Blank / non-blank cells |
 | `containsErrors` / `notContainsErrors` | Error / non-error cells |
 | `contains` / `notContains` | Substring match via `text=...` |
@@ -104,8 +105,9 @@ These `type=` values are wired to their OOXML CF types:
 | `sqref` | *(required)* | Target range |
 | `type` | *(required)* | `formulacf` (use `--type formulacf`) |
 | `formula` | *(required)* | Condition formula (e.g., `=$A2>100`) |
-| `font.bold` | | Bold on match |
+| `font.bold` / `font.italic` / `font.strike` | | Font style on match |
 | `font.color` | | Font color on match (hex RGB) |
+| `font.size` / `font.name` / `font.underline` | | Full font sub-properties on the dxf |
 | `fill` | | Fill color on match (hex RGB) |
 
 ```bash
@@ -124,4 +126,4 @@ officecli add data.xlsx /Sheet1 --type cf \
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

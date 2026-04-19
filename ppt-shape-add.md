@@ -24,6 +24,8 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `reflection` | `false` | Text reflection |
 | `fill` | - | Shape fill (hex) or `none` |
 | `gradient` | - | Gradient fill (see Gradient Format below) |
+| `pattern` | - | Pattern fill: `<preset>` or `<preset>:fg[:bg]` (e.g. `pct25`, `ltHorz:FF0000`, `dkCross:red:white`). Mutually exclusive with `fill`/`gradient`. |
+| `blur` | - | Blur effect radius (e.g. `4`, `4pt`) |
 | `line` / `border` / `border.color` | - | Border color |
 | `lineWidth` / `border.width` | - | Border width |
 | `lineDash` | - | `solid`, `sysDot`, `sysDash`, `dash`, `dashDot`, `lgDash`, `lgDashDot`, `lgDashDotDot`, `dot`, `sysDashDot`, `sysDashDotDot` |
@@ -35,7 +37,8 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `rotation` | `0` | Degrees |
 | `opacity` | - | 0-1 |
 | `list` | - | `bullet`, `dash`, `arrow`, `check`, `star`, `numbered`, `alpha`, `roman`, `none` |
-| `link` | - | Hyperlink URL |
+| `link` | - | Hyperlink: external URL, or internal slide-jump: `slide[N]`, `firstslide`, `lastslide`, `nextslide`, `previousslide` |
+| `tooltip` | - | Hyperlink tooltip text (shown on hover) |
 | `spacing` / `charSpacing` / `letterSpacing` | - | Character spacing (points) |
 | `indent` | - | Paragraph first-line indent (EMU or units) |
 | `marginLeft` / `marL` | - | Paragraph left margin (EMU or units) |
@@ -157,4 +160,4 @@ Added shape at /slide[1]/shape[3]
 This helps AI agents detect layout collisions and use distinct positions.
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

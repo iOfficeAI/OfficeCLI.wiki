@@ -28,9 +28,10 @@ Insert a shape or textbox into a worksheet.
 | `y` | No | 1 | Row offset |
 | `width` | No | 5 | Column span |
 | `height` | No | 3 | Row span |
-| `preset` / `geometry` | No | `rect` | Shape preset geometry (e.g. `rect`, `roundRect`, `ellipse`, `triangle`, `rightArrow`, `star5`, `cloud`, ...). Sets `prstGeom@prst`. |
+| `preset` / `geometry` | No | `rect` | Shape preset geometry (e.g. `rect`, `roundRect`, `ellipse`, `triangle`, `rightArrow`, `star5`, `cloud`, `heart`, `donut`, ...). All OOXML `ST_ShapeType` preset values accepted via reflection. Sets `prstGeom@prst`. |
 | `rotation` | No | 0 | Rotation in degrees (±angles with wraparound; stored as 60000ths of a degree) |
-| `flip` | No | - | `h` (horizontal), `v` (vertical), or `both` |
+| `flip` / `flipH` / `flipV` / `flipBoth` | No | - | Flip: `flip=h|v|both`, or boolean aliases `flipH=true`, `flipV=true`, `flipBoth=true` |
+| `anchor` / `ref` | No | - | Cell-range anchor: `A1:E10` (spans range), or single-cell `A1`. Alternative to `x`/`y`/`width`/`height`. |
 
 > **Note:** When `fill=none`, effects (shadow, glow, reflection, softedge) apply to text runs instead of the shape.
 
@@ -47,4 +48,4 @@ officecli add data.xlsx /Sheet1 --type textbox --prop text="Transparent note" --
 - [add - Excel](command-add-excel) - All addable element types
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

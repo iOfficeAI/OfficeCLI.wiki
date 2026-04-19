@@ -221,4 +221,4 @@ officecli view data.xlsx html > preview.html
 - [boxWhisker](excel-chart-boxwhisker) — Statistical distribution
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

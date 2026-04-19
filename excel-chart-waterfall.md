@@ -303,4 +303,4 @@ officecli view data.xlsx html > preview.html
 - [Column/bar chart](excel-chart-column) - Underlying rendering
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

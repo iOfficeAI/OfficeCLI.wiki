@@ -17,6 +17,10 @@ Insert images on a slide with positioning and alt text.
 | `y` / `top` | centered | Top position (EMU or units) |
 | `geometry` / `shape` | `rect` | Clip shape geometry (e.g., `roundRect`, `ellipse`, `heart`) |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
+| `fill` | `stretch` | Image fill mode: `stretch` (default), `contain` (letterbox), `cover` (crop), `tile` (repeat). `contain`/`cover` sniff native pixel dimensions and compute `<a:fillRect>` insets. |
+| `tilescale` | `100` | Tile scale percent (with `fill=tile`) |
+| `tilealign` | `tl` | Tile alignment: `tl`, `t`, `tr`, `l`, `ctr`, `r`, `bl`, `b`, `br` |
+| `tileflip` | `none` | Tile flip: `none`, `x`, `y`, `xy` |
 
 ## Examples
 
@@ -53,4 +57,4 @@ officecli add slides.pptx /slide[1] --type picture --prop src=icon.svg --prop fa
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

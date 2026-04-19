@@ -17,7 +17,9 @@ Add an embedded image to a worksheet.
 | `title` | | Picture title (`xdr:cNvPr@title`, distinct from alt text) |
 | `name` | `Picture {id}` | Override the auto-generated picture name (`xdr:cNvPr@name`) |
 | `rotation` | `0` | Rotation in degrees (±angles with wraparound; stored as 60000ths of a degree) |
-| `flip` | - | `h` (horizontal), `v` (vertical), or `both` |
+| `flip` / `flipH` / `flipV` / `flipBoth` | - | Flip: `flip=h|v|both`, or boolean aliases `flipH=true`, `flipV=true`, `flipBoth=true` |
+| `cropLeft` / `cropRight` / `cropTop` / `cropBottom` | `0` | Crop insets (percent, 0-100) — aliases for the dotted-path variants |
+| `anchor` | - | Cell-range anchor: `A1:E10` (spans the range) or `A1` (single-cell top-left). Alternative to `x`/`y`/`width`/`height`. |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
@@ -44,4 +46,4 @@ officecli add data.xlsx /Sheet1 --type picture --prop src=icon.svg --prop fallba
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

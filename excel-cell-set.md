@@ -115,7 +115,7 @@ Style and content properties (bold, color, font size, etc.) are applied to **eve
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `merge` | bool | `true` = merge, `false` = unmerge |
+| `merge` | bool or comma-list | `true` = merge, `false` = unmerge. Comma-separated ranges (e.g. `merge="A1:B2,D1:E2"`) create separate merge regions in a single call. |
 | `sort` | `COL DIR[, COL DIR ...]` | Sort rows within the range (see [Sheet set — Sort](excel-sheet-set#sort)) |
 | `sortHeader` | bool | Treat the first row of the range as a header |
 
@@ -155,4 +155,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

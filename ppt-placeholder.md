@@ -10,6 +10,24 @@ Type names: `title`, `body`, `subtitle`, `centertitle`, `date`, `footer`, `slide
 
 Placeholders support the same set/get properties as shapes. See [Shape-Set](ppt-shape-set) for property details.
 
+## add
+
+Create a new placeholder shape on a slide. Geometry and fonts inherit from the matching layout placeholder (leaves `<p:spPr>` empty).
+
+**Parent:** `/slide[N]`
+
+| Property | Required | Description |
+|----------|----------|-------------|
+| `phType` / `type` | **yes** | Placeholder type: `title`, `body`, `subtitle`, `date`, `footer`, `slidenum`, `header`, `picture`, `chart`, `table`, `diagram`, `media`, `obj`, `clipart` |
+| `text` | no | Optional prepopulated text (omit to show the layout's prompt text) |
+| `name` | no | Override the auto-generated shape name |
+
+```bash
+officecli add slides.pptx /slide[1] --type placeholder --prop phType=title --prop text="Overview"
+officecli add slides.pptx /slide[1] --type placeholder --prop phType=body
+officecli add slides.pptx /slide[1] --type placeholder --prop phType=footer --prop text="Confidential"
+```
+
 ## get
 
 ```bash
@@ -34,4 +52,4 @@ officecli query slides.pptx "placeholder"
 > **Note:** If a placeholder does not exist on the slide, it is automatically cloned from the associated slide layout when accessed.
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

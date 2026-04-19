@@ -93,4 +93,4 @@ officecli set data.xlsx '/Sheet1/A1:D1' --prop merge=false
 - [set - Excel](command-set-excel) - All Excel set paths
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

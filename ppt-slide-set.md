@@ -16,6 +16,10 @@ Modify slide properties including background, transition, advance timing, and sp
 | `layout` | layout name | Change slide layout (e.g., `Title and Content`, `titleOnly`, `blank`) |
 | `align` | alignment value | Align shapes on slide |
 | `distribute` | `horizontal`, `vertical` | Distribute shapes evenly |
+| `showFooter` | bool | Show the footer placeholder on this slide |
+| `showSlideNumber` | bool | Show the slide number placeholder |
+| `showDate` | bool | Show the date/time placeholder |
+| `showHeader` | bool | Show the header placeholder |
 
 ### Align Values
 
@@ -99,4 +103,4 @@ officecli set slides.pptx /slide[1] --prop distribute=horizontal --prop targets=
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

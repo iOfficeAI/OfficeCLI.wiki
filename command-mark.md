@@ -133,4 +133,4 @@ mark_1712345678002_1       /slide[1]/shape[@id=10000]  r"\d+%"         [25%](3) 
 - [set selected](command-set) - Apply changes to selected elements
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

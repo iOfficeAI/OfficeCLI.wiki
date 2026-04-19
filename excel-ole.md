@@ -118,4 +118,4 @@ OLE object count appears in `view outline` per sheet when present, alongside cha
 - [Word OLE](word-ole), [PowerPoint OLE](ppt-ole) - Cross-format reference
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

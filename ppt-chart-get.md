@@ -107,4 +107,4 @@ officecli get slides.pptx /slide[2]/chart[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

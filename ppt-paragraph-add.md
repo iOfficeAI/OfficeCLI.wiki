@@ -23,6 +23,10 @@ Add a paragraph to an existing shape's text body.
 | `color` | - | Font color (hex RGB or theme) |
 | `spacing` | - | Character spacing (points) |
 | `baseline` | - | `super`, `sub`, `none`, or percentage |
+| `level` | `0` | List indent level (0–8, OOXML `a:pPr/@lvl`) |
+| `lineSpacing` / `linespacing` | - | Line spacing: `1.5x`, `150%`, `18pt`, `0.5cm`, or bare number |
+| `spaceBefore` / `spacebefore` | - | Space before paragraph (pt or unit-qualified) |
+| `spaceAfter` / `spaceafter` | - | Space after paragraph (pt or unit-qualified) |
 
 ## Examples
 
@@ -41,4 +45,4 @@ officecli add slides.pptx /slide[1]/shape[1] --type paragraph --prop text="Space
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

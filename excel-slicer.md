@@ -22,6 +22,7 @@ Pivot-backed slicers — interactive filter controls attached to a pivot table f
 | `name` | | Custom slicer name (auto-uniquified if omitted) |
 | `caption` | | Display caption |
 | `position` | | Top-left cell (e.g., `G1`) |
+| `anchor` | | Cell-range anchor: `G1:J10` (spans range) or `G1` (single-cell top-left). Alternative to `position`/`width`/`height`. |
 | `width` | | Width (EMU or units) |
 | `height` | | Height (EMU or units) |
 | `columnCount` | | Number of item columns |
@@ -73,4 +74,4 @@ officecli query data.xlsx "slicer"
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*

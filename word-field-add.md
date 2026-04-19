@@ -149,4 +149,4 @@ officecli add report.docx /body --type pagenum --prop alignment=center
 ```
 
 ---
-*Based on OfficeCLI v1.0.52*
+*Based on OfficeCLI v1.0.53*
