@@ -75,6 +75,17 @@ For `annotated` mode, data is a `ViewResult` object: `{ "View": "annotated", "Co
 
 The `issues` mode detects formatting, content, and structure problems in the document. The output format differs between text and JSON.
 
+Detected issue classes include:
+
+- **Text overflow** (PPT shapes, Excel wrapText cells) — emitted as `Format` / `Warning`, ID prefix `O`. Includes a suggestion such as `suggest.height=2.5cm` (PPT) or `suggest.rowHeight=…pt per row` (Excel merged cells). This replaces the former standalone `check` command.
+- **Missing alt text** on images (PPT) — `Format` / `Info`, ID prefix `F`.
+- **Inconsistent fonts** within a single text box (PPT) — `Format` / `Info`, ID prefix `F`.
+- **Slide without a title** (PPT) — `Structure` / `Warning`, ID prefix `S`.
+- **Formula errors** `#REF!` / `#VALUE!` / `#NAME?` / `#DIV/0!` (Excel) — `Content` / `Error`, ID prefix `F`.
+- **Word-specific** content issues (double spaces, duplicate punctuation, mixed CJK/Latin, empty paragraphs, first-line indent drift) — various types / severities.
+
+Use `--type format|content|structure` to filter.
+
 #### Issues Text Output (default)
 
 Issues are grouped by type (Structure, Format, Content), with each issue showing its ID, path, message, context, and suggestion.
