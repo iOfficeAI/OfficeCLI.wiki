@@ -58,4 +58,4 @@ officecli create report --type docx
 - [open / close](command-open)
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

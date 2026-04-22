@@ -134,4 +134,4 @@ officecli get data.xlsx /Sheet1/A1 --json
 - [get - Excel](command-get-excel) - All Excel get paths
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

@@ -284,4 +284,4 @@ officecli view data.xlsx html > preview.html
 - [Line chart](excel-chart-line) - Drop lines, high-low lines, up-down bars (shared elements)
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

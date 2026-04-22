@@ -93,4 +93,4 @@ Set via `officecli set <file> /settings --prop <key>=<value>`:
 The `titlePage` flag is managed automatically when adding `type=first` headers/footers.
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

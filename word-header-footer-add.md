@@ -73,4 +73,4 @@ officecli add report.docx / --type footer \
 ```
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

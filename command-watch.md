@@ -8,7 +8,7 @@ Live HTML preview server that auto-refreshes when the document changes.
 officecli watch <file> [--port N]
 ```
 
-Starts an HTTP server that serves a live HTML preview of an Office document. The preview automatically refreshes whenever the document is modified via any OfficeCLI command (`set`, `add`, `remove`, `move`, `raw-set`). Supports `.pptx`, `.docx`, and `.xlsx` files.
+Starts an HTTP server that serves a live HTML preview of an Office document. The preview refreshes **only on officecli-mediated edits** (`set`, `add`, `remove`, `move`, `raw-set`, or edits routed through the resident server / MCP server). External edits (opening the file in Excel/Word/PowerPoint and saving, direct writes by other tools) do **not** trigger a refresh. Supports `.pptx`, `.docx`, and `.xlsx` files.
 
 ### Arguments
 
@@ -150,4 +150,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

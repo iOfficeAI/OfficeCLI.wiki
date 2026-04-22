@@ -29,4 +29,4 @@ officecli set slides.pptx /slide[1]/video[1] --prop autoplay=false
 ```
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

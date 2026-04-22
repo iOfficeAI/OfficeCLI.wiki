@@ -54,4 +54,4 @@ officecli set slides.pptx '/slide[1]/connector[1]' --prop lineDash=dash --prop l
 - [PowerPoint Reference](powerpoint-reference) - All PPT elements
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

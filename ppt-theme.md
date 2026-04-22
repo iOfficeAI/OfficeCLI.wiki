@@ -63,4 +63,4 @@ officecli set pres.pptx /theme --prop hyperlink=0563C1
 ```
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

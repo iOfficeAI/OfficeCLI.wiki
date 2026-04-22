@@ -46,4 +46,4 @@ Pick unambiguous names like `Table1`, `tbl_1`, `MyTable` to avoid relying on
 auto-sanitization.
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*

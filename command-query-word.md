@@ -128,6 +128,10 @@ officecli query report.docx "paragraph[size>=14pt]"
 # Runs with color containing "dark"
 officecli query report.docx "run[color~=dark]"
 
+# Runs with specific hex color (both `#FF0000` and `FF0000` accepted; case-insensitive).
+# Traverses runs inside table cells as well as top-level paragraphs.
+officecli query report.docx "run[color=#FF0000]"
+
 # Paragraphs that have a numbering ID (i.e., are in a list)
 officecli query report.docx "paragraph[numid]"
 ```
@@ -138,4 +142,4 @@ officecli query report.docx "paragraph[numid]"
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.53*
+*Based on OfficeCLI v1.0.54*
