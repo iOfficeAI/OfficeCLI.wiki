@@ -352,4 +352,4 @@ officecli view data.xlsx html > preview.html
 - [column](excel-chart-column) - Vertical variant (shared type-specific properties)
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

@@ -32,6 +32,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [mark](command-mark) | Attach review annotations to elements (requires watch) | No | [details](command-mark) |
 | [unmark](command-mark) | Remove marks by path or all | No | [details](command-mark) |
 | [get-marks](command-mark) | List all marks in the document | No | [details](command-mark) |
+| [goto](command-goto) | Push scroll target to watching browser(s) (paragraph / table / row / cell / slide) | No | [details](command-goto) |
 | [merge](command-merge) | Template merge with `{{key}}` placeholders | Yes | [details](command-merge) |
 | [mcp](command-mcp) | Built-in MCP server for AI agents | No | [details](command-mcp) |
 | [skills](command-skills) | Install skill definitions for AI agent clients | No | [details](command-skills) |
@@ -257,4 +258,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

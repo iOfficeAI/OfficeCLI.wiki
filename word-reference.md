@@ -22,6 +22,7 @@ Complete reference for OfficeCLI operations on Word documents.
 | [TOC](word-toc) | `/toc[N]` | [add](word-toc-add), remove |
 | [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
 | [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
+| [Numbering](word-numbering) | `/numbering/abstractNum[@id=N]`, `/numbering/num[@id=N]`, `/.../level[L]` | [add](word-numbering) (`abstractNum`/`num`/`lvl`/`tab`), set, get, query, remove |
 | [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set), remove |
 | [Field](word-field) | (inline) | [add](word-field-add) |
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
@@ -57,6 +58,20 @@ Paragraphs have auto-assigned `w14:paraId` and `w14:textId` for stable addressin
 - `textId` refreshes when paragraph content changes (set, find-replace, add/remove run)
 - `docPr` IDs are auto-deduped on open
 - Get output now returns stable ID paths (e.g., `p[@paraId=...]` instead of `p[N]`)
+
+## Dotted-attr fallback (Tier-3 Set)
+
+For OOXML attributes not exposed as first-class properties, OfficeCLI accepts dotted paths that mirror the OOXML element hierarchy. The fallback works on **all** Word elements via `add` and `set`: paragraph, run, table, row, cell, section, styles, header/footer.
+
+```bash
+# Set a deep paragraph property
+officecli set report.docx /body/p[1] --prop pPr.spacing.lineRule=auto
+
+# Set a run property
+officecli set report.docx '/body/p[1]/r[1]' --prop rPr.bdr.val=single
+```
+
+Values are validated for known enum / long-tail boolean attributes. Unknown attributes write through as raw XML.
 
 ## Track Changes
 
@@ -119,4 +134,4 @@ officecli add report.docx /body --from /body/tbl[1] --index 0
 ```
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

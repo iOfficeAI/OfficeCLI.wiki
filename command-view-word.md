@@ -124,6 +124,8 @@ Content Issues ({count}):
   [C3] /body/p[9]: Mixed CJK/Latin punctuation
 ```
 
+**Style integrity issues** — paragraphs referencing missing style IDs, and styles referencing missing `numId`/`abstractNumId` are reported under the **Structure** category (Id prefix `S`).
+
 **Issue fields:**
 - `Id` — Identifier (S=Structure, F=Format, C=Content + number)
 - `Path` — Element path
@@ -183,4 +185,4 @@ officecli view report.docx text --json
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

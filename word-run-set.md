@@ -17,7 +17,7 @@ Modify run character formatting, text content, and inline features.
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
 | `strike` | bool | Strikethrough |
 | `highlight` | color name or hex | Highlight |
-| `caps` | bool | All caps |
+| `caps` / `allCaps` | bool | All caps |
 | `smallCaps` | bool | Small caps |
 | `dstrike` | bool | Double strikethrough |
 | `superscript` | bool | Superscript |
@@ -67,4 +67,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

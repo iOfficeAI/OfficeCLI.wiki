@@ -8,7 +8,7 @@ Modify cell content, style, and row/column properties.
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `value` | any | Cell value |
+| `value` | any | Cell value. Honors existing text numberformat across two-step Set (the cell's stored format is preserved when only the value changes). |
 | `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`). Leading `=` is auto-stripped |
 | `type` | `string`/`str`, `number`/`num`, `boolean`/`bool` | Value type |
 | `clear` | (any value) | Clear content, formula, and style |
@@ -25,7 +25,7 @@ Modify cell content, style, and row/column properties.
 | `font.italic` / `italic` | bool | Italic |
 | `font.strike` / `strike` / `font.strikethrough` | bool | Strikethrough |
 | `font.underline` / `underline` | `true`, `false`, `single`, `double` | Underline |
-| `font.color` | hex RGB | Font color |
+| `font.color` | hex RGB or scheme name | Font color. Accepts hex (`FF0000`/`#FF0000`) or full OOXML scheme color names: `accent1`–`accent6`, `lt1`/`lt2`, `dk1`/`dk2`, `bg1`/`bg2`, `tx1`/`tx2`, `hlink`, `folHlink`. |
 | `superscript` / `font.superscript` | bool | Superscript text |
 | `subscript` / `font.subscript` | bool | Subscript text |
 | `vertalign` | `superscript`, `subscript` | Vertical text alignment |
@@ -155,4 +155,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*

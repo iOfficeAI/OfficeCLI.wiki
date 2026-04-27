@@ -251,4 +251,4 @@ officecli batch report.docx --input commands.json --force
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.54*
+*Based on OfficeCLI v1.0.56*
