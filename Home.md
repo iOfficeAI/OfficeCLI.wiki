@@ -10,7 +10,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 |--------|-----------|----------|
 | Word (.docx) | [Word Reference](word-reference) | [Paragraph](word-paragraph), [Run](word-run), [Table](word-table), [Picture](word-picture), [Chart](word-chart), [Header/Footer](word-header-footer), [Section](word-section), [Watermark](word-watermark), [Bookmark](word-bookmark), [Footnote/Endnote](word-footnote), [Hyperlink](word-hyperlink), [Comment](word-comment), [TOC](word-toc), [Equation](word-equation), [Style](word-style), [Numbering](word-numbering), [Field](word-field), [SDT](word-sdt), [Form Field](word-formfield), [OLE Object](word-ole) |
 | Excel (.xlsx) | [Excel Reference](excel-reference) | [Cell](excel-cell), [Sheet](excel-sheet), [Sort](excel-sort), [Chart](excel-chart), [Table](excel-table), [Validation](excel-validation), [Comment](excel-comment), [Named Range](excel-namedrange), [Picture](excel-picture), [Shape](excel-shape), [Conditional Formatting](excel-conditionalformatting), [AutoFilter](excel-autofilter), [Sparkline](excel-sparkline), [Pivot Table](excel-pivottable), [Slicer](excel-slicer), [OLE Object](excel-ole) |
-| PowerPoint (.pptx) | [PowerPoint Reference](powerpoint-reference) | [Slide](ppt-slide), [Shape](ppt-shape), [Chart](ppt-chart), [Table](ppt-table), [Picture](ppt-picture), [Connector](ppt-connector), [Group](ppt-group), [Video/Audio](ppt-video), [Equation](ppt-equation), [Notes](ppt-notes), [Zoom](ppt-zoom), [3D Model](ppt-3dmodel), [Theme](ppt-theme), [OLE Object](ppt-ole) |
+| PowerPoint (.pptx) | [PowerPoint Reference](powerpoint-reference) | [Slide](ppt-slide), [Shape](ppt-shape), [Chart](ppt-chart), [Table](ppt-table), [Picture](ppt-picture), [Connector](ppt-connector), [Group](ppt-group), [Video/Audio](ppt-video), [Equation](ppt-equation), [Notes](ppt-notes), [Comment](ppt-comment), [Zoom](ppt-zoom), [3D Model](ppt-3dmodel), [Theme](ppt-theme), [OLE Object](ppt-ole) |
 
 ### By Command
 
@@ -51,4 +51,4 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 - [Version](version) - Wiki version and source mapping ([JSON](version.json))
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

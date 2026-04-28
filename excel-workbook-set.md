@@ -46,6 +46,7 @@ Set workbook-level properties such as calculation settings, protection, and meta
 |----------|----------------|-------------|
 | `workbook.protection` | `true`/`false`/`none` | Enable/disable workbook protection |
 | `workbook.lockStructure` | `true`/`false` | Lock workbook structure |
+| `workbook.password` | text | Workbook password (legacy 16-bit hash). Get exposes presence as `workbook.password=set` (never echoes the actual hash). Set to empty to clear. |
 
 ### Theme (all formats)
 
@@ -80,4 +81,4 @@ officecli set data.xlsx / --prop theme.font.major.latin=Arial
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

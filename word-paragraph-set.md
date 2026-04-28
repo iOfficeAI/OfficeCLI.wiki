@@ -31,10 +31,11 @@ Modify paragraph formatting, style, indentation, spacing, and borders.
 | `keepNext` | bool | Keep with next |
 | `keepLines`/`keepTogether` | bool | Keep together |
 | `pageBreakBefore` | bool | Page break before |
+| `break` | `newPage`/`page` | Alias mapping to `pageBreakBefore=true` |
 | `widowControl` | bool | Widow/orphan control |
 | `contextualSpacing` | bool | Suppress spaceBefore/spaceAfter between paragraphs of the same style. `false` omits the element on Add (toggle parity with OOXML default). |
 | `numId` | integer | Numbering instance ID (must reference an existing `/numbering/num[@id=N]`; negative values rejected) |
-| `ilvl` | 0–8 | Numbering level (clamped to 0..8) |
+| `ilvl` / `numLevel` / `listLevel` | 0–8 | Numbering level (range-checked; values outside 0..8 are rejected) |
 | `shading`/`shd` | shading format | Background |
 | `numId` | integer | Numbering ID |
 | `numLevel`/`ilvl` | integer (0-8) | Numbering level |
@@ -60,4 +61,4 @@ officecli set report.docx /body/p[3] --prop listStyle=bullet
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

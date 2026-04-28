@@ -9,8 +9,9 @@ Modify cell content, style, and row/column properties.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `value` | any | Cell value. Honors existing text numberformat across two-step Set (the cell's stored format is preserved when only the value changes). |
-| `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`). Leading `=` is auto-stripped |
-| `type` | `string`/`str`, `number`/`num`, `boolean`/`bool` | Value type |
+| `formula` | formula string | Cell formula (e.g., `=SUM(A1:A10)`). Leading `=` is auto-stripped. Cell-ref bounds validated (rows 1..1048576, cols A..XFD). |
+| `type` | `string`/`str`, `number`/`num`, `boolean`/`bool`, `error`, `richtext` | Value type. `richtext` accepts a `runs=` array (symmetric with cell `add`). Explicit `type=date` rejects unparsable date strings. |
+| `merge` (range path) | range or empty/false | On a range path (`/Sheet1/A1:C3`), `merge="A1:C3"` or `true` merges; empty string or `false` clears existing merges in the range. |
 | `clear` | (any value) | Clear content, formula, and style |
 | `link` | URL or `none` | Hyperlink. Internal references (`#Sheet!A1`) are written as the `location` attr. |
 | `tooltip` / `screenTip` | text | Hyperlink tooltip (`@tooltip`). Set alone updates the tooltip without touching the URL. |
@@ -155,4 +156,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

@@ -24,6 +24,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add), set, get |
 | [Run](ppt-run) | `/slide[N]/shape[M]/paragraph[P]/run[R]` | [add](ppt-run-add), set, get |
 | [Notes](ppt-notes) | `/slide[N]/notes` | [add](ppt-notes-add) |
+| [Comment](ppt-comment) | `/slide[N]/comment[M]` | [add, get, query, set, remove](ppt-comment) |
 | [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 | [3D Model](ppt-3dmodel) | `/slide[N]/model3d[M]` | [add](ppt-3dmodel-add), set, get, remove |
 | [OLE Object](ppt-ole) | `/slide[N]/ole[M]` | [add](command-add-ppt#ole--embedded-object), [set](ppt-ole#set), [get](ppt-ole#get-attributes), [query](ppt-ole#query), [remove](ppt-ole#remove) |
@@ -82,4 +83,4 @@ officecli raw slides.pptx /slideMaster[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

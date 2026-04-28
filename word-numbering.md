@@ -176,4 +176,4 @@ Both `val` and `leader` are validated against an allowlist with friendly error m
 - [Word Reference](word-reference) — All Word elements
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

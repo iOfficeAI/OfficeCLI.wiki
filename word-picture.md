@@ -21,6 +21,11 @@ Inline or floating image embedded in the document.
 | `hrelative` | `margin`, `page`, `column`, `character`, `leftMargin`, `rightMargin`, `insideMargin`, `outsideMargin` | Horizontal position reference |
 | `vrelative` | `margin`, `page`, `paragraph`, `line`, `topMargin`, `bottomMargin`, `insideMargin`, `outsideMargin` | Vertical position reference |
 | `behindText` | bool | Place image behind text (floating only) |
+| `rotation` | degrees | Rotation angle (decimal supported) |
+| `crop` | percentage (0-100) | Crop all sides |
+| `cropLeft` / `cropRight` / `cropTop` / `cropBottom` | percentage | Per-side crop |
+| `brightness` | -100..100 | Brightness adjustment |
+| `contrast` | -100..100 | Contrast adjustment |
 
 ## get Attributes
 
@@ -54,4 +59,4 @@ officecli set report.docx '/body/p[1]/picture[1]' --prop behindText=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

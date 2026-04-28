@@ -179,4 +179,4 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

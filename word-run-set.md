@@ -13,7 +13,7 @@ Modify run character formatting, text content, and inline features.
 | `size` | number (pt) | Font size |
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
-| `color` | hex color | Font color |
+| `color` | hex color or scheme name | Font color. Accepts hex (`FF0000`/`#FF0000`) or scheme color names: `accent1`–`accent6`, `dark1`/`dark2`, `light1`/`light2`, `text1`/`text2`, `background1`/`background2`, `hyperlink`, `followedHyperlink`. |
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
 | `strike` | bool | Strikethrough |
 | `highlight` | color name or hex | Highlight |
@@ -67,4 +67,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

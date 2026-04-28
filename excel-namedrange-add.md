@@ -12,6 +12,9 @@ Add a named range (defined name) to the workbook.
 | `ref` / `refersTo` | *(required)* | Cell/range reference (e.g., `Sheet1!A1`, `Sheet1!A1:B10`) |
 | `scope` | workbook | `workbook` or sheet name for sheet-level scope |
 | `comment` | | Description of the named range |
+| `volatile` | `false` | Mark the name as volatile (formulas re-evaluate on every recalc). |
+
+`/namedrange[@name=X]` is supported as a query/get/set selector (in addition to the positional `/namedrange[N]`).
 
 ## Examples
 
@@ -22,4 +25,4 @@ officecli add data.xlsx / --type namedrange --prop name="LocalName" --prop ref="
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

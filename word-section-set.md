@@ -16,6 +16,12 @@ Modify section page layout, orientation, and margins.
 | `columns`/`cols`/`col` | `"3"` or `"3,720"` | Column count, or count with space (twips) |
 | `colWidths` | alternating values | Custom column widths: `"width,space,width,space,..."` (twips) |
 | `separator`/`sep` | bool | Line between columns |
+| `pageNumFmt` | `decimal`, `upperRoman`, `lowerRoman`, `upperLetter`, `lowerLetter` | Page-number numbering format |
+| `pageStart` | integer | Restart page numbering at the given value |
+| `titlePage` / `titlePg` | bool | Different first-page header/footer |
+| `break` | `newPage`/`page` (alias for `nextPage`) | Section break alias |
+| `headerRef.default` / `headerRef.first` / `headerRef.even` | rId (read-only) | Header reference targets surfaced on Get |
+| `footerRef.default` / `footerRef.first` / `footerRef.even` | rId (read-only) | Footer reference targets surfaced on Get |
 
 **Note:** Get returns `pageWidth` and `pageHeight` as unit-qualified cm strings (e.g., `"21cm"`, `"29.7cm"`).
 
@@ -45,4 +51,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

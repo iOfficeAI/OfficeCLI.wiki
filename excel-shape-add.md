@@ -48,4 +48,4 @@ officecli add data.xlsx /Sheet1 --type textbox --prop text="Transparent note" --
 - [add - Excel](command-add-excel) - All addable element types
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

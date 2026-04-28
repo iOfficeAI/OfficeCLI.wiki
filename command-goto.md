@@ -12,7 +12,7 @@ officecli goto <file> <path>
 
 Sends a `scroll` action over the watch named pipe. Every connected SSE client (browser tab) calls `scrollIntoView` for the resolved element. Multiple tabs of the same file scroll in sync.
 
-If no watch is running for `<file>`, the command is a silent no-op.
+If no watch is running for `<file>`, the command is a silent no-op. If the path resolves but the resulting CSS selector matches no element in the watching browser's cached HTML, the command exits with status 1.
 
 ## Supported paths
 
@@ -53,4 +53,4 @@ officecli goto deck.pptx '/slide[5]'
 - [mark](command-mark) — Persistent review annotations (uses the same `data-path` vocabulary)
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

@@ -22,6 +22,11 @@ All CF types accept these properties:
 | `min` | `0` | Minimum bound value |
 | `max` | `1` | Maximum bound value |
 | `showValue` | `true` | Show the numeric value under the bar. Set `false` to hide. |
+| `direction` | `context` | Bar direction: `context` (default), `leftToRight`, `rightToLeft` |
+| `length` | | Length thresholds: `min:max` (e.g. `0:100`) |
+| `colors` | | Negative-bar fill colors when used with positive: `posColor:negColor` |
+
+> **Get readback:** dataBar Get exposes `showValue`, `direction`, `length`, `colors`; `colorScale` Get exposes `midColor` along with min/max/midpoint; `cellIs` Get exposes `operator`, `formula`, `formula2`, and `dxfId`.
 
 ```bash
 officecli add data.xlsx /Sheet1 --type cf \
@@ -126,4 +131,4 @@ officecli add data.xlsx /Sheet1 --type cf \
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

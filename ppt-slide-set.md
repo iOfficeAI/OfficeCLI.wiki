@@ -16,6 +16,7 @@ Modify slide properties including background, transition, advance timing, and sp
 | `layout` | layout name | Change slide layout (e.g., `Title and Content`, `titleOnly`, `blank`) |
 | `align` | alignment value | Align shapes on slide |
 | `distribute` | `horizontal`, `vertical` | Distribute shapes evenly |
+| `hidden` | bool | Hide the slide from playback (sets `sld@show=0`). `query 'slide[hidden=true]'` filters hidden slides. |
 | `showFooter` | bool | Show the footer placeholder on this slide |
 | `showSlideNumber` | bool | Show the slide number placeholder |
 | `showDate` | bool | Show the date/time placeholder |
@@ -103,4 +104,4 @@ officecli set slides.pptx /slide[1] --prop distribute=horizontal --prop targets=
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

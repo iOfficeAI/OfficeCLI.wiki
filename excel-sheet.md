@@ -24,7 +24,10 @@ officecli get data.xlsx /Sheet1 --depth 2
 | `freeze` | cell ref (e.g., `A2`, `B3`) or `none`/`false` | Freeze panes |
 | `zoom` / `zoomscale` | 10-400 | Zoom scale percentage |
 | `tabColor` / `tab_color` | hex RGB, scheme name, or `none` | Sheet tab color. Scheme color names: `accent1`–`accent6`, `lt1`, `dk1`, `lt2`, `dk2`, `bg1`, `bg2`, `tx1`, `tx2`, `hlink`, `folHlink` (writes theme-indexed `TabColor@theme`; query readback echoes the symbolic name). |
-| `name` | new sheet name | Rename sheet (updates named range references and formula references across all sheets) |
+| `name` | new sheet name | Rename sheet — also cascades into named-range references, formulas, internal hyperlinks, sparkline data refs, validation list refs, and CF formulas across all sheets. Duplicate names rejected. |
+| `visibility` | `visible` / `hidden` / `veryHidden` | Three-state visibility. `veryHidden` is only toggleable via VBA in Excel itself; query distinguishes the three states. `hidden=true` is a convenience alias for `visibility=hidden`. |
+| `margin.top` / `margin.bottom` / `margin.left` / `margin.right` / `margin.header` / `margin.footer` | inches (decimal) | Print margin. Get returns the same keys. |
+| `fittopage` | bool | Fit-to-page printing. `false`/`none` clears the flag and width/height overrides. |
 | `sort` | sort spec | Sort rows — see [Sort](excel-sort) for full syntax, examples, and rejection rules |
 | `sortHeader` | `false` | Treat the first row as a header (excluded from reorder). Used with `sort`. |
 
@@ -48,4 +51,4 @@ officecli remove data.xlsx /Sheet2
 ```
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*

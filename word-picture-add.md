@@ -11,7 +11,7 @@ Add an inline or floating image to the document.
 | `path`/`src` | **(required)** | Image source: local file path, `data:image/png;base64,...` data URI, or `https://...` HTTP URL |
 | `width` | `6in` | Width (EMU or units: cm, in, pt, px) |
 | `height` | `4in` | Height |
-| `alt` | - | Alt text |
+| `alt` | - | Alt text (also declared in schema) |
 | `anchor` | `false` | Floating (vs inline) |
 | `wrap` | - | `none`, `square`, `tight`, `through`, `topAndBottom`, `behind`, `inFront` |
 | `hPosition`, `vPosition` | - | Position (EMU) |
@@ -45,4 +45,4 @@ officecli add report.docx /body --type picture --prop src=icon.svg --prop fallba
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.56*
+*Based on OfficeCLI v1.0.61*
