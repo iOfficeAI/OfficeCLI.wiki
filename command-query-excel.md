@@ -14,6 +14,7 @@ Query selectors for Excel documents.
 | `table` / `listobject` | Tables |
 | `chart` | Charts |
 | `pivottable` / `pivot` | Pivot tables |
+| `mergecell` / `merge` / `mergedrange` | Merged cell ranges (`format.ref` = e.g. `A2:B2`) |
 | Column letters (`A`, `B`, `AB`) | Cells in specific column |
 
 ## Cell Attributes
