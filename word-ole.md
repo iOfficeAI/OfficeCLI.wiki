@@ -84,4 +84,4 @@ File: report.docx | 12 paragraphs | 3 tables | 2 images | 1 OLE object
 - [Word Reference](word-reference) - All Word elements
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

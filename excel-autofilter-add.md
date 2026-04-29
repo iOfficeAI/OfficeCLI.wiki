@@ -18,4 +18,4 @@ officecli add data.xlsx /Sheet1 --type autofilter --prop range=A1:F1
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

@@ -33,6 +33,10 @@ Modify paragraph formatting, style, indentation, spacing, and borders.
 | `pageBreakBefore` | bool | Page break before |
 | `break` | `newPage`/`page` | Alias mapping to `pageBreakBefore=true` |
 | `widowControl` | bool | Widow/orphan control |
+| `direction` / `dir` / `bidi` | `rtl` / `ltr` | Paragraph reading direction; writes `<w:bidi/>` on `pPr` and cascades `<w:rtl/>` to all child runs and the paragraph mark. See [i18n](i18n). |
+| `font.latin` / `font.ea` / `font.cs` | font name | Per-script font slots (Latin / East-Asian / Complex-script) applied to all runs. See [i18n](i18n). |
+| `bold.cs` / `italic.cs` / `size.cs` | bool / bool / pt | Complex-script bold/italic/size (required for Arabic/Hebrew rendering) |
+| `wordWrap` | bool | Toggle `<w:wordWrap/>` — controls Latin-word wrapping in CJK paragraphs (mirror of Word's "Allow Latin text to wrap in the middle of a word") |
 | `contextualSpacing` | bool | Suppress spaceBefore/spaceAfter between paragraphs of the same style. `false` omits the element on Add (toggle parity with OOXML default). |
 | `numId` | integer | Numbering instance ID (must reference an existing `/numbering/num[@id=N]`; negative values rejected) |
 | `ilvl` / `numLevel` / `listLevel` | 0–8 | Numbering level (range-checked; values outside 0..8 are rejected) |
@@ -61,4 +65,4 @@ officecli set report.docx /body/p[3] --prop listStyle=bullet
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

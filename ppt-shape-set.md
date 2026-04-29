@@ -9,6 +9,8 @@ Modify shape properties, text, styling, animation, and sub-elements (runs, parag
 All properties from [Shape-Add](ppt-shape-add), plus:
 
 > **Dotted font aliases:** `font.<attr>` is accepted as a shortcut on shape and run set/add — e.g. `font.size=14`, `font.color=FF0000`, `font.bold=true`, `font.name=Arial`. These map to the corresponding bare props. Same syntax works on Word run/paragraph.
+>
+> **Per-script font slots & RTL:** `font.latin` / `font.ea` / `font.cs` set DrawingML's three font slots independently. `direction=rtl|ltr` writes `<a:pPr rtl="1"/>` on every paragraph and `<a:bodyPr rtlCol="1"/>` on the shape. Same props apply to textbox and table cells. See [i18n](i18n).
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
@@ -179,4 +181,4 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

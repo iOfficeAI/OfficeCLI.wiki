@@ -14,6 +14,13 @@ Modify run character formatting, text content, and inline features.
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
 | `color` | hex color or scheme name | Font color. Accepts hex (`FF0000`/`#FF0000`) or scheme color names: `accent1`–`accent6`, `dark1`/`dark2`, `light1`/`light2`, `text1`/`text2`, `background1`/`background2`, `hyperlink`, `followedHyperlink`. |
+| `font.latin` | font name | Latin font slot (`rFonts/@ascii` + `@hAnsi`). See [i18n](i18n) for per-script slots. |
+| `font.ea` / `font.eastasia` | font name | East-Asian font slot (`rFonts/@eastAsia`) — Chinese/Japanese/Korean |
+| `font.cs` / `font.complexscript` | font name | Complex-script font slot (`rFonts/@cs`) — Arabic/Hebrew/Thai |
+| `bold.cs` / `font.bold.cs` | bool | Complex-script bold (`<w:bCs/>`) — required for Arabic/Hebrew bold to render |
+| `italic.cs` / `font.italic.cs` | bool | Complex-script italic (`<w:iCs/>`) |
+| `size.cs` / `font.size.cs` | pt | Complex-script size (`<w:szCs/>`) |
+| `direction` / `dir` / `rtl` (alias) | `rtl` / `ltr` | Run-level reading direction; writes `<w:rtl/>` on `rPr` |
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
 | `strike` | bool | Strikethrough |
 | `highlight` | color name or hex | Highlight |
@@ -67,4 +74,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

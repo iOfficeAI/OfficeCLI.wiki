@@ -16,7 +16,8 @@ Modify section page layout, orientation, and margins.
 | `columns`/`cols`/`col` | `"3"` or `"3,720"` | Column count, or count with space (twips) |
 | `colWidths` | alternating values | Custom column widths: `"width,space,width,space,..."` (twips) |
 | `separator`/`sep` | bool | Line between columns |
-| `pageNumFmt` | `decimal`, `upperRoman`, `lowerRoman`, `upperLetter`, `lowerLetter` | Page-number numbering format |
+| `pageNumFmt` | full ECMA-376 enum | Page-number numbering format. Accepts `decimal`, `upperRoman`, `lowerRoman`, `upperLetter`, `lowerLetter`, plus locale-aware values: `hindiNumbers`, `hindiVowels`, `arabicAlpha`, `arabicAbjad`, `thaiLetters`/`thaiNumbers`/`thaiCounting`, `bahtText`/`dollarText`, `hebrew1`/`hebrew2`, `iroha`, `aiueo`, `ganada`, `chosung`, `chineseCounting`/`chineseLegalSimplified`, `japaneseCounting`/`japaneseDigitalTenThousand`/`japaneseLegal`, `koreanCounting`/`koreanLegal`, `decimalEnclosedCircle`/`Fullstop`/`Paren`, `decimalFullWidth`/`HalfWidth`/`Zero`, `vietnameseCounting`, `russianLower`/`russianUpper`, etc. See [i18n](i18n) for the full list. |
+| `direction` / `dir` | `rtl` / `ltr` | Section reading direction (`<w:bidi/>` on `sectPr`) |
 | `pageStart` | integer | Restart page numbering at the given value |
 | `titlePage` / `titlePg` | bool | Different first-page header/footer |
 | `break` | `newPage`/`page` (alias for `nextPage`) | Section break alias |
@@ -51,4 +52,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

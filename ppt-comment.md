@@ -71,4 +71,4 @@ The hosting `SlideCommentsPart` is removed automatically when the last comment o
 - [PowerPoint Reference](powerpoint-reference) — All PPT elements
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

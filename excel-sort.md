@@ -110,4 +110,4 @@ Sort refuses to proceed and throws an error in these cases:
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

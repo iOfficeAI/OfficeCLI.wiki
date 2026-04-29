@@ -53,4 +53,4 @@ officecli goto deck.pptx '/slide[5]'
 - [mark](command-mark) — Persistent review annotations (uses the same `data-path` vocabulary)
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

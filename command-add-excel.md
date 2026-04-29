@@ -66,4 +66,4 @@ officecli add book.xlsx /Sheet1/A1 --type ole --prop src=report.pdf --prop ancho
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

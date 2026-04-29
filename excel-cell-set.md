@@ -35,6 +35,7 @@ Modify cell content, style, and row/column properties.
 | `alignment.horizontal` / `halign` | `left`, `center`, `right`, `justify` | Horizontal alignment |
 | `alignment.vertical` / `valign` | `top`, `center`, `bottom` | Vertical alignment |
 | `alignment.wrapText` / `wrap` | bool | Wrap text |
+| `direction` / `dir` | `rtl` / `ltr` / `context` | Reading order (alias for `alignment.readingOrder`). See [i18n](i18n). |
 | `rotation` / `textrotation` | 0-180, or 255 | Text rotation (255 = vertical) |
 | `indent` | 0-15 | Text indent level |
 | `shrinkToFit` / `shrink` | bool | Shrink text to fit cell |
@@ -116,7 +117,7 @@ Style and content properties (bold, color, font size, etc.) are applied to **eve
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `merge` | bool or comma-list | `true` = merge, `false` = unmerge. Comma-separated ranges (e.g. `merge="A1:B2,D1:E2"`) create separate merge regions in a single call. |
+| `merge` | bool or comma-list or `sweep` | `true` = merge, `false` = unmerge (range must exactly match an existing merged region — fails loudly otherwise; use `sweep` to clear all merges that intersect the range). Comma-separated ranges (e.g. `merge="A1:B2,D1:E2"`) create separate merge regions in a single call. |
 | `sort` | `COL DIR[, COL DIR ...]` | Sort rows within the range (see [Sheet set — Sort](excel-sheet-set#sort)) |
 | `sortHeader` | bool | Treat the first row of the range as a header |
 
@@ -156,4 +157,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

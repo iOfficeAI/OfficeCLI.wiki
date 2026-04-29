@@ -59,4 +59,4 @@ officecli set report.docx '/body/p[1]/picture[1]' --prop behindText=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*

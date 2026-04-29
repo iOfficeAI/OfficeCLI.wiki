@@ -24,6 +24,10 @@ Add a paragraph to the document body, headers, footers, or table cells.
 | `caps`, `smallCaps` | - | Capitalization |
 | `superscript`, `subscript` | - | Vertical alignment |
 | `keepNext`, `keepLines`, `pageBreakBefore`, `widowControl` | - | Flow control |
+| `wordWrap` | - | Toggle `<w:wordWrap/>` (allow Latin words to wrap mid-word in CJK paragraphs). Mirrors Set behavior. |
+| `direction` / `dir` | - | Reading direction: `rtl`/`ltr` — see [i18n](i18n) |
+| `font.latin` / `font.ea` / `font.cs` | - | Per-script font slots — see [i18n](i18n) |
+| `bold.cs` / `italic.cs` / `size.cs` | - | Complex-script bold/italic/size (Arabic/Hebrew) |
 | `pbdr.*` | - | Paragraph borders (`style;size;color;space`), supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
 
 ## Examples
@@ -49,4 +53,4 @@ officecli add report.docx /body --type paragraph --prop text="Notice" --prop ali
 ```
 
 ---
-*Based on OfficeCLI v1.0.61*
+*Based on OfficeCLI v1.0.64*
