@@ -17,6 +17,9 @@ Modify run character formatting, text content, and inline features.
 | `font.latin` | font name | Latin font slot (`rFonts/@ascii` + `@hAnsi`). See [i18n](i18n) for per-script slots. |
 | `font.ea` / `font.eastasia` | font name | East-Asian font slot (`rFonts/@eastAsia`) — Chinese/Japanese/Korean |
 | `font.cs` / `font.complexscript` | font name | Complex-script font slot (`rFonts/@cs`) — Arabic/Hebrew/Thai |
+| `lang.latin` | BCP-47 tag (e.g. `en-US`) | Latin language tag (`<w:lang w:val>`); empty value clears the slot. See [i18n](i18n). |
+| `lang.ea` / `lang.eastasia` | BCP-47 tag | East-Asian language tag (`<w:lang w:eastAsia>`) |
+| `lang.cs` / `lang.complexscript` | BCP-47 tag | Complex-script language tag (`<w:lang w:bidi>`) |
 | `bold.cs` / `font.bold.cs` | bool | Complex-script bold (`<w:bCs/>`) — required for Arabic/Hebrew bold to render |
 | `italic.cs` / `font.italic.cs` | bool | Complex-script italic (`<w:iCs/>`) |
 | `size.cs` / `font.size.cs` | pt | Complex-script size (`<w:szCs/>`) |
@@ -74,4 +77,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.66*

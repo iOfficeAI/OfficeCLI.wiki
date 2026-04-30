@@ -23,6 +23,8 @@ Modify section page layout, orientation, and margins.
 | `break` | `newPage`/`page` (alias for `nextPage`) | Section break alias |
 | `headerRef.default` / `headerRef.first` / `headerRef.even` | rId (read-only) | Header reference targets surfaced on Get |
 | `footerRef.default` / `footerRef.first` / `footerRef.even` | rId (read-only) | Footer reference targets surfaced on Get |
+| `rtlGutter` | bool | RTL binding-gutter flag (`<w:rtlGutter/>`); ranks between `bidi` and `docGrid` in canonical schema order |
+| `pgBorders` / `pageBorders` | `box`, `none` | Page-border shorthand. `box` emits a 4pt solid border on top/left/bottom/right in CT_PageBorders schema order; `none` strips the element |
 
 **Note:** Get returns `pageWidth` and `pageHeight` as unit-qualified cm strings (e.g., `"21cm"`, `"29.7cm"`).
 
@@ -52,4 +54,4 @@ officecli set report.docx /section[1] --prop columns=2 --prop separator=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.66*

@@ -12,13 +12,17 @@ Add a section break controlling page layout for a range of content.
 | `pageWidth`/`width` | - | Page width (integer, twips) |
 | `pageHeight`/`height` | - | Page height (integer, twips) |
 | `orientation` | - | `landscape` or `portrait` |
+| `direction` / `dir` / `bidi` | - | `rtl` writes `<w:bidi/>` on `sectPr` in canonical schema order; `ltr` clears it |
 
 ## Examples
 
 ```bash
 officecli add report.docx /body --type section --prop type=continuous
 officecli add report.docx /body --type section --prop type=nextPage --prop orientation=landscape
+
+# RTL section break
+officecli add report.docx /body --type section --prop type=nextPage --prop direction=rtl
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.66*

@@ -26,6 +26,7 @@ officecli add slides.pptx /slide[1] --type comment \
 | `initials` | — | Author initials (used together with name for dedup) |
 | `date` | now (UTC) | ISO timestamp |
 | `x` / `y` | `0` | Anchor position on the slide (EMU or unit-qualified: `cm`, `in`, `pt`) |
+| `direction` / `dir` | — | `rtl` prepends a U+200F bidi mark to the comment body so RTL scripts render right-to-left in Word/PowerPoint reviewers; round-trips through Add and Set. |
 
 ## get
 
@@ -71,4 +72,4 @@ The hosting `SlideCommentsPart` is removed automatically when the last comment o
 - [PowerPoint Reference](powerpoint-reference) — All PPT elements
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.66*
