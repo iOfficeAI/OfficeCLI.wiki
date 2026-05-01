@@ -15,7 +15,7 @@ Modify table, row, and cell properties including style, dimensions, text, and fo
 
 Style presets: `medium1`, `medium2`, `medium3`, `medium4`, `light1`, `light2`, `light3`, `dark1`, `dark2`, `none`
 
-> **Note:** Setting properties like `border*`, `text`, `bold`, `italic`, `size`, `font`, `color`, `underline`, `strike`, `valign`, `fill`, `baseline`, `charspacing` on the table path cascades to all cells.
+> **Note:** Setting properties like `border*`, `text`, `bold`, `italic`, `size`, `font`, `color`, `underline`, `strike`, `valign`, `fill`, `baseline`, `charspacing` on the table path cascades to all cells. Table-level `border.left/right/top/bottom` fans out to per-cell `lnL/lnR/lnT/lnB` for parity with docx.
 
 ```bash
 officecli set slides.pptx /slide[1]/table[1] --prop style=medium2 --prop width=22cm
@@ -49,7 +49,7 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1] --prop c1="Name" --prop c2="V
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
 | `color` | hex RGB | Font color |
-| `fill` | hex RGB or gradient | Cell background (solid: `FF0000`, gradient: `C1-C2` or `C1-C2-angle`) |
+| `fill` / `background` | hex RGB or gradient | Cell background (solid: `FF0000`, gradient: `C1-C2` or `C1-C2-angle`). `background` is an alias for parity with docx. |
 | `image` | file path | Image fill for cell |
 | `align` | `left`, `center`, `right` | Alignment |
 | `gridSpan` | integer | Columns spanned |
@@ -84,4 +84,4 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.68*

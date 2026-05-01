@@ -11,7 +11,7 @@ Insert document fields (page numbers, dates, mail merge, cross-references, etc.)
 | Property | Default | Description |
 |----------|---------|-------------|
 | `fieldType` / `type` | - | Field type (see tables below) |
-| `instruction` | (required if no fieldType) | Raw field code (e.g. `" PAGE "`, `" MERGEFIELD Name "`) |
+| `instruction` / `instr` | (required if no fieldType) | Raw field code (e.g. `" PAGE "`, `" MERGEFIELD Name "`). Get returns the canonical short key `instr`; `instruction` is accepted as input alias. |
 | `text` | type-dependent | Placeholder display text (defaults vary by type) |
 | `font` | - | Font family |
 | `size` | - | Font size (pt) |

@@ -13,6 +13,7 @@ Add a section break controlling page layout for a range of content.
 | `pageHeight`/`height` | - | Page height (integer, twips) |
 | `orientation` | - | `landscape` or `portrait` |
 | `direction` / `dir` / `bidi` | - | `rtl` writes `<w:bidi/>` on `sectPr` in canonical schema order; `ltr` clears it |
+| `rtlGutter` | - | bool. RTL binding-gutter flag (`<w:rtlGutter/>`); mirrors Set |
 
 ## Examples
 
@@ -25,4 +26,4 @@ officecli add report.docx /body --type section --prop type=nextPage --prop direc
 ```
 
 ---
-*Based on OfficeCLI v1.0.66*
+*Based on OfficeCLI v1.0.68*

@@ -6,8 +6,11 @@ Install OfficeCLI skill definitions into AI agent clients.
 
 ```bash
 officecli skills <subcommand> [args]
+officecli skill <name>             # Facade: ensure installed + print SKILL.md to stdout
 officecli skills <target>          # Legacy: install base skill to specific agent
 ```
+
+> `skill` and `skills` are interchangeable — routing is by the second token, so the singular/plural typo is forgiven.
 
 ## Subcommands
 
@@ -15,8 +18,18 @@ officecli skills <target>          # Legacy: install base skill to specific agen
 |------------|-------------|
 | `list` | Show all available skills with install status |
 | `install` | Install base SKILL.md to all detected agents |
-| `install <skill>` | Install a specific specialized skill |
+| `install <skill>` | Install a specific specialized skill to all detected agents |
+| `install <skill> <agent>` | Install a specific specialized skill to a single agent (e.g. `install pptx hermes`). Token order is auto-detected — `install hermes pptx` works the same. |
 | `<target>` | Legacy: install base SKILL.md to a specific agent client |
+
+## Skill facade (dynamic load)
+
+`officecli skill <name>` is the agent-friendly entry point: it ensures the named skill is installed to all detected agents (idempotent — writes a summary to stderr) and prints the SKILL.md contents to stdout. Agents don't need to know per-agent on-disk paths or track install state.
+
+```bash
+officecli skill morph-ppt           # ensure installed + dump SKILL.md
+officecli skill financial-model
+```
 
 ## Specialized Skills
 
@@ -45,6 +58,7 @@ officecli skills <target>          # Legacy: install base skill to specific agen
 | NanoBot | `nanobot` | `~/.nanobot/workspace/skills/officecli/` |
 | ZeroClaw | `zeroclaw` | `~/.zeroclaw/workspace/skills/officecli/` |
 | OpenCode | `opencode` | `~/.opencode/skills/officecli/` |
+| Hermes | `hermes` | `~/.hermes/skills/officecli/` |
 | All clients | `all` | Auto-detects installed tools and installs to all |
 
 ## Examples
@@ -56,10 +70,17 @@ officecli skills list
 # Install base skill to all detected agents
 officecli skills install
 
-# Install a specific specialized skill
+# Install a specific specialized skill (all agents)
 officecli skills install morph-ppt
 officecli skills install financial-model
 officecli skills install pitch-deck
+
+# Install a specific skill into a single agent
+officecli skills install pptx hermes
+officecli skills install pptx claude
+
+# Facade: ensure installed and print SKILL.md (good for agent harnesses)
+officecli skill morph-ppt
 
 # Install for a specific agent client (legacy)
 officecli skills claude
@@ -82,4 +103,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.68*

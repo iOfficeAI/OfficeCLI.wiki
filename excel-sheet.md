@@ -30,7 +30,7 @@ officecli get data.xlsx /Sheet1 --depth 2
 | `fittopage` | bool | Fit-to-page printing. `false`/`none` clears the flag and width/height overrides. |
 | `sort` | sort spec | Sort rows — see [Sort](excel-sort) for full syntax, examples, and rejection rules |
 | `sortHeader` | `false` | Treat the first row as a header (excluded from reorder). Used with `sort`. |
-| `rightToLeft` / `rtl` / `direction` / `sheet.direction` | bool / `rtl`/`ltr` | Toggle the `<x:sheetView rightToLeft="1"/>` flag — used by Arabic/Hebrew layouts. Get surfaces it as `rightToLeft=true`. |
+| `direction` / `dir` / `rtl` / `rightToLeft` / `sheet.direction` | `rtl`/`ltr` or bool | Toggle the `<x:sheetView rightToLeft="1"/>` flag — used by Arabic/Hebrew layouts. Get returns canonical `direction=rtl` (matches Word/PPT). `direction=ltr` clears the attribute on default-LTR sheets. |
 | `printTitleRows` | range (e.g. `1:1`, `$1:$2`, `Sheet1!$1:$1`) | Repeat-on-print row range. Merged with `printTitleCols` into a single `_xlnm.Print_Titles` definedName per sheet. |
 | `printTitleCols` | range (e.g. `A:A`, `$A:$B`) | Repeat-on-print column range. |
 

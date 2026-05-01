@@ -9,7 +9,7 @@ Modify paragraph formatting, style, indentation, spacing, and borders.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `style` | style ID | Paragraph style |
-| `alignment` | `left`, `center`, `right`, `justify` | Text alignment |
+| `align` / `alignment` | `left`, `center`, `right`, `justify` | Text alignment. Get returns canonical `align`; `alignment` accepted as input alias for backward compat. |
 | `text` | text | Set text of first run (or create run) |
 | `font` | font name | Apply font to all runs |
 | `size` | number (pt) | Apply size to all runs |
