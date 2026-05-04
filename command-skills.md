@@ -6,11 +6,11 @@ Install OfficeCLI skill definitions into AI agent clients.
 
 ```bash
 officecli skills <subcommand> [args]
-officecli skill <name>             # Facade: ensure installed + print SKILL.md to stdout
+officecli load_skill <name>        # Print SKILL.md content to stdout (no install)
 officecli skills <target>          # Legacy: install base skill to specific agent
 ```
 
-> `skill` and `skills` are interchangeable — routing is by the second token, so the singular/plural typo is forgiven.
+> `skill` and `skills` are interchangeable on the install/list path — routing is by the second token. The 1.0.68-only `skill <name>` facade has been removed in favor of `load_skill <name>` (content) plus `skills install <name>` (install) so the CLI matches the MCP `load_skill` tool. Users who type the old form get a helpful error.
 
 ## Subcommands
 
@@ -22,13 +22,13 @@ officecli skills <target>          # Legacy: install base skill to specific agen
 | `install <skill> <agent>` | Install a specific specialized skill to a single agent (e.g. `install pptx hermes`). Token order is auto-detected — `install hermes pptx` works the same. |
 | `<target>` | Legacy: install base SKILL.md to a specific agent client |
 
-## Skill facade (dynamic load)
+## load_skill (dynamic load, no install)
 
-`officecli skill <name>` is the agent-friendly entry point: it ensures the named skill is installed to all detected agents (idempotent — writes a summary to stderr) and prints the SKILL.md contents to stdout. Agents don't need to know per-agent on-disk paths or track install state.
+`officecli load_skill <name>` prints the embedded SKILL.md contents to stdout with no side effects. It is the print-only counterpart to the MCP `load_skill` tool — same name, identical semantics. The `## Setup` section is stripped from the output (agents don't need it on dynamic load).
 
 ```bash
-officecli skill morph-ppt           # ensure installed + dump SKILL.md
-officecli skill financial-model
+officecli load_skill morph-ppt           # print SKILL.md to stdout
+officecli load_skill financial-model
 ```
 
 ## Specialized Skills
@@ -79,8 +79,8 @@ officecli skills install pitch-deck
 officecli skills install pptx hermes
 officecli skills install pptx claude
 
-# Facade: ensure installed and print SKILL.md (good for agent harnesses)
-officecli skill morph-ppt
+# Print SKILL.md content to stdout (good for agent harnesses; no install)
+officecli load_skill morph-ppt
 
 # Install for a specific agent client (legacy)
 officecli skills claude
@@ -103,4 +103,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.68*
+*Based on OfficeCLI v1.0.71*

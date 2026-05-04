@@ -31,6 +31,12 @@ Displays document content in one of five modes. Read-only.
 | `--cols` | string | No | - | Column filter, comma-separated (Excel only, e.g., `A,B,C`) |
 | `--json` | bool | No | `false` | Output as structured JSON |
 | `--browser` | bool | No | `false` | Open HTML output in default browser (html mode only) |
+| `-o` / `--out` | path | No | - | Output file path (screenshot mode) |
+| `--screenshot-width` | int | No | - | Screenshot pixel width (screenshot mode) |
+| `--screenshot-height` | int | No | - | Screenshot pixel height (screenshot mode) |
+| `--grid` | int | No | - | Render multiple slides as a thumbnail grid of N columns (screenshot mode, pptx only) |
+| `--render` | string | No | `auto` | Word rendering path: `auto`, `native`, `html` (docx screenshot/stats only). `native` uses the OS Word backend on Windows; `html` forces the cross-platform HTML pipeline; `auto` prefers native when available. |
+| `--page-count` | bool | No | `false` | Stats mode: report total page count (Word native when available, headless-browser HTML fallback otherwise) |
 
 ## View Modes
 
@@ -42,6 +48,7 @@ Displays document content in one of five modes. Read-only.
 | `stats` | `s` | Statistics (style distribution, font usage, etc.) |
 | `issues` | `i` | Detected formatting/content/structure problems |
 | `html` | `h` | HTML preview (PowerPoint only) — outputs to stdout by default, or opens in browser with `--browser` |
+| `screenshot` | - | PNG screenshot of the document. Renders the same HTML preview as `html` mode, then captures it via a headless browser (Playwright / Chrome / Edge / Firefox auto-detect) and writes the PNG. Defaults to first page/slide; use `--start`/`--end` for a range. Supports `-o`, `--screenshot-width/-height`, and (pptx only) `--grid N` for thumbnail grids. Available for pptx / xlsx / docx. |
 
 ## Output Format
 
@@ -176,4 +183,21 @@ With `--json`, issues are wrapped in the standard envelope:
 - [query](command-query) - Find elements by selector
 
 ---
-*Based on OfficeCLI v1.0.64*
+## Screenshot examples
+
+```bash
+# First slide, default size
+officecli view deck.pptx screenshot -o slide1.png
+
+# Slide range, wide canvas
+officecli view deck.pptx screenshot --start 1 --end 4 --grid 2 -o overview.png --screenshot-width 1920
+
+# Word doc — native (Word) on Windows, HTML otherwise
+officecli view report.docx screenshot --render auto -o page1.png
+
+# Page count
+officecli view report.docx stats --page-count
+```
+
+---
+*Based on OfficeCLI v1.0.71*

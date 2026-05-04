@@ -19,8 +19,8 @@ Add connector lines between shapes or as standalone lines on a slide.
 | `headEnd` / `headend` | - | Arrow head: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `tailEnd` / `tailend` | - | Arrow tail: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `rotation` | `0` | Rotation (degrees) |
-| `startShape` | - | Connected start shape ID |
-| `endShape` | - | Connected end shape ID |
+| `startShape` / `from` | - | Connected start shape — accepts numeric shape ID or `@name=ShapeName` selector |
+| `endShape` / `to` | - | Connected end shape — accepts numeric shape ID or `@name=ShapeName` selector |
 
 ### Line Dash Styles
 
@@ -43,6 +43,9 @@ officecli add slides.pptx /slide[1] --type connector --prop x=5cm --prop y=5cm -
 # Elbow connector between shapes
 officecli add slides.pptx /slide[1] --type connector --prop preset=elbow --prop startShape=1 --prop endShape=2
 
+# Connector by shape name
+officecli add slides.pptx /slide[1] --type connector --prop from=@name=Box1 --prop to=@name=Box2
+
 # Curved connector
 officecli add slides.pptx /slide[1] --type connector --prop preset=curve --prop startShape=1 --prop endShape=3 --prop line=336699 --prop lineWidth=1.5pt
 
@@ -57,4 +60,4 @@ officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=5cm -
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.71*

@@ -47,6 +47,7 @@ Notes:
 - Special keys `text` and `type` match node content and type
 - `\!=` accepted for zsh compatibility
 - Malformed selectors (unclosed brackets, empty `[]`, invalid operators) now throw an error with suggestions instead of silently returning empty results
+- `[last()]` selects the last element of its kind (e.g. `row[last()]`)
 
 ## Pseudo-Selectors
 

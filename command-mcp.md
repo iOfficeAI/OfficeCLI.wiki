@@ -52,7 +52,7 @@ The MCP server exposes a **single unified `officecli` tool** with a `command` pa
 | `command` value | Description | Key Parameters |
 |-----------------|-------------|----------------|
 | `create` | Create blank document | `file`, `type` |
-| `view` | View content | `file`, `mode` (text/annotated/outline/stats/issues/html), `start`, `end`, `maxLines`, `cols` |
+| `view` | View content | `file`, `mode` (text/annotated/outline/stats/issues/html/screenshot), `start`, `end`, `maxLines`, `cols`. `mode=screenshot` returns a base64 PNG inline. |
 | `get` | Get element by path | `file`, `path`, `depth` |
 | `query` | Query with selectors | `file`, `selector` |
 | `set` | Modify properties | `file`, `path`, `props` |
@@ -64,8 +64,13 @@ The MCP server exposes a **single unified `officecli` tool** with a `command` pa
 | `raw` | Raw XML operations | `file`, `part`, `xpath`, `action`, `xml` |
 | `merge` | Template merge | `file`, `output`, `data` (JSON object) |
 | `help` | Get format reference | `format` (`xlsx`, `pptx`, `docx`) |
+| `load_skill` | Return embedded SKILL.md content for a specialized skill | `name` (e.g. `pptx`, `morph-ppt`, `financial-model`) |
 
 All commands share the same tool — `command` is the only required parameter. All other parameters are optional and depend on the command.
+
+### load_skill tool
+
+The MCP server also exposes a top-level `load_skill` tool that mirrors the CLI `officecli load_skill <name>`. It returns the embedded SKILL.md content for the named specialized skill (e.g. `pptx`, `docx`, `xlsx`, `morph-ppt`, `pitch-deck`, `academic-paper`, `data-dashboard`, `financial-model`) with the `## Setup` section stripped, so agents can dynamically load just the scene-layer guide for the artifact they're producing without reinstalling anything.
 
 ### help command
 
@@ -91,4 +96,4 @@ Returns a strategy guide and format-specific property reference for the specifie
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.71*
