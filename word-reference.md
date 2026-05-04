@@ -59,6 +59,19 @@ Paragraphs have auto-assigned `w14:paraId` and `w14:textId` for stable addressin
 - `docPr` IDs are auto-deduped on open
 - Get output now returns stable ID paths (e.g., `p[@paraId=...]` instead of `p[N]`)
 
+## Root containers
+
+`get /` enumerates these root-level containers (mirroring the `/numbering` pattern). This is the surface that `dump` walks when emitting a replayable batch script:
+
+- `/body` — main document body
+- `/styles` — style table
+- `/numbering` — list templates
+- `/comments` — comments part (excludes separator/continuation system rows)
+- `/footnotes` — footnotes part (excludes separator/continuation system rows)
+- `/endnotes` — endnotes part (excludes separator/continuation system rows)
+
+Inline section breaks inside the body are surfaced on the relevant paragraph's Get output so dump can replay them in document order.
+
 ## Dotted-attr fallback (Tier-3 Set)
 
 For OOXML attributes not exposed as first-class properties, OfficeCLI accepts dotted paths that mirror the OOXML element hierarchy. The fallback works on **all** Word elements via `add` and `set`: paragraph, run, table, row, cell, section, styles, header/footer.
