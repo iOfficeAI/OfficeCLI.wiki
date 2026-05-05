@@ -14,7 +14,9 @@ Add a named style definition for paragraphs, characters, tables, or numbering.
 | `basedOn` | - | Base style ID |
 | `next` | - | Next style ID |
 | `font`, `size`, `bold`, `italic`, `color` | - | Formatting |
-| `alignment`, `spaceBefore`, `spaceAfter` | - | Paragraph settings |
+| `align` / `alignment`, `spaceBefore`, `spaceAfter`, `lineSpacing` | - | Paragraph settings |
+| `leftIndent` / `indentLeft` / `indent`, `rightIndent`, `firstLineIndent`, `hangingIndent` | - | Indents (twips or unit-qualified) — mirrors Set |
+| `pbdr.*` | - | Paragraph borders (`style;size;color;space`); supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
 
 ## Examples
 
@@ -23,4 +25,4 @@ officecli add report.docx /styles --type style --prop name="Custom Heading" --pr
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.73*

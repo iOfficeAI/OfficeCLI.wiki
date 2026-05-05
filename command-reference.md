@@ -28,6 +28,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [validate](command-validate) | Validate document against OpenXML schema | No | [details](command-validate) |
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
 | [dump](command-dump) | Serialize document into a replayable batch script (`.docx`; round-trip via `batch`) | No | [details](command-dump) |
+| [refresh](command-refresh) | Recalculate TOC page numbers / PAGE / NUMPAGES / cross-references (`.docx`) | Yes | [details](command-refresh) |
 | [watch](command-watch) | Live HTML preview with auto-refresh (PPT, Word, Excel) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
 | [mark](command-mark) | Attach review annotations to elements (requires watch) | No | [details](command-mark) |

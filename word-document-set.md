@@ -84,6 +84,7 @@ Set document-level metadata and page setup properties.
 | `bookFoldPrintingSheets` | integer | Sheets per booklet |
 | `evenAndOddHeaders` | `true`/`false` | Different odd/even headers |
 | `defaultTabStop` | integer (twips) | Default tab stop |
+| `autoHyphenation` | `true`/`false` | Enable automatic hyphenation |
 | `displayBackgroundShape` | `true`/`false` | Display background shape |
 | `doNotDisplayPageBoundaries` | `true`/`false` | Hide page boundaries |
 | `removePersonalInfo` | `true`/`false` | Remove personal info |
@@ -143,4 +144,4 @@ officecli set report.docx / --prop protection=none
 > **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.73*

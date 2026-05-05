@@ -28,7 +28,11 @@ The dump is portable: unstable IDs (`paraId` / `rsidR` / `textId`) and derived `
 | `-o` / `--out` | path | No | - | Write output to file instead of stdout. Stdout output is the path on success. |
 | `--json` | bool | No | `false` | Standard JSON envelope wrapper (the batch payload itself is always JSON). |
 
-## What's emitted (v0)
+## What's emitted
+
+> v1.0.73 hardened the round-trip extensively: bookmarks (cross-paragraph spans), TOC fields with `\t`/`\b` switches, page-background color, hyperlink tooltip/tgtFrame/history, `eastAsianLayout`, paragraph-mark-only run formatting (`markRPr.*`), tables in headers/footers, columns + vAlign on inline section breaks, `fldSimple`/`oMath` inside hyperlinks/`ins`/`del`/footnotes, `ruby`/`smartTag`/`customXml` wrappers, `cantSplit` rows, `tcW` percent semantics, asymmetric `tcMar` padding, `w:sym` runs, `noBreakHyphen`/`softHyphen`, soft `<w:br/>` line breaks, `ListItem` SDT, `MERGEFIELD` whitespace quoting, complex-field HYPERLINKs, comment dates, PAGE field, header/footer types from sections, lineRule (`atLeast`/`exact`/`auto`), char-based indents, w14 ligatures/numForm/numSpacing, ins/del track-change attribution.
+
+
 
 | Layer | Mechanism |
 |-------|-----------|
@@ -63,10 +67,17 @@ officecli create rebuilt.docx --type docx
 officecli batch rebuilt.docx --input /tmp/r.json
 ```
 
+## Notes
+
+- `--out -` is treated as stdout (not a file literally named `-`).
+- With `--json`, the envelope's `data` carries `outputFile` + `itemCount` metadata, not a bare path.
+- TOC PAGEREF page numbers are preserved on round-trip but **not recalculated** — run [`refresh`](command-refresh) afterward to update them.
+
 ## See Also
 
-- [batch](command-batch) — replay the emitted JSON
+- [batch](command-batch) — replay the emitted JSON (defaults to continue-on-error)
+- [refresh](command-refresh) — recalculate TOC / PAGE fields after replay
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.72*
+*Based on OfficeCLI v1.0.73*

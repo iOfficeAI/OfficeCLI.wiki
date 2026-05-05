@@ -5,14 +5,16 @@ Execute multiple commands in a single open/save cycle.
 ## Synopsis
 
 ```
-officecli batch <file> [--input <file>] [--commands '<json>'] [--force] [--json]
+officecli batch <file> [--input <file>] [--commands '<json>'] [--stop-on-error] [--force] [--json]
 ```
 
 ## Description
 
 Executes a sequence of commands from a JSON array, opening the document once and saving once at the end. This is more efficient than running individual commands.
 
-By default, execution stops on the first error so the caller (e.g. an AI agent) can inspect the failure and decide how to proceed. Succeeded commands' changes are still saved to disk. Use `--force` to continue executing all commands regardless of errors.
+By default, execution **continues on error** — per-item errors surface in `BatchResult.Error` and any failure still returns exit `1`, but the rest of the batch runs and succeeded changes are saved to disk. This is the safer default for `dump → batch` round-trips, where aborting on the first failing item could lose 80% of the document.
+
+Use `--stop-on-error` to opt back into the strict abort-on-first-error mode. `--force` is decoupled from continue-on-error and remains the docx-protection bypass.
 
 Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or from stdin.
 
@@ -28,8 +30,9 @@ Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or f
 |------|------|:--------:|---------|-------------|
 | `--input` | FileInfo | No | stdin | JSON file containing batch commands |
 | `--commands` | string | No | - | Inline JSON array of batch commands (alternative to `--input` or stdin) |
-| `--force` | bool | No | `false` | Continue execution even if a command fails. Default: stop on first error. |
-| `--json` | bool | No | `false` | Output results as structured JSON |
+| `--stop-on-error` | bool | No | `false` | Abort the batch on the first failing command. Default: continue, then return exit 1 if any item failed. |
+| `--force` | bool | No | `false` | docx-protection bypass (decoupled from error handling) |
+| `--json` | bool | No | `false` | Output results as structured JSON envelope `{success, data}` (parity with resident mode) |
 
 ## Input Format
 
@@ -251,4 +254,4 @@ officecli batch report.docx --input commands.json --force
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.73*
