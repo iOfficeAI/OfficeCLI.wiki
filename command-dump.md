@@ -5,7 +5,7 @@ Serialize a document into a replayable batch script — the round-trip mechanism
 ## Synopsis
 
 ```bash
-officecli dump <file> [--format batch] [-o <path>] [--json]
+officecli dump <file> <path> [--format batch] [-o <out>] [--json]
 ```
 
 ## Description
@@ -19,6 +19,7 @@ The dump is portable: unstable IDs (`paraId` / `rsidR` / `textId`) and derived `
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
 | `file` | path | Yes | - | Document path (`.docx` only in current release) |
+| `path` | string | Yes | - | DOM path to dump. `/` emits the whole document; subtree paths emit just that subtree without bundling sibling resources. Supported: `/`, `/body`, `/body/p[N]`, `/body/tbl[N]`, and resource parts `/theme`, `/settings`, `/numbering`, `/styles`. Subtree emit uses `last()` xpath predicates so the script is safe to replay onto non-blank documents. |
 
 ## Options
 
@@ -55,14 +56,21 @@ Format keys are forwarded as-is; the OOXML schema reflection fallback in the Add
 ## Examples
 
 ```bash
-# Emit to stdout
-officecli dump report.docx
+# Whole document to stdout
+officecli dump report.docx /
 
 # Write to a batch file
-officecli dump report.docx -o report.batch.json
+officecli dump report.docx / -o report.batch.json
+
+# Subtree: just one paragraph
+officecli dump report.docx /body/p[3]
+
+# Subtree: a single table or a resource part
+officecli dump report.docx /body/tbl[1]
+officecli dump report.docx /numbering
 
 # Round-trip: dump → batch
-officecli dump report.docx -o /tmp/r.json
+officecli dump report.docx / -o /tmp/r.json
 officecli create rebuilt.docx --type docx
 officecli batch rebuilt.docx --input /tmp/r.json
 ```
@@ -80,4 +88,4 @@ officecli batch rebuilt.docx --input /tmp/r.json
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.73*
+*Based on OfficeCLI v1.0.75*
