@@ -27,6 +27,8 @@ Add a paragraph to the document body, headers, footers, or table cells.
 | `outlineLvl` | - | Outline level (0–9 maps to TOC depth; `9` hides from TOC) |
 | `rStyle` | - | Run style ID applied to the paragraph's implicit run rPr (so visible text doesn't fall back to Normal) |
 | `firstLineChars` / `leftChars` / `rightChars` / `hangingChars` | - | Char-based indents (1/100ths of a CJK character) — companion to twip-based indents |
+| `framePr.*` | - | Text-frame properties (`<w:framePr>`): `framePr.w`, `framePr.h`, `framePr.x`/`framePr.xAlign`, `framePr.y`/`framePr.yAlign`, `framePr.wrap`, `framePr.hAnchor`/`framePr.vAnchor`, `framePr.lines`, `framePr.dropCap`. Used by drop-caps and floating-paragraph layouts. |
+| `tabs` | shorthand string | Tab-stop shorthand: `pos1[:align[:leader]],pos2[...]` (e.g. `tabs=2cm,4cm:right:dot`). Replaces the verbose `tabs[N].*` form. ST_OnOff values like `1`/`true` normalized consistently. |
 | `wordWrap` | - | Toggle `<w:wordWrap/>` (allow Latin words to wrap mid-word in CJK paragraphs). Mirrors Set behavior. |
 | `direction` / `dir` | - | Reading direction: `rtl`/`ltr` — see [i18n](i18n) |
 | `font.latin` / `font.ea` / `font.cs` | - | Per-script font slots — see [i18n](i18n) |
@@ -56,4 +58,4 @@ officecli add report.docx /body --type paragraph --prop text="Notice" --prop ali
 ```
 
 ---
-*Based on OfficeCLI v1.0.73*
+*Based on OfficeCLI v1.0.97*

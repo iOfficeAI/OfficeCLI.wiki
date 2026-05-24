@@ -159,5 +159,21 @@ Added shape at /slide[1]/shape[3]
 
 This helps AI agents detect layout collisions and use distinct positions.
 
+## Master / layout shapes
+
+Typed `add` / `set` / `remove` also work on slide-master and slide-layout shape paths:
+
+```bash
+officecli add deck.pptx '/slideMaster[1]/shape' --type shape --prop geometry=rect --prop fill=4472C4
+officecli set deck.pptx '/slideLayout[1]/shape[2]' --prop fill=none
+officecli remove deck.pptx '/slideMaster[1]/shape[3]'
+```
+
+## Aliases
+
+- `arrow` accepts as alias for `rightArrow` preset.
+- Line corner attributes and arrowheads are emitted on Get even when PowerPoint's default-suppression would silently drop them, so dump → batch round-trips outline details.
+- `effective.X` + `effective.X.src` keys surface for cascaded run/paragraph props (font, size, color, …), making it explicit whether a value came from the run, paragraph, layout, or master.
+
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

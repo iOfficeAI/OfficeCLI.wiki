@@ -9,6 +9,7 @@ Add charts to a slide with data, series, and styling.
 | Property | Default | Description |
 |----------|---------|-------------|
 | `chartType` | `column` | Chart type (see types below) |
+| `anchor` | - | Shorthand `x,y,w,h` (e.g. `anchor=2cm,4cm,20cm,12cm`) — equivalent to setting `x`/`y`/`width`/`height` individually. Available on Add and Set. |
 | `title` | - | Chart title |
 | `data` | - | Inline data (`Series1:1,2,3;Series2:4,5,6`) |
 | `series1`, `series2`, ... | - | Named series (`Name:val1,val2,val3`) |
@@ -83,6 +84,8 @@ Add charts to a slide with data, series, and styling.
 | `sunburst` | |
 | `histogram` | |
 | `boxWhisker` | |
+| `pieOfPie` | Pie chart with a secondary pie for tail values |
+| `barOfPie` | Pie chart with a secondary stacked bar for tail values |
 
 ## Examples
 
@@ -107,4 +110,27 @@ officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop c
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+## Chart animations
+
+Chart paths support animation Add/Set/Query/Remove:
+
+```bash
+officecli add deck.pptx /slide[1]/chart[1]/animation --type animation --prop effect=fade --prop chartBuild=byCategory
+officecli query deck.pptx /slide[1]/chart[1]/animation
+```
+
+`chartBuild` accepts `asOneObject`, `bySeries`, `byCategory`, `bySeriesInCategory`, `byCategoryInSeries` for per-series/category build effects.
+
+## Chart axis & gridline tuning (Set)
+
+Per-attribute axisLine and gridline setters on chart-axis paths:
+
+```bash
+officecli set deck.pptx /slide[1]/chart[1]/categoryAxis --prop axisLine.color=4472C4 --prop axisLine.width=1pt
+officecli set deck.pptx /slide[1]/chart[1]/valueAxis    --prop gridline.color=DDDDDD --prop gridline.dash=dash
+```
+
+Line charts also emit `dropLines`/`hiLowLines`/`upDownBars` on Get so dump → batch round-trips them.
+
+---
+*Based on OfficeCLI v1.0.97*

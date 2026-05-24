@@ -24,6 +24,8 @@ Modify picture properties including position, size, alt text, cropping, and imag
 | `contrast` | -100..100 | Contrast adjustment |
 | `glow` | hex color or `<color>:<radius>` | Picture glow effect |
 | `shadow` | hex color or `<color>:<blur>:<angle>:<dist>:<opacity>` | Picture drop shadow |
+| `link` | URL or `slide[N]` | Hyperlink — accepts URL or in-presentation slide jump |
+| `tooltip` | text | Hyperlink tooltip (requires `link`) |
 
 ## Examples
 
@@ -42,4 +44,4 @@ officecli set slides.pptx /slide[1]/picture[1] --prop x=5cm --prop y=3cm --prop 
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

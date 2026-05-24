@@ -56,6 +56,16 @@ Creates a new part (chart, header, footer) and returns `relId` + `partPath` for 
 - [Excel raw](command-raw-excel) - Excel parts, namespaces, and examples
 - [PowerPoint raw](command-raw-ppt) - PowerPoint parts, namespaces, and examples
 
+## Part name resolution
+
+`raw` and `raw-set` accept three notation forms for `part`:
+
+| Form | Example | Notes |
+|------|---------|-------|
+| Short name | `/document`, `/styles`, `/theme`, `/numbering`, `/comments`, `/footnotes`, `/endnotes` | Handler-resolved. `/theme` works on all three formats. |
+| Standard OOXML zip path | `word/document.xml`, `xl/sharedStrings.xml`, `ppt/slides/slide1.xml` | Native OOXML path; xlsx/pptx accept it as an alias for the short name. |
+| Zip-internal URI | any `*.xml` inside the package | Resolved via the package part tree. Use this for parts without a short-name alias. |
+
 ## Notes
 
 - Unprefixed elements in `--xml` inherit the document's default namespace.
@@ -69,4 +79,4 @@ Creates a new part (chart, header, footer) and returns `relId` + `partPath` for 
 - [get](command-get) - Inspect structure before modifying
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

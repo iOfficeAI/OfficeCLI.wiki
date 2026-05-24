@@ -62,7 +62,7 @@ The hosting `SlideCommentsPart` is removed automatically when the last comment o
 
 ## Notes
 
-- These are **legacy comments**, not the modern threaded "modern comments" introduced in PowerPoint 365.
+- Both **legacy slide-anchored comments** and **PowerPoint 365 modern threaded comments** (`p188:cmLst`) are now read on Get and round-tripped through dump. The Add/Set surface above creates legacy comments; modern threaded comments authored in PowerPoint 365 are preserved on save with their replies intact.
 - For collaborative review markers that travel with the watch preview, see [`mark`](command-mark) instead.
 
 ## See Also
@@ -72,4 +72,4 @@ The hosting `SlideCommentsPart` is removed automatically when the last comment o
 - [PowerPoint Reference](powerpoint-reference) — All PPT elements
 
 ---
-*Based on OfficeCLI v1.0.66*
+*Based on OfficeCLI v1.0.97*

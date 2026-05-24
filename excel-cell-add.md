@@ -9,6 +9,7 @@ Add cells with values, formulas, and formatting.
 | Property | Default | Description |
 |----------|---------|-------------|
 | `ref` / `address` | *(auto)* | Cell reference (e.g., `A1`). If omitted, auto-assigns next available cell in row 1. Note: `path` is rejected with a hint to use `ref` or `address`. |
+| `shift` | - | Cell-level insert direction — `right` or `down` (Excel UI's *Insert Cells…* dialog). Only `cellRef`s within the affected row/column are updated; for full-band insert with formula refs/CF/DV/hyperlinks/tables adjusted across the whole sheet, use `add --type row` / `add --type col` instead. |
 | `value` | | Cell value |
 | `formula` | | Formula (e.g., `=SUM(A1:A10)`) |
 | `type` | auto | `string`/`str`, `number`/`num`, `boolean`/`bool`, `date`, `error` (Excel error tokens: `#DIV/0!`, `#N/A`, `#NAME?`, `#NULL!`, `#NUM!`, `#REF!`, `#VALUE!`) |
@@ -27,6 +28,7 @@ Add cells with values, formulas, and formatting.
 - **ISO datetime with time:** `value=2024-01-15T09:30:00` is converted to the OADate serial.
 - **Cell-ref path tail:** `add /Sheet1/A5 --type cell --prop value=...` writes to `A5` (path tail honored, not just auto-appended to row 1).
 - **Dynamic-array functions:** Excel 2016+ dynamic-array functions (`FILTER`, `SORT`, `SORTBY`, `UNIQUE`, `SEQUENCE`, `RANDARRAY`, `XLOOKUP`, etc.) are auto-prefixed with `_xlfn.` for legacy compatibility.
+- **OFFSET / INDIRECT:** the calc engine now produces reference values for `OFFSET` and `INDIRECT`, so `=OFFSET(A1,0,0)` resolves rather than returning `null`. Defined names whose body is a formula (e.g. `=OFFSET(...)`) are inlined at parse time.
 - **Auto-ref:** Adding a cell without `ref` auto-assigns the next available cell in row 1.
 
 ## Examples
@@ -39,23 +41,25 @@ officecli add data.xlsx /Sheet1 --type cell --prop ref=C1 --prop value=100 --pro
 
 ### Row add
 
-Inserts a row at the specified index. Existing rows at or below the index automatically shift downward. Merge cells, conditional formatting, data validations, AutoFilter references, and named ranges are all updated.
+Inserts a row at the specified index. Existing rows at or below the index automatically shift downward. Merge cells, conditional formatting, data validations, AutoFilter references, named ranges, hyperlinks, table refs, and **formula references** are all rewritten across the sheet (Path A: regex-based). Cell-content shorthand: pass `c1=`/`c2=`/`c3=` to seed values into the inserted row's cells in order.
 
 | Property | Default | Description |
 |----------|---------|-------------|
 | `cols` | | Number of empty cells to create in the row |
+| `c{N}` | | Seed cell content at the {N}th column (e.g. `c1=Name --prop c2=Score`) |
 
-Use `--index N` to specify insertion position (1-based). Omit to append. `--from /Sheet1/row[N]` copies cells from an existing row (values, formulas, and styles).
+Use `--index N` to specify insertion position (1-based). Omit to append. `--from /Sheet1/row[N]` (or `--from /Sheet1/col[L]`) copies cells from an existing row/col with values, formulas, and styles; formula refs are delta-shifted to match the destination row/col.
 
 ```bash
 officecli add data.xlsx /Sheet1 --type row --index 3
 officecli add data.xlsx /Sheet1 --type row --index 3 --prop cols=5
 officecli add data.xlsx /Sheet1 --type row --index 5 --from /Sheet1/row[2]
+officecli add data.xlsx /Sheet1 --type row --index 6 --prop c1=Alice --prop c2=42
 ```
 
 ### Column add
 
-Inserts a column at the specified position. Existing columns at or after the insert position shift right. Merge cells and named ranges are updated.
+Inserts a column at the specified position. Existing columns at or after the insert position shift right. Merge cells, named ranges, conditional formatting, data validations, AutoFilter, hyperlinks, table refs, and **formula references** are all rewritten across the sheet.
 
 | Property | Default | Description |
 |----------|---------|-------------|
@@ -77,4 +81,4 @@ officecli add data.xlsx /Sheet1 --type col --index 2 --prop width=20
 > **Note:** Excel's native path notation (`Sheet1!A1`, `Sheet1!A:A`, `Sheet1!1:1`) is also accepted as an alias for the DOM-style paths (`/Sheet1/A1`, `/Sheet1/col[A]`, `/Sheet1/row[1]`).
 
 ---
-*Based on OfficeCLI v1.0.66*
+*Based on OfficeCLI v1.0.97*

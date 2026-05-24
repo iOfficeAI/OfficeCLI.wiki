@@ -25,6 +25,11 @@ Create a pivot table from a data range.
 | `blankRows` | | `true` \| `false` | Insert blank line after each outer group (default: `false`). Excel's "Insert Blank Line After Each Item" in Report Layout menu. |
 | `grandTotalCaption` | | text | Custom label for the grand total row/column (default: `Grand Total`) |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
+| `labelFilter` | | `field:op:value[,...]` | Persistent label filter on a row/col field. Operators: `equal`, `notEqual`, `beginsWith`, `endsWith`, `contains`, `notContains`. Emits `<filters>/<pivotFilter>` so the crop survives Excel's **Refresh**. |
+| `topN` | | `field:N[:bottom][:value=ValueField]` | Persistent Top-N filter — keep top (or bottom) N items by a value field. Emits `<filters>/<pivotFilter>` so the crop survives Refresh. |
+| `fillDownLabels` | | `true` \| `false` | x14 fillDownLabels — Excel 2010+ alternative to `repeatLabels`; renders outer labels on every row at the cell level (read by newer Excel; fallback to `repeatLabels`). |
+
+> Pivot caches are shared across pivots that target the same `source`. `add` reuses an existing cache when the source matches; `set source=` clones the cache copy-on-write so changes don't leak to siblings. PivotCache source key v2 also resolves table refs and named ranges.
 
 ## Aggregation Functions
 
@@ -97,4 +102,4 @@ officecli add data.xlsx /Sheet1 --type pivottable \
 - [add - Excel](command-add-excel) - All addable Excel elements
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

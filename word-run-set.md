@@ -25,6 +25,9 @@ Modify run character formatting, text content, and inline features.
 | `size.cs` / `font.size.cs` | pt | Complex-script size (`<w:szCs/>`) |
 | `direction` / `dir` / `rtl` (alias) | `rtl` / `ltr` | Run-level reading direction; writes `<w:rtl/>` on `rPr` |
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
+| `underline.color` | hex color | Underline color, distinct from the run text color. (Also available on pptx run.) |
+| `position` | half-points (e.g. `4` for +2pt) | Baseline offset via `<w:position w:val>` (ST_SignedHpsMeasure). Distinct from `vertAlign=super|sub` — keeps full size and offsets by exact half-points. |
+| `trackChange` | `ins` / `del` / `format` | Track-change wrapper. `ins`/`del` wrap the run in `<w:ins>`/`<w:del>`; `format` writes `<w:rPrChange>` inside the property block so the run still looks unmodified on the curated surface. Pair with `trackChange.author` and `trackChange.date`. |
 | `strike` | bool | Strikethrough |
 | `highlight` | color name or hex | Highlight |
 | `caps` / `allCaps` | bool | All caps |
@@ -77,4 +80,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.66*
+*Based on OfficeCLI v1.0.97*

@@ -5,7 +5,7 @@ Remove an element from the document.
 ## Synopsis
 
 ```
-officecli remove <file> <path>
+officecli remove <file> <path> [--shift left|up]
 ```
 
 ## Description
@@ -18,6 +18,12 @@ Removes the element at the specified DOM path from the document. The element and
 |------|------|:--------:|---------|-------------|
 | `file` | FileInfo | Yes | - | Office document path |
 | `path` | string | Yes | - | DOM path of the element to remove (see [Path Reference](path-reference)) |
+
+## Options
+
+| Name | Type | Required | Default | Description |
+|------|------|:--------:|---------|-------------|
+| `--shift` | string | No | - | (Excel cell only) Shift surrounding cells to fill the gap: `left` or `up` — matches Excel UI's *Delete Cells…* dialog. Scope is the affected row (`left`) or column (`up`) only; for full-band delete with all metadata (formula refs across the whole sheet, mergeCells, CF/DV/hyperlinks/tables) adjusted symmetrically, target a `/Sheet/row[N]` or `/Sheet/col[L]` path instead. |
 
 ## Examples
 

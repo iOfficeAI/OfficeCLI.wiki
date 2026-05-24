@@ -180,5 +180,16 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
   WARNING: Same position as Title 1
 ```
 
+## v1.0.97 additions (animations, effects, text)
+
+- **`underline.color`** on run text properties (also available on docx run) — sets a color for the underline distinct from the text color.
+- **Animation surface** (L2/L3):
+  - `repeat`, `restart`, `autoReverse` props on `/slide[N]/shape[M]/animation[K]`
+  - 15 new template-backed emphasis effects (Pulse, Color Pulse, Teeter, Spin, Grow/Shrink, …)
+  - 16 new template-backed exit effects (Boomerang, Pinwheel, Curve Down, …) byte-for-byte aligned with PowerPoint
+  - Multi-effect chains + motion-path presets (e.g. `motionPath=arcUp`, `motionPath=curve1`)
+  - Chart animations: `/slide[N]/chart[M]/animation[K]` with full Get/Set/Query/Remove parity and `chartBuild=byCategory|bySeries|...` for per-series/category builds
+- **Slide transitions**: 12 new PowerPoint 2013+ p15 preset transitions in addition to morph/p14
+
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

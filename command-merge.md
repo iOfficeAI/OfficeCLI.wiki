@@ -47,10 +47,24 @@ Your department ({{dept}}) budget for {{quarter}} {{year}} has been approved.
 
 Keys are case-sensitive and must match the JSON property names exactly.
 
+### Nested objects
+
+Nested JSON objects are addressable via dot-path placeholders:
+
+```json
+{"customer":{"name":"Alice","address":{"city":"Berlin"}},"order":{"total":"1200"}}
+```
+
+```
+Dear {{customer.name}}, ship to {{customer.address.city}}. Total: {{order.total}}.
+```
+
+Arrays must be flattened by the caller into named slots (`{{items.0.name}}` is not auto-resolved).
+
 ## See Also
 
 - [Command Reference](command-reference) - All commands
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

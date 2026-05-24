@@ -49,6 +49,9 @@ Displays document content in one of five modes. Read-only.
 | `issues` | `i` | Detected formatting/content/structure problems |
 | `html` | `h` | HTML preview (PowerPoint only) — outputs to stdout by default, or opens in browser with `--browser` |
 | `screenshot` | - | PNG screenshot of the document. Renders the same HTML preview as `html` mode, then captures it via a headless browser (Playwright / Chrome / Edge / Firefox auto-detect) and writes the PNG. Defaults to first page/slide; use `--start`/`--end` for a range. Supports `-o`, `--screenshot-width/-height`, and (pptx only) `--grid N` for thumbnail grids. Available for pptx / xlsx / docx. |
+| `svg` | `g` | SVG render of a single slide (pptx). Use `--start N` to pick the slide. Inlines KaTeX for math. With `--browser`, opens in default browser; otherwise stdout. Format-handler plugins (e.g. `.hwpx`) can also serve SVG via the plugin's `ViewAsSvg`. |
+| `pdf` | - | Export the document to PDF via an installed `exporter` plugin. `--out <path>` controls the output (defaults to sibling `<file>.pdf`). File lock is released before the plugin runs. |
+| `forms` | `f` | List interactive form fields. Available for format-handler plugins that implement `ViewAsFormsJson`. |
 
 ## Output Format
 
@@ -200,4 +203,4 @@ officecli view report.docx stats --page-count
 ```
 
 ---
-*Based on OfficeCLI v1.0.71*
+*Based on OfficeCLI v1.0.97*

@@ -10,7 +10,7 @@ officecli dump <file> <path> [--format batch] [-o <out>] [--json]
 
 ## Description
 
-Walks the document and emits a JSON `BatchItem[]` array that, when replayed via `officecli batch`, reconstructs the source document. Currently `.docx` only.
+Walks the document and emits a JSON `BatchItem[]` array that, when replayed via `officecli batch`, reconstructs the source document. Supports `.docx` and (since v1.0.85+) `.pptx`. For pptx, unsupported elements surface as warnings rather than aborting the dump.
 
 The dump is portable: unstable IDs (`paraId` / `rsidR` / `textId`) and derived `effective.*` readbacks are filtered out. The OpenXML SDK regenerates IDs on save, so emit just stays out of the way.
 
@@ -18,7 +18,7 @@ The dump is portable: unstable IDs (`paraId` / `rsidR` / `textId`) and derived `
 
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
-| `file` | path | Yes | - | Document path (`.docx` only in current release) |
+| `file` | path | Yes | - | Document path — `.docx` (full coverage) or `.pptx` (text + tables + pictures + charts + notes + theme/master/layout raw + OLE/3D/video/audio/SmartArt via add-part round-trip + morph/p14/p15 transitions + motion-path animations) |
 | `path` | string | Yes | - | DOM path to dump. `/` emits the whole document; subtree paths emit just that subtree without bundling sibling resources. Supported: `/`, `/body`, `/body/p[N]`, `/body/tbl[N]`, and resource parts `/theme`, `/settings`, `/numbering`, `/styles`. Subtree emit uses `last()` xpath predicates so the script is safe to replay onto non-blank documents. |
 
 ## Options
@@ -88,4 +88,4 @@ officecli batch rebuilt.docx --input /tmp/r.json
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.75*
+*Based on OfficeCLI v1.0.97*

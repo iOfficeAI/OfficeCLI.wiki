@@ -21,6 +21,9 @@ Insert images on a slide with positioning and alt text.
 | `tilescale` | `100` | Tile scale percent (with `fill=tile`) |
 | `tilealign` | `tl` | Tile alignment: `tl`, `t`, `tr`, `l`, `ctr`, `r`, `bl`, `b`, `br` |
 | `tileflip` | `none` | Tile flip: `none`, `x`, `y`, `xy` |
+| `rotation` / `rot` | `0` | Rotation in degrees |
+| `link` | - | Hyperlink URL or `slide[N]` for in-presentation jump |
+| `tooltip` | - | Hyperlink tooltip text (requires `link`) |
 
 ## Examples
 
@@ -57,4 +60,4 @@ officecli add slides.pptx /slide[1] --type picture --prop src=icon.svg --prop fa
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.97*

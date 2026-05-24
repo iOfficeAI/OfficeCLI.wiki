@@ -29,6 +29,8 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
 | [dump](command-dump) | Serialize document into a replayable batch script (`.docx`; round-trip via `batch`) | No | [details](command-dump) |
 | [refresh](command-refresh) | Recalculate TOC page numbers / PAGE / NUMPAGES / cross-references (`.docx`) | Yes | [details](command-refresh) |
+| [plugins](command-plugins) | List / inspect / lint installed plugins (`dump-reader`, `exporter`, `format-handler` kinds) | No | [details](command-plugins) |
+| `view <file> pdf` | Export to PDF via an installed `exporter` plugin (replaces standalone `export` command) | Read-only | [view](command-view) |
 | [watch](command-watch) | Live HTML preview with auto-refresh (PPT, Word, Excel) | No | [details](command-watch) |
 | [unwatch](command-watch) | Stop watch preview server | No | [details](command-watch) |
 | [mark](command-mark) | Attach review annotations to elements (requires watch) | No | [details](command-mark) |

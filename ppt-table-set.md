@@ -13,7 +13,7 @@ Modify table, row, and cell properties including style, dimensions, text, and fo
 | `width`, `height` | EMU or units | Size |
 | `name` | text | Table name |
 
-Style presets: `medium1`, `medium2`, `medium3`, `medium4`, `light1`, `light2`, `light3`, `dark1`, `dark2`, `none`
+Style presets: `medium1`–`medium4`, `light1`–`light3`, `dark1`–`dark2`, `none`. v1.0.97 also ships a built-in PowerPoint table-style catalogue — pass any of PowerPoint's named styles (`Themed Style 1 - Accent 1`, `Medium Style 2 - Accent 3`, …) or a `{8EC20E35-…}` GUID.
 
 > **Note:** Setting properties like `border*`, `text`, `bold`, `italic`, `size`, `font`, `color`, `underline`, `strike`, `valign`, `fill`, `baseline`, `charspacing` on the table path cascades to all cells. Table-level `border.left/right/top/bottom` fans out to per-cell `lnL/lnR/lnT/lnB` for parity with docx.
 
@@ -84,4 +84,16 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 ```
 
 ---
-*Based on OfficeCLI v1.0.68*
+## Row & column operations
+
+| Verb | Path | Notes |
+|------|------|-------|
+| `add` | `/slide[N]/table[M]/col` | Insert a column. `--from /slide[N]/table[M]/col[C]` clones from another column. |
+| `add` | `/slide[N]/table[M]/tr` | Insert a row (same `--from` clone semantics). |
+| `move` | `/slide[N]/table[M]/col[C]` / `tr[R]` | Same-table row/col reorder. |
+| `swap` | `/slide[N]/table[M]/col[A]` ↔ `col[B]` | Swap two columns or rows. |
+| `get` | `/slide[N]/table[M]/col[C]` | New: per-column read (width, default cell properties). |
+| Cell `--from` | `add /slide[N]/table[M]/tr[R]/tc[C] --from <other-cell-path>` | Copy a cell's value + formatting from another table cell. |
+
+---
+*Based on OfficeCLI v1.0.97*
