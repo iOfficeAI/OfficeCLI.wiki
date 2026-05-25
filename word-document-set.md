@@ -15,7 +15,7 @@ Set document-level metadata and page setup properties.
 | `description` | text | Description |
 | `category` | text | Category |
 | `lastModifiedBy` | text | Last modifier |
-| `revision` | text | Revision number |
+| `revisionNumber` | integer | Per-save counter on `docProps/core.xml` (surfaced in Word's *File → Info → Properties → Revision number*). Renamed from `revision` in v1.0.98 so the `revision` namespace is free for tracked changes — see [Word: Revision](word-revision). |
 | `defaultFont` | font name | Default document font |
 | `pageBackground` / `background` | hex color | Page background |
 | `pageWidth` | integer (twips) | Page width |
@@ -144,4 +144,4 @@ officecli set report.docx / --prop protection=none
 > **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
 
 ---
-*Based on OfficeCLI v1.0.73*
+*Based on OfficeCLI v1.0.98*

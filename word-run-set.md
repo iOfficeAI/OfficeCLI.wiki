@@ -27,7 +27,8 @@ Modify run character formatting, text content, and inline features.
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
 | `underline.color` | hex color | Underline color, distinct from the run text color. (Also available on pptx run.) |
 | `position` | half-points (e.g. `4` for +2pt) | Baseline offset via `<w:position w:val>` (ST_SignedHpsMeasure). Distinct from `vertAlign=super|sub` — keeps full size and offsets by exact half-points. |
-| `trackChange` | `ins` / `del` / `format` | Track-change wrapper. `ins`/`del` wrap the run in `<w:ins>`/`<w:del>`; `format` writes `<w:rPrChange>` inside the property block so the run still looks unmodified on the curated surface. Pair with `trackChange.author` and `trackChange.date`. |
+| `revision.type` | `ins` / `del` / `format` / `moveFrom` / `moveTo` | Track-change creation. `ins`/`del` wrap the run in `<w:ins>`/`<w:del>`; `format` writes `<w:rPrChange>` inside the property block; `moveFrom`/`moveTo` emit paired move-range markers. Pair with `revision.author` / `revision.date` / `revision.id`. Bare `revision=...` is rejected up-front. |
+| `revision.action` | `accept` / `reject` | Act on existing revisions. Use with the `/revision` selector — e.g. `set <doc> '/revision[@author=Alice]' --prop revision.action=accept`. Mixing `revision.action` with any creation key is rejected as ambiguous intent. |
 | `strike` | bool | Strikethrough |
 | `highlight` | color name or hex | Highlight |
 | `caps` / `allCaps` | bool | All caps |
@@ -80,4 +81,4 @@ officecli set report.docx /body/p[1]/r[1] --prop textOutline=none --prop w14shad
 ```
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.98*

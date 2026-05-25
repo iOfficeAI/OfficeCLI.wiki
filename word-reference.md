@@ -59,6 +59,15 @@ Paragraphs have auto-assigned `w14:paraId` and `w14:textId` for stable addressin
 - `docPr` IDs are auto-deduped on open
 - Get output now returns stable ID paths (e.g., `p[@paraId=...]` instead of `p[N]`)
 
+## Tracked changes (revisions)
+
+See [Word: Revision](word-revision) for the full surface. Quick recap:
+
+- `revision.type` creates a revision (`ins` / `del` / `format` / `moveFrom` / `moveTo`)
+- `revision.action` acts on one (`accept` / `reject`) — typically via the `/revision` selector
+- Per-target accept/reject: `set <doc> '/revision[@author=Alice][@type=ins]' --prop revision.action=accept`
+- `revisionNumber` (renamed from `revision` in v1.0.98) is the per-save counter on `docProps/core.xml`, *not* a tracked edit.
+
 ## Root containers
 
 `get /` enumerates these root-level containers (mirroring the `/numbering` pattern). This is the surface that `dump` walks when emitting a replayable batch script:

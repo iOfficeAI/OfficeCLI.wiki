@@ -13,7 +13,7 @@ officecli create <file> [--type <type>]
 Creates a new blank Office document at the specified path. The document type is inferred from the file extension, or can be explicitly specified with `--type`. If the file has no extension but `--type` is provided, the appropriate extension is appended automatically.
 
 The created document contains the minimal required structure:
-- **DOCX**: Document with an empty body
+- **DOCX**: Document with an empty body. Stamps `compatibilityMode=15` and Word-2013+ companion `compatSettings` so the file does not open in Mac Word's Compatibility Mode.
 - **XLSX**: Workbook with one sheet ("Sheet1") containing empty sheet data
 - **PPTX**: Presentation with a slide master, theme, and 4 slide layouts
 
