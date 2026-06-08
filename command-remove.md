@@ -25,6 +25,23 @@ Removes the element at the specified DOM path from the document. The element and
 |------|------|:--------:|---------|-------------|
 | `--shift` | string | No | - | (Excel cell only) Shift surrounding cells to fill the gap: `left` or `up` — matches Excel UI's *Delete Cells…* dialog. Scope is the affected row (`left`) or column (`up`) only; for full-band delete with all metadata (formula refs across the whole sheet, mergeCells, CF/DV/hyperlinks/tables) adjusted symmetrically, target a `/Sheet/row[N]` or `/Sheet/col[L]` path instead. |
 
+## Selectors
+
+`remove` accepts the same CSS-like selectors as `query` and `set`, including boolean `and` / `or`:
+
+```bash
+# Remove all rows where Salary > 5000 (Excel; shift-safe)
+officecli remove data.xlsx 'Sheet1!row[Salary>5000]'
+
+# Remove every revision authored by Bob (Word)
+officecli remove report.docx '/revision[@author=Bob]'
+
+# Boolean combination
+officecli remove data.xlsx 'Sheet1!cell[type=error or value<0]'
+```
+
+Bare unscoped selectors (no element type, no `/` prefix) are rejected for agent safety — the selector must clearly name what it targets.
+
 ## Examples
 
 ```bash

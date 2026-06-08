@@ -2,7 +2,9 @@
 
 Add conditional formatting rules for dynamic cell styling.
 
-**Path:** `/{SheetName}`
+**Path:** `/{SheetName}` (range may also be appended to the path tail — e.g. `/Sheet1/B2:B100`)
+
+> **Path-tail range (v1.0.105+):** if the path includes a range suffix, it overrides the `sqref=` property. Useful for selector-driven scripting: `add data.xlsx /Sheet1/B2:B100 --type conditionalformatting --prop type=databar --prop color=638EC6` is equivalent to passing `--prop sqref=B2:B100`.
 
 ## Shared properties
 
@@ -131,4 +133,4 @@ officecli add data.xlsx /Sheet1 --type cf \
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.105*

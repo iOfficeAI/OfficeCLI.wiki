@@ -46,6 +46,15 @@ officecli remove report.docx /body/p[5] --prop revision.author=Alice
 
 `set` + `revision.type` also extends to `sectPrChange` / `tblPrChange` / `trPrChange` / `tcPrChange`, and table-level set + revision captures `tblGridChange` when the parent grid mutates. Per-row `tblPrExChange` cascades so Mac Word renders table-level revisions.
 
+## Tracked Find & Replace
+
+`set --find … --replace … --prop revision.author=…` performs a Word-UI-style tracked Find&Replace: matched text is wrapped as `<w:del>` (original) + `<w:ins>` (replacement) with the supplied author/date attribution.
+
+```bash
+officecli set report.docx / --find draft --replace final \
+  --prop revision.author=Alice --prop revision.date=2026-05-25T10:00:00Z
+```
+
 ## Acting on revisions
 
 Whole-document accept/reject:
@@ -105,4 +114,4 @@ Query covers the full revision type set: `ins`, `del`, `format`, `moveFrom`, `mo
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.98*
+*Based on OfficeCLI v1.0.105*

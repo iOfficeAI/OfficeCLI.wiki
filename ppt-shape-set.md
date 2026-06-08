@@ -180,6 +180,11 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
   WARNING: Same position as Title 1
 ```
 
+## v1.0.105 additions
+
+- Animation effect aliases: `fadeIn` / `fadeOut` accepted as aliases for `fade` with the appropriate preset class.
+- All selector verbs (`query`/`set`/`remove`) now share the boolean and/or filter engine on shape paths.
+
 ## v1.0.97 additions (animations, effects, text)
 
 - **`underline.color`** on run text properties (also available on docx run) — sets a color for the underline distinct from the text color.

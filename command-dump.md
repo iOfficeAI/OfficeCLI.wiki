@@ -80,6 +80,7 @@ officecli batch rebuilt.docx --input /tmp/r.json
 - `--out -` is treated as stdout (not a file literally named `-`).
 - With `--json`, the envelope's `data` carries `outputFile` + `itemCount` metadata, not a bare path.
 - TOC PAGEREF page numbers are preserved on round-trip but **not recalculated** — run [`refresh`](command-refresh) afterward to update them.
+- **Envelope warnings:** auxiliary parts not covered by the dump emitter (e.g. unsupported pptx custom parts, docx custom XML islands) surface as warnings in the JSON envelope. Replay still succeeds; the warning tells you what won't round-trip.
 
 ## See Also
 

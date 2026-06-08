@@ -5,7 +5,7 @@ Query document elements using CSS-like selectors.
 ## Synopsis
 
 ```
-officecli query <file> <selector> [--json]
+officecli query <file> <selector> [--find <text>] [--json]
 ```
 
 ## Description
@@ -23,6 +23,7 @@ Searches the document for elements matching a CSS-like selector expression. Retu
 
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
+| `--find` | string | No | - | Case-insensitive text/value substring filter — hard rename of the legacy `--text` flag. |
 | `--json` | bool | No | `false` | Output as structured JSON |
 
 ## Selector Syntax
@@ -38,7 +39,10 @@ Searches the document for elements matching a CSS-like selector expression. Retu
 | `<=` | Less or equal (numeric) | `[size<=12pt]` |
 
 Notes:
-- Can combine: `shape[fill=FF0000][size>=24pt]`
+- Can combine: `shape[fill=FF0000][size>=24pt]` (implicit AND)
+- **Boolean `and` / `or`:** `cell[value>5000 or value<100]`, `cell[(type=Number or type=Date) and value>0]`. Applies to `query`, `set`, and `remove` across all three formats via the shared filter engine.
+- **Has-attribute exists:** `[link]` matches any element where the attribute is present and non-empty.
+- **Excel row-by-column-name:** `Sheet1!row[Salary>5000]` matches rows where the named column's value satisfies the predicate (also works on detected header-row tables). OR'd table-column predicates inside `row[…]` fail loud, never silent.
 - Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
 - Dimension-aware: compares `2cm` vs `1in` correctly
 - Special keys `text` and `type` match node content and type
@@ -139,4 +143,4 @@ Each element in the `Results` array is a DocumentNode with the same fields as de
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.105*

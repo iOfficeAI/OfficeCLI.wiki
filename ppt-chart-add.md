@@ -110,6 +110,18 @@ officecli add slides.pptx /slide[1] --type chart --prop chartType=stock --prop c
 ```
 
 ---
+## Chart series add / remove
+
+Per-series add and remove on `/slide[N]/chart[M]/series[K]`:
+
+```bash
+# Append a new series (clones last c:ser structure; theme palette color auto-assigned)
+officecli add deck.pptx /slide[1]/chart[1] --type series --prop name="2026" --prop data="100,200,150,300"
+
+# Remove a series (survivors renumbered)
+officecli remove deck.pptx /slide[1]/chart[1]/series[2]
+```
+
 ## Chart animations
 
 Chart paths support animation Add/Set/Query/Remove:
