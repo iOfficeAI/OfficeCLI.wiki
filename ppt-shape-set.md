@@ -180,6 +180,10 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
   WARNING: Same position as Title 1
 ```
 
+## v1.0.112 additions
+
+- **Text `highlight`** — runs accept `highlight=COLOR` (hex or name) on Add, Set, and Get, and the color renders in `view html`. Writes `<a:highlight>` on `a:rPr` with valid `ST_HexColorRGB`.
+
 ## v1.0.105 additions
 
 - Animation effect aliases: `fadeIn` / `fadeOut` accepted as aliases for `fade` with the appropriate preset class.
@@ -197,4 +201,4 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
 - **Slide transitions**: 12 new PowerPoint 2013+ p15 preset transitions in addition to morph/p14
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.112*

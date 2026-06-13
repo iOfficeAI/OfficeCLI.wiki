@@ -18,7 +18,7 @@ The dump is portable: unstable IDs (`paraId` / `rsidR` / `textId`) and derived `
 
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
-| `file` | path | Yes | - | Document path — `.docx` (full coverage) or `.pptx` (text + tables + pictures + charts + notes + theme/master/layout raw + OLE/3D/video/audio/SmartArt via add-part round-trip + morph/p14/p15 transitions + motion-path animations) |
+| `file` | path | Yes | - | Document path — `.docx` (full coverage including embedded OLE objects, floating/anchored charts, chart userShapes overlays, multi-section header/footer references, data-bound content controls, multi-paragraph SDT inlined-parts, legacy form fields, cross-paragraph field chains in table cells, picture margin-edge relative positions, text-wrapping break `clear`, footnote/endnote indent overrides) or `.pptx` (text + tables + pictures + charts + notes + theme/master/layout raw + OLE/3D/video/audio/SmartArt via add-part round-trip + morph/p14/p15 transitions + motion-path animations) |
 | `path` | string | Yes | - | DOM path to dump. `/` emits the whole document; subtree paths emit just that subtree without bundling sibling resources. Supported: `/`, `/body`, `/body/p[N]`, `/body/tbl[N]`, and resource parts `/theme`, `/settings`, `/numbering`, `/styles`. Subtree emit uses `last()` xpath predicates so the script is safe to replay onto non-blank documents. |
 
 ## Options

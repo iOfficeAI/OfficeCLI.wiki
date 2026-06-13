@@ -54,6 +54,7 @@ officecli validate slides.pptx
 
 - The `raw-set` and `add-part` commands automatically validate before and after modification, reporting any new errors introduced.
 - Validation checks structural correctness against the OpenXML schema. It does not check content quality (use `view issues` for that).
+- **Content Types manifest check (v1.0.112+):** flags packages whose `[Content_Types].xml` declares parts only via `<Override>` and omits `<Default Extension="rels">`. Such packages are OPC-legal but refused by Word ("file may be corrupt"); adding the rels Default fixes it.
 
 ## See Also
 
@@ -62,4 +63,4 @@ officecli validate slides.pptx
 - [view](command-view) - Use `issues` mode for content quality checks
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.112*

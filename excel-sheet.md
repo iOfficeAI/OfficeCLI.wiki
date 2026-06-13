@@ -53,5 +53,9 @@ officecli set data.xlsx /Sheet1 --prop sort="A asc, D desc" --prop sortHeader=tr
 officecli remove data.xlsx /Sheet2
 ```
 
+## Empty-cell bloat filter (open)
+
+Sheets that declare millions of value-less / formula-less / style-less empty cells balloon the SDK DOM to GBs. v1.0.112+ strips them at open time (lossless — Excel/LibreOffice discard such cells on load too). Gating is automatic: normal files use the original direct-stream path; bloated files operate on a slimmed in-memory copy and write back to the backing file on save/close, so mid-session snapshots and final closes still hit disk.
+
 ---
-*Based on OfficeCLI v1.0.66*
+*Based on OfficeCLI v1.0.112*
