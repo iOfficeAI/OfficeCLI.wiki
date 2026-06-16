@@ -9,6 +9,7 @@ Addable element types in Excel documents.
 | `sheet` | - | `/` | [Excel-Sheet-Add](excel-sheet-add) |
 | `cell` | - | `/{SheetName}` | [Excel-Cell-Add](excel-cell-add) |
 | `row` | - | `/{SheetName}` | [Excel-Cell-Add](excel-cell-add) |
+| `col` | `column` | `/{SheetName}` | [Excel-Cell-Add](excel-cell-add) |
 | `validation` | `datavalidation` | `/{SheetName}` | [Excel-Validation-Add](excel-validation-add) |
 | `table` | `listobject` | `/{SheetName}` | [Excel-Table-Add](excel-table-add) |
 | `comment` | `note` | `/{SheetName}` | [Excel-Comment-Add](excel-comment-add) |
