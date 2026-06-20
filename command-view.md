@@ -35,7 +35,7 @@ Displays document content in one of five modes. Read-only.
 | `--screenshot-width` | int | No | - | Screenshot pixel width (screenshot mode) |
 | `--screenshot-height` | int | No | - | Screenshot pixel height (screenshot mode) |
 | `--grid` | int | No | - | Render multiple slides as a thumbnail grid of N columns (screenshot mode, pptx only) |
-| `--render` | string | No | `auto` | Word rendering path: `auto`, `native`, `html` (docx screenshot/stats only). `native` uses the OS Word backend on Windows; `html` forces the cross-platform HTML pipeline; `auto` prefers native when available. |
+| `--render` | string | No | `auto` | Rendering path for screenshot/stats: `auto`, `native`, `html`. `native` uses the OS Word backend (docx) or installed PowerPoint app (pptx) on Windows; `html` forces the cross-platform HTML pipeline; `auto` prefers native when available. |
 | `--page-count` | bool | No | `false` | Stats mode: report total page count (Word native when available, headless-browser HTML fallback otherwise) |
 
 ## View Modes
@@ -48,7 +48,7 @@ Displays document content in one of five modes. Read-only.
 | `stats` | `s` | Statistics (style distribution, font usage, etc.) |
 | `issues` | `i` | Detected formatting/content/structure problems |
 | `html` | `h` | HTML preview (PowerPoint only) — outputs to stdout by default, or opens in browser with `--browser` |
-| `screenshot` | - | PNG screenshot of the document. Renders the same HTML preview as `html` mode, then captures it via a headless browser (Playwright / Chrome / Edge / Firefox auto-detect) and writes the PNG. Defaults to first page/slide; use `--start`/`--end` for a range. Supports `-o`, `--screenshot-width/-height`, and (pptx only) `--grid N` for thumbnail grids. Available for pptx / xlsx / docx. |
+| `screenshot` | - | PNG screenshot of the document. With `--render native` on Windows, exports through the installed Office app (docx → Word, pptx → PowerPoint). Otherwise renders the HTML preview and captures it via a headless browser (Playwright / Chrome / Edge / Firefox auto-detect). Defaults to first page/slide; use `--start`/`--end` for a range — pptx native stitches multiple slides vertically. Supports `-o`, `--screenshot-width/-height` (custom width keeps the slide aspect ratio; pptx default is the slide's 96-DPI native pixels), and (pptx only) `--grid N` for thumbnail grids. |
 | `svg` | `g` | SVG render of a single slide (pptx). Use `--start N` to pick the slide. Inlines KaTeX for math. With `--browser`, opens in default browser; otherwise stdout. Format-handler plugins (e.g. `.hwpx`) can also serve SVG via the plugin's `ViewAsSvg`. |
 | `pdf` | - | Export the document to PDF via an installed `exporter` plugin. `--out <path>` controls the output (defaults to sibling `<file>.pdf`). File lock is released before the plugin runs. |
 | `forms` | `f` | List interactive form fields. Available for format-handler plugins that implement `ViewAsFormsJson`. |
@@ -88,6 +88,7 @@ The `issues` mode detects formatting, content, and structure problems in the doc
 Detected issue classes include:
 
 - **Text overflow** (PPT shapes, Excel wrapText cells) — emitted as `Format` / `Warning`, ID prefix `O`. Includes a suggestion such as `suggest.height=2.5cm` (PPT) or `suggest.rowHeight=…pt per row` (Excel merged cells). This replaces the former standalone `check` command.
+- **Low contrast** (PPT shapes with explicit dark text on the shape's own explicit dark `solidFill`) — `Format` / `Warning`, subtype `low_contrast`. Compares the shape's own srgbClr fill against its explicit run colors (skips scheme/inherited/translucent/lumMod runs, so false positives are rare). Filterable: `view <file> issues --type low_contrast`.
 - **Missing alt text** on images (PPT) — `Format` / `Info`, ID prefix `F`.
 - **Inconsistent fonts** within a single text box (PPT) — `Format` / `Info`, ID prefix `F`.
 - **Slide without a title** (PPT) — `Structure` / `Warning`, ID prefix `S`.
@@ -198,9 +199,12 @@ officecli view deck.pptx screenshot --start 1 --end 4 --grid 2 -o overview.png -
 # Word doc — native (Word) on Windows, HTML otherwise
 officecli view report.docx screenshot --render auto -o page1.png
 
+# PowerPoint slide range — native PPT export on Windows, stitched vertically
+officecli view deck.pptx screenshot --render native --start 1 --end 4 -o overview.png
+
 # Page count
 officecli view report.docx stats --page-count
 ```
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.116*

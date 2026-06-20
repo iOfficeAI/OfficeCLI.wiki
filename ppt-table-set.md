@@ -12,6 +12,8 @@ Modify table, row, and cell properties including style, dimensions, text, and fo
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
 | `name` | text | Table name |
+| `zorder` / `z-order` / `order` | `front` / `back` / `forward` / `backward` / `+1` / `-1` / absolute index | Re-stack the table within the slide shape tree (same vocabulary as shape/picture/chart). |
+| `rowHeight` | EMU or unit-qualified | Uniform row height for every row (parity with per-row `tr[R] --prop height`). |
 
 Style presets: `medium1`–`medium4`, `light1`–`light3`, `dark1`–`dark2`, `none`. v1.0.97 also ships a built-in PowerPoint table-style catalogue — pass any of PowerPoint's named styles (`Themed Style 1 - Accent 1`, `Medium Style 2 - Accent 3`, …) or a `{8EC20E35-…}` GUID.
 
@@ -96,4 +98,4 @@ officecli set slides.pptx /slide[1]/table[1]/tr[1]/tc[1] --prop gridSpan=3
 | Cell `--from` | `add /slide[N]/table[M]/tr[R]/tc[C] --from <other-cell-path>` | Copy a cell's value + formatting from another table cell. |
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.116*
