@@ -90,6 +90,7 @@ Modify an existing chart's properties.
 | `plotArea.border`/`plotBorder` | border format | Plot area border |
 | `x`, `y` | EMU or units | Chart position (top-left corner) |
 | `width`, `height` | EMU or units | Chart size |
+| `anchor` | range (e.g. `F5:N25`) | Move + resize the chart in place by mutating its `TwoCellAnchor`. Takes precedence over `x`/`y`/`width`/`height` (mirrors chart Add). Works on standard and extended charts (pareto/histogram/…). Series remain immutable after create — use remove + add. |
 
 **Extended chart types (`cx:chart` — histogram, funnel, treemap, sunburst, boxWhisker):**
 All properties above are supported on extended charts via the same `set` command, plus each cx type has its own knob vocabulary. For the complete histogram vocabulary (binning + styling + layout + axis scaling + plot/chart area fills + shadows + legend + data labels), see the dedicated page:

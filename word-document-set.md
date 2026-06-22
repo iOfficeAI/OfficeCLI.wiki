@@ -85,6 +85,8 @@ Set document-level metadata and page setup properties.
 | `evenAndOddHeaders` | `true`/`false` | Different odd/even headers |
 | `defaultTabStop` | integer (twips) | Default tab stop |
 | `autoHyphenation` | `true`/`false` | Enable automatic hyphenation |
+| `updateFields` / `updateFieldsOnOpen` | `true`/`false` | Writes `<w:updateFields w:val="true"/>` so Word recomputes every field (TOC / PAGE / NUMPAGES / SEQ / PAGEREF) on open instead of showing the stale write-time cache. Settable on `/` or `/settings`. |
+| `recalcFields` | `seq` | Compute and write field caches officecli can evaluate without a layout engine — currently SEQ numbering (Figure/Table 1,2,3… counted in body document order, honouring `\n` / `\c` / `\r` and arabic/roman/alphabetic formats). PAGE/PAGEREF/TOC page numbers need pagination — pair with `updateFields=true` to defer those to Word, or run [`refresh`](command-refresh). Heading-relative SEQ (`\s`) and SEQ outside the body are left for Word. |
 | `displayBackgroundShape` | `true`/`false` | Display background shape |
 | `doNotDisplayPageBoundaries` | `true`/`false` | Hide page boundaries |
 | `removePersonalInfo` | `true`/`false` | Remove personal info |
@@ -144,4 +146,4 @@ officecli set report.docx / --prop protection=none
 > **See also:** [Form Field](word-formfield) for creating and filling text/checkbox/dropdown form fields.
 
 ---
-*Based on OfficeCLI v1.0.98*
+*Based on OfficeCLI v1.0.117*

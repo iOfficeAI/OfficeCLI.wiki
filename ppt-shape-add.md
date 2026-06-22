@@ -37,7 +37,7 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `rotation` | `0` | Degrees |
 | `opacity` | - | 0-1 |
 | `list` | - | `bullet`, `dash`, `arrow`, `check`, `star`, `numbered`, `alpha`, `roman`, `none` |
-| `link` | - | Hyperlink: external URL, or internal slide-jump: `slide[N]`, `firstslide`, `lastslide`, `nextslide`, `previousslide` |
+| `link` | - | Hyperlink: external URL, or internal slide-jump: `slide[N]`, `firstslide`, `lastslide`, `nextslide`, `previousslide`, `endshow` |
 | `tooltip` | - | Hyperlink tooltip text (shown on hover) |
 | `spacing` / `charSpacing` / `letterSpacing` | - | Character spacing (points) |
 | `indent` | - | Paragraph first-line indent (EMU or units) |
