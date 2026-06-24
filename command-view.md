@@ -34,7 +34,7 @@ Displays document content in one of five modes. Read-only.
 | `-o` / `--out` | path | No | - | Output file path (screenshot mode) |
 | `--screenshot-width` | int | No | - | Screenshot pixel width (screenshot mode) |
 | `--screenshot-height` | int | No | - | Screenshot pixel height (screenshot mode) |
-| `--grid` | int | No | - | Render multiple slides as a thumbnail grid of N columns (screenshot mode, pptx only) |
+| `--grid` | int / bare flag | No | - | Render multiple pages/slides as a thumbnail contact sheet of N columns (screenshot mode, docx + pptx). Bare `--grid` (no value) auto-picks a column count from page/slide count. On Windows, pptx renders through native PowerPoint and docx through real Word when `--render native|auto`. |
 | `--render` | string | No | `auto` | Rendering path for screenshot/stats: `auto`, `native`, `html`. `native` uses the OS Word backend (docx) or installed PowerPoint app (pptx) on Windows; `html` forces the cross-platform HTML pipeline; `auto` prefers native when available. |
 | `--page-count` | bool | No | `false` | Stats mode: report total page count (Word native when available, headless-browser HTML fallback otherwise) |
 
@@ -202,9 +202,13 @@ officecli view report.docx screenshot --render auto -o page1.png
 # PowerPoint slide range — native PPT export on Windows, stitched vertically
 officecli view deck.pptx screenshot --render native --start 1 --end 4 -o overview.png
 
+# Contact sheet — auto column count, one tile per page/slide
+officecli view report.docx screenshot --grid -o contact.png
+officecli view deck.pptx screenshot --grid 4 -o contact.png
+
 # Page count
 officecli view report.docx stats --page-count
 ```
 
 ---
-*Based on OfficeCLI v1.0.116*
+*Based on OfficeCLI v1.0.119*
