@@ -22,6 +22,17 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Slicer](excel-slicer) | `/{SheetName}/slicer[N]` | [add](excel-slicer), get, query, remove |
 | [Sort](excel-sort) | `/{SheetName}` or `/{SheetName}/A1:D50` | [set](excel-sort) (sort/sortHeader properties) |
 | [OLE Object](excel-ole) | `/{SheetName}/ole[N]` | [add](command-add-excel#ole--embedded-object), [set](excel-ole#set), [get](excel-ole#get-attributes), [query](excel-ole#query) (no remove yet) |
+| [Chart Axis](excel-chart-axis) | `/{SheetName}/chart[N]` (axis context) | [set](excel-chart-axis), get |
+| [Chart Series](excel-chart-series) | `/{SheetName}/chart[N]/series[K]` | [add](excel-chart-series), set, get, remove |
+| [CF: Extended subtypes](excel-cfextended) | `/{SheetName}/cf[N]` | [add](excel-cfextended), get |
+| [CF: Contains Text](excel-containstext) | `/{SheetName}/cf[N]` | [add](excel-containstext), get |
+| [CF: Duplicate Values](excel-duplicatevalues) | `/{SheetName}/cf[N]` | [add](excel-duplicatevalues), get |
+| [CF: Unique Values](excel-uniquevalues) | `/{SheetName}/cf[N]` | [add](excel-uniquevalues), get |
+| [Row Break](excel-rowbreak) | `/{SheetName}/rowbreak[N]` | [add](excel-rowbreak), set, get, query, remove |
+| [Column Break](excel-colbreak) | `/{SheetName}/colbreak[N]` | [add](excel-colbreak), set, get, query, remove |
+| [Page Break](excel-pagebreak) | `/{SheetName}/rowbreak[N]`, `/{SheetName}/colbreak[N]` | [add](excel-pagebreak), set, get, query, remove |
+| [Detected Table](excel-detectedtable) | `/{SheetName}/A1:C10` | [get](excel-detectedtable) (read-only) |
+| [Row](excel-row) | `/{SheetName}/row[N]` | [add](excel-row), set, get, query, remove |
 
 ## Path Notation
 
@@ -91,9 +102,13 @@ officecli set data.xlsx / --prop title="Q4 Report" --prop author="John Doe"
 
 ## Formula Evaluation
 
-OfficeCLI includes a built-in formula evaluator with 150+ functions. Formulas are automatically evaluated at write time and results cached in the workbook.
+OfficeCLI includes a built-in formula evaluator with 350+ functions. Formulas are automatically evaluated at write time and results cached in the workbook.
 
-**Supported categories:** Math (42), Trig (16), Statistical (15), Logical (11), Text (27), Lookup (6: VLOOKUP, HLOOKUP, INDEX, MATCH, OFFSET, INDIRECT), Date/Time (18), Financial (12: FV, PV, PMT, IRR, etc.), Info (12), Conditional aggregation (8: SUMIF, COUNTIF, AVERAGEIF, etc.), Conversion (12).
+**Supported categories:** Math & aggregation (44), Trig (16), Statistical (21) + statistical distributions / tests / regression (100+: `NORM.DIST`, `T.TEST`, `LINEST`, ...), Logical (14), Text (34), Lookup & reference (17: `VLOOKUP`, `XLOOKUP`, `INDEX`, `MATCH`, `OFFSET`, `INDIRECT`, ...), Dynamic arrays / spill (23: `FILTER`, `SORT`, `UNIQUE`, `SEQUENCE`, `LET`, `LAMBDA`, `MAP`, ...), Date/Time (22), Info (15), Conditional aggregation (8: `SUMIF`, `COUNTIF`, `MAXIFS`, ...), Financial (26: `FV`, `PV`, `IRR`, `XIRR`, ...), Securities / coupon bonds (22: `PRICE`, `YIELD`, `DURATION`, `COUPNUM`, ...), Database (12: `DSUM`, `DGET`, ...), Conversion (12), Engineering / complex numbers (33: `COMPLEX`, `IM*`, `BITAND`, ...).
+
+See **[Excel formula functions](excel-formula-functions)** for the full alphabetical catalog.
+
+Dynamic-array functions **spill** in Excel: the anchor formula is written with the dynamic-array metadata Excel needs to recompute and fill the spill region on open. OfficeCLI evaluates the anchor (top-left) value; the spilled cells are produced by Excel.
 
 **Reference styles supported:**
 - Single cell: `A1`, `Sheet2!B5`

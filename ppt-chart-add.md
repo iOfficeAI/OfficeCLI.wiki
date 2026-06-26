@@ -62,6 +62,36 @@ Add charts to a slide with data, series, and styling.
 | `overlap` | - | Bar overlap (-100 to 100) |
 | `view3d`/`camera`/`perspective` | - | 3D rotation: `"rotX,rotY,perspective"` e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | - | Area gradient fill: `"C1-C2[:angle]"` |
+| `autotitledeleted` | - | Suppress the auto-generated 'Chart Title' placeholder (`true`/`false`) |
+| `axisposition`/`axispos` | - | Convenience shortcut for axis tick label position / cross-between |
+| `bubbleScale`/`bubblescale` | - | Bubble chart scale (% of default). Bubble charts only |
+| `catAxisVisible`/`cataxis.visible` | - | Hide/show the category axis (`true`/`false`) |
+| `valaxisvisible`/`valaxis.visible` | - | Hide/show the value axis (`true`/`false`) |
+| `chartborder`/`chartarea.border` | - | Chart-area outer border line: `"color:width:dash"` or `"none"` |
+| `plotborder`/`plotarea.border` | - | Plot-area border line: `"color"`, `"color:width"`, `"color:width:dash"`, or `"none"` |
+| `combotypes`/`combo.types` | - | Rebuild as combo chart with per-series chart types, comma-separated (e.g. `"column,column,line"`) |
+| `crossBetween`/`crossbetween` | - | Category axis cross-between behavior (`between`/`midCat`) |
+| `crosses` | `autoZero` | Where the value axis crosses the category axis (`autoZero`, `max`, `min`) |
+| `crossesAt`/`crossesat` | - | Value-axis crossesAt value |
+| `decreaseColor` | - | Waterfall: negative bar color (add-time only) |
+| `increaseColor` | - | Waterfall: positive bar color (add-time only) |
+| `totalColor` | - | Waterfall: subtotal/total bar color (add-time only) |
+| `firstSliceAngle`/`firstsliceangle`/`sliceangle` | - | Pie/doughnut first slice angle (degrees) |
+| `gapdepth` | - | Depth gap between series in 3D bar/line/area charts (percent) |
+| `holeSize`/`holesize` | - | Doughnut hole size (10..90 percent). Doughnut charts only |
+| `labeloffset` | - | Category-axis label offset 0..1000 (percent of font height) |
+| `labelrotation` | - | Tick-label rotation in degrees (-90..90); `xaxis.*` targets category, `yaxis.*`/`valaxis.*` targets value |
+| `leaderlines`/`showleaderlines` | - | Show/hide leader lines connecting data labels to slices (pie/doughnut) |
+| `plotvisonly`/`plotvisibleonly` | - | If true, skip plotting hidden worksheet rows/columns |
+| `radarstyle` | - | Radar chart subtype: `standard`/`line`, `marker`, `filled`/`fill`. Radar charts only |
+| `scatterstyle` | - | Scatter chart subtype: `line`/`lineOnly`, `lineMarker`, `marker`/`markerOnly`, `smooth`/`smoothLine`, `smoothMarker`. Scatter charts only |
+| `serlines`/`serieslines` | - | Series lines on stacked bar charts (`true`/`false`) |
+| `shownegbubbles` | - | Render negative-valued bubbles. Bubble charts only |
+| `sizerepresents` | `area` | How bubble size value is mapped: `area`, `width`/`w`. Bubble charts only |
+| `ticklabelskip`/`tickskip` | - | Draw tick labels every Nth category (category axis) |
+| `title.overlay`/`titleoverlay` | - | If true, title overlays the plot area instead of reserving space above (`true`/`false`) |
+| `trendline` | - | Add trendline to every series: `type[:order]` or `type:forward:backward`. Types: `linear`, `exp`, `log`, `poly`, `power`, `movingAvg`; `none` clears |
+| `varyColors` | - | Vary colors by data point (`true`/`false`; single-series charts) |
 
 ## Chart Types
 

@@ -15,7 +15,9 @@ Add a named style definition for paragraphs, characters, tables, or numbering.
 | `next` | - | Next style ID |
 | `font`, `size`, `bold`, `italic`, `color` | - | Formatting |
 | `align` / `alignment`, `spaceBefore`, `spaceAfter`, `lineSpacing` | - | Paragraph settings |
-| `leftIndent` / `indentLeft` / `indent`, `rightIndent`, `firstLineIndent`, `hangingIndent` | - | Indents (twips or unit-qualified) — mirrors Set |
+| `spaceBeforeAuto`, `spaceAfterAuto` | - | Word's automatic same-style spacing toggles before/after paragraphs (bool) |
+| `font.asciiTheme` | - | Theme font binding for the ascii slot (`minorHAnsi`, `majorHAnsi`, …). Family: `font.hAnsiTheme`, `font.eaTheme`, `font.csTheme` |
+| `snapToGrid`, `topLinePunct`, `suppressAutoHyphens`, `suppressLineNumbers` | - | CJK grid snap, leading-punct compression, disable auto-hyphenation, exclude from line numbering (bool; Add/Set only, not surfaced on Get) |
 | `pbdr.*` | - | Paragraph borders (`style;size;color;space`); supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
 
 ## Examples

@@ -18,6 +18,7 @@ Insert document fields (page numbers, dates, mail merge, cross-references, etc.)
 | `bold` | - | Bold |
 | `color` | - | Font color (hex) |
 | `alignment` | - | Paragraph alignment (when parent is `/body`) |
+| `fldLock` | - | Field lock (`w:fldChar`/`w:fldSimple` `@w:fldLock`). When `true`, Word does NOT update the field on F9 / Update Field / recalc; the cached result stays put. Universal across field types. Preserved through a dump→batch round-trip. |
 
 ## Zero-parameter field types
 

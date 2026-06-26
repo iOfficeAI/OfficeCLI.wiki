@@ -19,6 +19,13 @@ Modify an existing style definition.
 | `alignment` | - | `left`, `center`, `right`, `justify` |
 | `spaceBefore` | - | Space before paragraph (integer) |
 | `spaceAfter` | - | Space after paragraph (integer) |
+| `spaceBeforeAuto` | - | Automatic same-style spacing before paragraphs (bool). Alias: `beforeAutospacing` |
+| `spaceAfterAuto` | - | Automatic same-style spacing after paragraphs (bool). Alias: `afterAutospacing` |
+| `font.asciiTheme` | - | Theme font binding for the ascii slot (`minorHAnsi`, `majorHAnsi`, …). Family: `font.hAnsiTheme`, `font.eaTheme`, `font.csTheme` |
+| `snapToGrid` | - | Snap to document grid for CJK layout (bool; Set only, not surfaced on Get) |
+| `topLinePunct` | - | Compress punctuation at the start of a line, CJK (bool; Set only, not surfaced on Get) |
+| `suppressAutoHyphens` | - | Disable automatic hyphenation in this style (bool; Set only, not surfaced on Get) |
+| `suppressLineNumbers` | - | Exclude this paragraph style from line numbering (bool; Set only, not surfaced on Get) |
 | `underline` | - | Underline style (`single`, `double`, `true`/`false`/`none`) |
 | `strike` | - | Strikethrough (bool). Alias: `strikethrough` |
 | `lineSpacing` | - | Line spacing (`1.5x` for multiplier, `18pt` for fixed) |

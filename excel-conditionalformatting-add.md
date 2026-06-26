@@ -27,6 +27,10 @@ All CF types accept these properties:
 | `direction` | `context` | Bar direction: `context` (default), `leftToRight`, `rightToLeft` |
 | `length` | | Length thresholds: `min:max` (e.g. `0:100`) |
 | `colors` | | Negative-bar fill colors when used with positive: `posColor:negColor` |
+| `axisColor` | | Data-bar axis color (separator between positive and negative bars), hex RGB. Get-readable. |
+| `axisPosition` | `automatic` | Data-bar axis position: `automatic`, `middle`, or `none`. Add-time only (not surfaced on Get). |
+| `minLength` | `0` | Minimum bar length as a percent of cell width. Get-readable. |
+| `maxLength` | `100` | Maximum bar length as a percent of cell width. Get-readable. |
 
 > **Get readback:** dataBar Get exposes `showValue`, `direction`, `length`, `colors`; `colorScale` Get exposes `midColor` along with min/max/midpoint; `cellIs` Get exposes `operator`, `formula`, `formula2`, and `dxfId`.
 

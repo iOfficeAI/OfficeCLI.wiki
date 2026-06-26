@@ -16,6 +16,13 @@ Returned attributes when getting a slide node.
 | `advanceTime` | string | Auto-advance delay in ms |
 | `advanceClick` | string | Whether click-to-advance is enabled |
 | `notes` | string | Speaker notes text |
+| `background.alpha` | number | Background fill alpha percent (0..100); surfaces when the resolved fill carries an alpha channel |
+| `background.crop` | string | Background image crop quad in `l,t,r,b` percent units |
+| `background.mode` | string | Background image fill mode (`tile`, `center`); emitted only when non-default |
+| `background.ref` | number | Theme background reference index (`bgRef/@idx`, e.g. 1001/1002/1003) when inheriting from the theme |
+| `background.scale` | number | Tile-fill scale percent; surfaces with `background.mode=tile` |
+| `matchedShapes` | number | Morph transition: number of shapes from the previous slide that matched on this slide |
+| `morphShapes` | number | Morph transition: number of candidate shapes considered for matching on this slide |
 
 ## Children
 

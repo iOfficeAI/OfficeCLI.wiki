@@ -18,6 +18,8 @@ Add an inline or floating image to the document.
 | `hRelative` | - | `margin`, `page`, `column` |
 | `vRelative` | - | `margin`, `page`, `paragraph` |
 | `behindText` | `false` | Floating image appears behind text |
+| `hAlign` | - | Relative horizontal alignment keyword for a floating picture (`left`, `center`, `right`, `inside`, `outside`) via positionH/align. Overrides `hPosition` when set |
+| `effectExtent` | `0,0,0,0` | Drawing visual overflow/effect margin (`wp:effectExtent`) as 4 comma-separated EMU ints: left,top,right,bottom. Round-trip prop emitted by `dump --format batch` (not by `get`) |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples

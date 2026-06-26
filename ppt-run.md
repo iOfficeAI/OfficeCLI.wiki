@@ -15,16 +15,18 @@ Text run within a paragraph.
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `text` | text | Run text |
-| `link` | URL | Hyperlink |
 | `font` | font name | Font family |
 | `size` | number (pt) | Font size |
 | `bold` | bool | Bold |
 | `italic` | bool | Italic |
 | `color` | hex RGB | Font color |
 | `underline` | `single`, `double`, `heavy`, `dotted`, `dash`, `wavy`, `none` | Underline style |
-| `strike` | `single`, `double`, `none` | Strikethrough |
 | `spacing` / `charSpacing` | points | Character spacing |
 | `baseline` | `super`, `sub`, `none`, or percentage | Baseline shift |
+| `kern` | int (hundredths of a point) | Minimum font size at which kerning applies; `0` disables, `1` enables for all sizes |
+| `textOutline` | `width:color`, or `none`/`false` | Text outline / glyph stroke |
+| `textOutline.color` | hex / named / `rgb(...)` / scheme token | Text outline color |
+| `textOutline.width` | pt/cm/in/emu | Text outline stroke width |
 
 ## Get Attributes
 
@@ -37,17 +39,20 @@ Text run within a paragraph.
 | `italic` | boolean | Italic |
 | `color` | string | Font color (hex) |
 | `underline` | string | Underline style |
-| `strike` | string | Strikethrough style |
-| `link` | string | Hyperlink URL |
 | `spacing` | number | Character spacing (points) |
 | `baseline` | string | Baseline shift |
+| `kern` | int | Minimum font size (hundredths of a point) at which kerning applies |
+| `textOutline` | string | Text outline / glyph stroke (`width:color`) |
+| `textOutline.color` | string | Text outline color (hex) |
+| `textOutline.width` | string | Text outline stroke width (`pt` suffix) |
+| `effective.font` | string | Inheritance-resolved font name (suppressed when `font` is set directly) |
+| `effective.bold` | boolean | Inheritance-resolved bold (suppressed when `bold` is set directly) |
+| `effective.color` | string | Inheritance-resolved text color, `#`-prefixed hex (suppressed when `color` is set directly) |
+| `effective.size` | string | Inheritance-resolved font size, unit-qualified e.g. `14pt` (suppressed when `size` is set directly) |
 
 ## Examples
 
 ```bash
-# Set hyperlink on a run
-officecli set pres.pptx /slide[1]/shape[1]/paragraph[1]/run[1] --prop link=https://example.com
-
 # Style a run
 officecli set pres.pptx /slide[1]/shape[1]/paragraph[1]/run[1] --prop bold=true --prop color=FF0000 --prop underline=wavy
 

@@ -42,6 +42,10 @@ Returned attributes when getting a chart node.
 | `majorTickMark` | string | Major tick style |
 | `minorTickMark` | string | Minor tick style |
 | `tickLabelPos` | string | Tick label position |
+| `catAxisVisible` | bool | Category axis visible |
+| `crossBetween` | string | Category axis cross-between behavior (`between`/`midCat`) |
+| `crosses` | string | Where value axis crosses category axis (`autoZero`/`max`/`min`) |
+| `crossesAt` | number | Value-axis crossesAt value |
 
 ### Gridlines
 
@@ -59,6 +63,10 @@ Returned attributes when getting a chart node.
 |-----------|------|-------------|
 | `dataLabels` | string | Comma-separated label components (`value`, `category`, `series`, `percent`) |
 | `labelPos` | string | Data label position |
+| `labelFont.size` | number | Data label font size (pt) — readback of the size slot inside `labelfont=` |
+| `labelFont.color` | string | Data label font color (hex) |
+| `labelFont.bold` | bool | Data label font bold flag (emitted only when true) |
+| `labelFont.name` | string | Data label font typeface |
 
 ### Line chart features
 
@@ -77,6 +85,13 @@ Returned attributes when getting a chart node.
 | `chartFill` | string | Chart area fill color (hex) |
 | `secondaryAxis` | string | Comma-separated series indices on secondary axis |
 | `view3d` | string | 3D rotation: `"rotX,rotY,perspective"` |
+| `bubbleScale` | integer | Bubble chart scale (% of default) |
+| `firstSliceAngle` | integer | Pie/doughnut first slice angle (degrees) |
+| `holeSize` | integer | Doughnut hole size (10..90 percent) |
+| `markercolor` | string | Marker fill color (hex), read from first series' marker fill |
+| `title.overlay` | bool | Title overlays the plot area |
+| `trendline` | string | Trendline spec on series |
+| `varyColors` | bool | Vary colors by data point |
 
 ## Series-level attributes
 

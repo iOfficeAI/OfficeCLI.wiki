@@ -32,8 +32,15 @@ Returned attributes when getting a shape node.
 | `line` | string | Outline color (hex) |
 | `lineWidth` | number | Outline width (pt) |
 | `lineDash` | string | Outline dash style (`solid`, `dash`, `dot`, `dashDot`) |
+| `line.gradient` | string | Gradient outline stop string (canonical readback key for `lineGradient`) |
+| `lineCap` | string | Line end cap style (`round`, `flat`, `square`) |
+| `lineJoin` | string | Line join style at corners (`round`, `bevel`, `miter`) |
+| `miterLimit` | integer | Miter join limit (1000ths of a percent) |
+| `cmpd` | string | Compound line style (`sng`, `dbl`, `thickThin`, `thinThick`, `tri`) |
+| `lineAlign` | string | Stroke alignment relative to path (`ctr`, `in`) |
 | `lineOpacity` | number | Outline opacity (`0`-`1`) |
 | `shadow` | string | Shadow (format: `"color-blur-angle-dist-opacity"`) |
+| `innerShadow` | string | Inner shadow (format: `"#RRGGBB-blur-angle-dist-opacity"`) |
 | `glow` | string | Glow (format: `"color-radius-opacity"`) |
 | `reflection` | string | Reflection style: `tight`, `half`, `full` |
 | `animation` | string | Animation effect (format: `effectName-class-durationMs`) |
@@ -44,6 +51,10 @@ Returned attributes when getting a shape node.
 | `autoFit` | string | Auto-fit mode (`normal`, `shape`, `none`) |
 | `align` | string | Horizontal text alignment (`left`, `center`, `right`, `justify`; default `left` when textBody exists) |
 | `spacing` | number | Character spacing (points) |
+| `kern` | integer | Minimum kerning size in 1/100 pt |
+| `fontScale` | integer | normAutofit font-scale in OOXML thousandths-of-percent (e.g. `75000`) |
+| `lnSpcReduction` | integer | normAutofit line-space reduction in OOXML thousandths-of-percent (e.g. `20000`) |
+| `srcRect` | string | Image-fill source crop `l,t,r,b` (perMille) when the blipFill carries a crop |
 | `baseline` | string | Baseline shift (`super`, `sub`, `none`, or percentage) |
 | `indent` | integer | Paragraph first-line indent (EMU) |
 | `marginLeft` | integer | Paragraph left margin (EMU) |
@@ -62,6 +73,10 @@ Returned attributes when getting a shape node.
 | `lineSpacing` | string | Line spacing: `"1.5x"` (percent) or `"18pt"` (fixed points) |
 | `spaceBefore` | string | Space before paragraph (e.g. `"12pt"`) |
 | `spaceAfter` | string | Space after paragraph (e.g. `"6pt"`) |
+| `effective.size` | length | Inheritance-resolved font size walked up placeholder→layout→master→defaults; suppressed when `size` is set directly on the shape |
+| `effective.size.src` | string | Path of the cascade layer that supplied `effective.size` |
+
+> **Note:** The read-only `effective.*` family surfaces inheritance-resolved values for cascaded run/paragraph props — `effective.size`, `effective.font`, `effective.color`, `effective.bold`, `effective.italic`, `effective.underline`, `effective.strike`, `effective.font.latin`, `effective.font.ea`, `effective.font.cs`, `effective.align`, `effective.lineSpacing`, `effective.spaceBefore`, `effective.spaceAfter`, and `effective.direction`. Each value is resolved by walking placeholder→layout→master→presentation defaults, and is suppressed when the corresponding direct key is set on the shape. Every key pairs with an `effective.<key>.src` companion naming the cascade layer (path) that wrote the value.
 
 > **Note:** When shape-level effects (`shadow`, `glow`, `reflection`, `softEdge`) are empty (e.g., for `fill=none` shapes), get reads text-level effects as a fallback.
 

@@ -26,6 +26,7 @@ Canonical Format schema (cross-format consistent):
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
+| `objectType` | string | Kind of embedded object (e.g., `ole`) |
 | `progId` | string | OLE ProgID (e.g., `Visio.Drawing.15`, `Excel.Sheet.12`, `Word.Document.12`, `Package`, `Equation.3`) |
 | `contentType` | string | MIME type of the embedded content |
 | `fileSize` | number | Size of embedded binary (bytes) |

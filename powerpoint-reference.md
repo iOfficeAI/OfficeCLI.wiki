@@ -28,6 +28,10 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Zoom](ppt-zoom) | `/slide[N]/zoom[M]` | [add](ppt-zoom-add), set, get, query, remove |
 | [3D Model](ppt-3dmodel) | `/slide[N]/model3d[M]` | [add](ppt-3dmodel-add), set, get, remove |
 | [OLE Object](ppt-ole) | `/slide[N]/ole[M]` | [add](command-add-ppt#ole--embedded-object), [set](ppt-ole#set), [get](ppt-ole#get-attributes), [query](ppt-ole#query), [remove](ppt-ole#remove) |
+| [Modern Comment](ppt-moderncomment) | `/slide[N]/modernComment[K]` | [add](ppt-moderncomment), set, get, query, remove |
+| [Animation](ppt-animation) | `/slide[N]/shape[M]/animation[K]`, `/slide[N]/chart[M]/animation[K]` | [add](ppt-animation), set, get, query, remove |
+
+> **Slide Master / Slide Layout get readback:** in addition to `name` and `shapes`, `get /slidemaster[N]` returns `layoutCount` (number of layouts under the master) and `shapeCount` (background Shape + Picture count on the master's shape tree).
 
 ## Path Shortcuts
 

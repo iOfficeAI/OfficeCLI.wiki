@@ -20,6 +20,8 @@ Connector lines between shapes or standalone lines on slides.
 | `lineWidth` / `line.width` | points | Line width |
 | `lineColor` / `line.color` | hex RGB | Line color |
 | `lineDash` / `line.dash` | dash style | Line dash style |
+| `lineJoin` / `linejoin` / `line.join` | `round`, `bevel`, `miter` | Line join style at corners (accepts compound `miter:<lim>`) |
+| `miterLimit` / `miterlimit` / `miter.limit` / `line.miterlimit` | number (1000ths of a percent) | Miter join limit (e.g. `800000` = 800%); implies `lineJoin=miter` |
 | `lineOpacity` / `line.opacity` | 0-1 | Line opacity |
 | `rotation` / `rotate` | degrees | Rotation |
 | `preset` / `prstgeom` | preset name | Connector preset geometry |
@@ -36,6 +38,8 @@ Connector lines between shapes or standalone lines on slides.
 | `preset` | string | Connector preset type |
 | `lineWidth` | number | Line width (pt) |
 | `lineDash` | string | Line dash style |
+| `lineJoin` | string | Line join style (`round`, `bevel`, `miter`) |
+| `miterLimit` | number | Miter join limit (1000ths of a percent) |
 | `lineColor` | string | Line color (hex) |
 | `lineOpacity` | number | Line opacity (0-1) |
 | `rotation` | number | Rotation angle (degrees) |

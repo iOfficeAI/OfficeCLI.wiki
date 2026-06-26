@@ -39,6 +39,7 @@ Pivot-backed slicers — interactive filter controls attached to a pivot table f
 | `field` | string | Bound pivot field name |
 | `pivotTableName` | string | Name of bound pivot table |
 | `itemCount` | number | Total items in the cache |
+| `pivotCacheId` | number | Extension pivot cache id (x14 cacheField extension). Read-only — auto-assigned at slicer creation. |
 | `rowHeight` | string | Row height |
 | `columnCount` | number | Number of item columns |
 

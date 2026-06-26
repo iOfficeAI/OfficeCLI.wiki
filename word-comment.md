@@ -8,6 +8,12 @@ Review comment attached to a paragraph or run.
 
 - [add](word-comment-add) - Add review comments
 
+## Get attributes (read-only)
+
+| Attribute | Description |
+|-----------|-------------|
+| `anchoredTo` | Path of the paragraph or run the comment is anchored to (resolved from `CommentRangeStart`). |
+
 ## query
 
 ```bash

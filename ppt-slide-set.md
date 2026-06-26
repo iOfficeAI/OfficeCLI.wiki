@@ -9,6 +9,9 @@ Modify slide properties including background, transition, advance timing, and sp
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
 | `background` | color/gradient/image | Background |
+| `background.alpha` | `0`-`100` | Background fill alpha percent. On solid, rewrites color with alpha (= `background=RRGGBBAA`); on image, emits `<a:alphaModFix/>` |
+| `background.mode` | `stretch`, `tile`, `center` | Background image fill mode (default `stretch`); settable on an existing image background |
+| `background.scale` | `1`-`500` | Tile-fill scale percent (both axes); settable on an image background with `background.mode=tile` |
 | `transition` | transition format | Transition effect |
 | `advanceTime` | milliseconds | Auto-advance delay |
 | `advanceClick` | bool | Advance on click |
@@ -61,6 +64,8 @@ Morph: `morph` (byObject), `morph-byWord`, `morph-byChar`
 Directions: `left`, `right`, `up`, `down`, `in`, `out`, `horizontal`, `vertical`
 
 Speed: `slow`, `medium`, `fast`, or milliseconds
+
+> **Get readback:** the transition duration is surfaced on Get as `transitionDuration` (milliseconds). It is set indirectly through the combined shorthand `transition=TYPE[-DIR]-DUR_MS` (e.g. `transition=push-right-1500`), not as a standalone property.
 
 ## Examples
 

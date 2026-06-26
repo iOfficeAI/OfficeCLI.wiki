@@ -22,6 +22,9 @@ DrawingML text box (`w:drawing` → `wps:wsp` with `txBox="1"`). Carries an inne
 | `wrap` | Anchor wrap: `inline`, `square`, `tight`, `topAndBottom`, `behind`, `inFront` |
 | `alt` | Alt text |
 | `anchor.x` / `anchor.y` | Anchor offsets (floating layout) |
+| `hAlign` | Relative horizontal alignment (`<wp:align>`, replaces offset): `left`, `right`, `center`, `inside`, `outside` |
+| `textAnchor` | Vertical text anchor inside the box (`wps:bodyPr@anchor`): `t` (top, default), `ctr`, `b`, `just`, `dist` |
+| `inset.left` / `inset.top` / `inset.right` / `inset.bottom` | Internal text insets in EMU. Defaults: left/right `91440`, top/bottom `45720` |
 | `text` | Initial text content (single run shortcut) |
 | `rotation` / `rot` | Rotation in degrees |
 | `verticalText` / `vert` | `eaVert` (CJK vertical), `vert` (rotated 90°), `vert270`, `wordArtVert`, `wordArtVertRtl` |

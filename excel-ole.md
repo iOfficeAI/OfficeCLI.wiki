@@ -14,6 +14,15 @@ Aliases accepted in selectors and `--type`: `ole`, `oleobject`, `object`, `embed
 - [query](#query) - Find OLE objects by selector
 - remove - Not supported yet (use [raw-set](command-raw-excel) or re-create the sheet)
 
+## add round-trip carriers
+
+These keys are accepted on `add` only (Set/Get ignore them). They are emitted by `dump` alongside a data-URI `src` so a later `add` can rebuild the exact embedded part class — see [Add Excel](command-add-excel#ole--embedded-object) for full add syntax.
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `oleKind` / `olekind` | `package`, `object` | Whether the embedded payload is an Office package (`package` → `EmbeddedPackagePart`) or a generic object (`object` → `EmbeddedObjectPart`). Add-time only. |
+| `embedExt` / `embedext` | file extension (e.g. `xls`) | Target file extension for the embedded package part. Add-time only. |
+
 ## set
 
 **Path:** `/{SheetName}/ole[N]`

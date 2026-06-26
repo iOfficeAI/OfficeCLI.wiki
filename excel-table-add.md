@@ -16,6 +16,7 @@ Add a table (ListObject) for structured data ranges.
 | `totalRow` / `showTotals` | `false` | Show totals row (appended below data, does not overwrite last row) |
 | `totalsRowFunction` | | Per-column totals function, comma-separated. Tokens: `none`, `sum`, `average`, `count`, `max`, `min`, `stdDev`, `var`, `countNums`, `custom`. Each token also emits the matching `SUBTOTAL()` formula. |
 | `columns` | | Column names (comma-separated, e.g., `Name,Revenue,Quantity`) |
+| `autoExpand` | `false` | Auto-expand range downward through contiguous non-empty rows at Add time. |
 | `showBandedRows` | `true` | Banded row stripes |
 | `showBandedColumns` | `false` | Banded column stripes |
 | `showFirstColumn` | `false` | Emphasize first column |

@@ -24,6 +24,7 @@ Insert images on a slide with positioning and alt text.
 | `rotation` / `rot` | `0` | Rotation in degrees |
 | `link` | - | Hyperlink URL or `slide[N]` for in-presentation jump |
 | `tooltip` | - | Hyperlink tooltip text (requires `link`) |
+| `compressionState` | `none` | Blip compression target (`a:blip cstate`): `email`, `print`, `hqprint`, `screen`, `none`. Mirrors PowerPoint's Compress Pictures target use. |
 
 ## Examples
 

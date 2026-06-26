@@ -17,9 +17,11 @@ Add an embedded image to a worksheet.
 | `title` | | Picture title (`xdr:cNvPr@title`, distinct from alt text) |
 | `name` | `Picture {id}` | Override the auto-generated picture name (`xdr:cNvPr@name`) |
 | `rotation` | `0` | Rotation in degrees (±angles with wraparound; stored as 60000ths of a degree) |
-| `flip` / `flipH` / `flipV` / `flipBoth` | - | Flip: `flip=h|v|both`, or boolean aliases `flipH=true`, `flipV=true`, `flipBoth=true` |
+| `flip` / `flipH` / `flipV` / `flipBoth` | - | Flip: `flip=h\|v\|both`, or boolean aliases `flipH=true`, `flipV=true`, `flipBoth=true` |
 | `cropLeft` / `cropRight` / `cropTop` / `cropBottom` | `0` | Crop insets (percent, 0-100) — aliases for the dotted-path variants |
 | `anchor` | - | Cell-range anchor: `A1:E10` (spans the range) or `A1` (single-cell top-left). Alternative to `x`/`y`/`width`/`height`. |
+| `anchorMode` | - | Explicit anchor mode: `oneCell` / `twoCell` / `absolute`. Overrides any anchor= mode token. |
+| `srcRect` | - | Compound crop spec, e.g. `l=10,r=10,t=5,b=5`. Equivalent to `crop.l`/`crop.r`/`crop.t`/`crop.b`. |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples

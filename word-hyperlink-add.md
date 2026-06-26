@@ -10,6 +10,7 @@ Add a clickable link to an external URL within a paragraph.
 |----------|---------|-------------|
 | `url`/`href` | **(required)** | Target URL |
 | `text` | URL | Display text |
+| `tooltip` | - | Hover text (w:tooltip / ScreenTip) shown when the cursor rests on the link; supply on Add. Renders as the HTML title attribute in preview |
 | `font`, `size` | - | Formatting |
 | `bold` | - | Bold (bool) |
 | `italic` | - | Italic (bool) |

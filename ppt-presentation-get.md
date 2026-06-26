@@ -22,6 +22,21 @@ Get presentation-level properties and metadata.
 | `revision` | string | Revision number |
 | `created` | string | Creation date (ISO 8601) |
 | `modified` | string | Last modified date (ISO 8601) |
+| `extended.application` | string | Application identifier from `docProps/app.xml` (e.g. "Microsoft PowerPoint") |
+| `extended.applicationVersion` | string | AppVersion field from `docProps/app.xml` |
+| `extended.totalTime` | number | TotalTime field (minutes) from `docProps/app.xml` |
+| `extended.pages` | number | Pages count from `docProps/app.xml` |
+| `extended.words` | number | Words count from `docProps/app.xml` |
+| `extended.characters` | number | Characters count from `docProps/app.xml` |
+| `extended.paragraphs` | number | Paragraphs count from `docProps/app.xml` |
+| `extended.lines` | number | Lines count from `docProps/app.xml` |
+| `theme.name` | string | Theme display name (`a:theme/@name`) |
+| `theme.colorScheme` | string | Color scheme name (`a:clrScheme/@name`) |
+| `theme.fontScheme` | string | Font scheme name (`a:fontScheme/@name`) |
+| `theme.formatScheme` | string | Format scheme name (`a:fmtScheme/@name`) |
+| `theme.color.<slot>` | color | Theme color slot read-back (`dk1`, `dk2`, `lt1`, `lt2`, `accent1`-`accent6`, `hlink`, `folHlink`) as `#RRGGBB` or scheme reference |
+| `theme.font.major.eastAsia` | string | Major (heading) East Asian typeface |
+| `theme.font.minor.eastAsia` | string | Minor (body) East Asian typeface |
 
 Children include all slides with their shape counts.
 

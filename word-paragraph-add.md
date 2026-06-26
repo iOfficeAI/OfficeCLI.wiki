@@ -19,6 +19,8 @@ Add a paragraph to the document body, headers, footers, or table cells.
 | `firstLineIndent` | - | First line indent (inches) |
 | `leftIndent`/`indentLeft`/`indent`, `rightIndent`/`indentRight`, `hangingIndent` | - | Indents (twips) |
 | `spaceBefore`, `spaceAfter`, `lineSpacing` | - | Spacing |
+| `spaceBeforeAuto` (alias `beforeAutospacing`) | - | Automatic spacing toggle for the space BEFORE the paragraph (`w:spacing@beforeAutospacing`) |
+| `spaceAfterAuto` (alias `afterAutospacing`) | - | Automatic spacing toggle for the space AFTER the paragraph (`w:spacing@afterAutospacing`) |
 | `shading`/`shd` | - | Background (`fill` or `val;fill` or `val;fill;color`) |
 | `underline`, `strike`/`strikethrough`, `highlight` | - | Text decoration |
 | `caps`, `smallCaps` | - | Capitalization |
@@ -26,12 +28,15 @@ Add a paragraph to the document body, headers, footers, or table cells.
 | `keepNext`, `keepLines`, `pageBreakBefore`, `widowControl` | - | Flow control |
 | `outlineLvl` | - | Outline level (0–9 maps to TOC depth; `9` hides from TOC) |
 | `rStyle` | - | Run style ID applied to the paragraph's implicit run rPr (so visible text doesn't fall back to Normal) |
-| `firstLineChars` / `leftChars` / `rightChars` / `hangingChars` | - | Char-based indents (1/100ths of a CJK character) — companion to twip-based indents |
-| `framePr.*` | - | Text-frame properties (`<w:framePr>`): `framePr.w`, `framePr.h`, `framePr.x`/`framePr.xAlign`, `framePr.y`/`framePr.yAlign`, `framePr.wrap`, `framePr.hAnchor`/`framePr.vAnchor`, `framePr.lines`, `framePr.dropCap`. Used by drop-caps and floating-paragraph layouts. |
+| `firstLineChars` / `hangingChars` | - | Char-based indents (1/100ths of a CJK character) — companion to twip-based `firstLineIndent` / `hangingIndent` |
 | `tabs` | shorthand string | Tab-stop shorthand: `pos1[:align[:leader]],pos2[...]` (e.g. `tabs=2cm,4cm:right:dot`). Replaces the verbose `tabs[N].*` form. ST_OnOff values like `1`/`true` normalized consistently. |
 | `wordWrap` | - | Toggle `<w:wordWrap/>` (allow Latin words to wrap mid-word in CJK paragraphs). Mirrors Set behavior. |
 | `direction` / `dir` | - | Reading direction: `rtl`/`ltr` — see [i18n](i18n) |
 | `font.latin` / `font.ea` / `font.cs` | - | Per-script font slots — see [i18n](i18n) |
+| `font.asciiTheme` / `font.hAnsiTheme` / `font.eaTheme` / `font.csTheme` | - | Theme font bindings for the ascii / hAnsi / eastAsia / complex-script slots (`rFonts/*Theme`, e.g. `minorHAnsi`, `majorBidi`) |
+| `markRPr.rtl` | - | Right-to-left flag on the paragraph-mark run (`w:pPr/w:rPr/w:rtl`) |
+| `markRPr.rStyle` | - | Character style on the paragraph-mark run (`w:pPr/w:rPr/w:rStyle`) |
+| `markRPr.font.asciiTheme` / `markRPr.font.hAnsiTheme` / `markRPr.font.eaTheme` / `markRPr.font.csTheme` | - | Theme font bindings on the paragraph-mark run (`w:pPr/w:rPr/w:rFonts/@*Theme`) |
 | `bold.cs` / `italic.cs` / `size.cs` | - | Complex-script bold/italic/size (Arabic/Hebrew) |
 | `pbdr.*` | - | Paragraph borders (`style;size;color;space`), supports `.top`, `.bottom`, `.left`, `.right`, `.between`, `.bar`, `.all` |
 

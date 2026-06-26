@@ -25,21 +25,32 @@ Add shapes and text boxes to a slide with text, fill, position, and styling.
 | `fill` | - | Shape fill (hex) or `none` |
 | `gradient` | - | Gradient fill (see Gradient Format below) |
 | `pattern` | - | Pattern fill: `<preset>` or `<preset>:fg[:bg]` (e.g. `pct25`, `ltHorz:FF0000`, `dkCross:red:white`). Mutually exclusive with `fill`/`gradient`. |
+| `srcRect` | - | Image-fill source crop as `l,t,r,b` in thousandths of a percent (perMille) trimmed from each source edge. Used with `image=`. |
 | `blur` | - | Blur effect radius (e.g. `4`, `4pt`) |
+| `innerShadow` | - | Inner shadow `"COLOR-BLUR-ANGLE-DIST-OPACITY"` (mirrors `shadow`; blur/dist in pt, angle in degrees, opacity 0-100) |
 | `line` / `border` / `border.color` | - | Border color |
 | `lineWidth` / `border.width` | - | Border width |
 | `lineDash` | - | `solid`, `sysDot`, `sysDash`, `dash`, `dashDot`, `lgDash`, `lgDashDot`, `lgDashDotDot`, `dot`, `sysDashDot`, `sysDashDotDot` |
+| `lineGradient` / `line.gradient` | - | Gradient outline: stop list `color@pos,color@pos,...` (percent) with optional `angle=Ndeg`. Replaces any solid outline color. |
+| `lineCap` / `line.cap` | - | Line end cap style: `round`, `flat`, `square` |
+| `lineJoin` / `line.join` | - | Line join at corners: `round`, `bevel`, `miter`. Accepts compound `miter:<lim>`. |
+| `miterLimit` / `miter.limit` | - | Miter join limit in 1000ths of a percent (e.g. `800000` = 800%). Implies `lineJoin=miter`. |
+| `cmpd` / `compoundLine` / `line.compound` | - | Compound line style: `sng`, `dbl`, `thickThin`, `thinThick`, `tri` |
+| `lineAlign` / `line.align` | - | Stroke alignment relative to path: `ctr` (centered), `in` (inset inside boundary) |
 | `preset` | `rect` | Shape geometry |
 | `align` | - | `left`, `center`, `right`, `justify` |
 | `valign` | `center` | `top`, `center`, `bottom` |
 | `margin` | - | Text margin (single or `left,top,right,bottom`) |
 | `autoFit` | `normal` | `true`/`normal`, `shape`, `false`/`none` |
+| `fontScale` | - | normAutofit font-scale (shrink-to-fit ratio): integer 0-100 or `N%` (stored as OOXML thousandths-of-percent) |
+| `lnSpcReduction` / `lineSpaceReduction` | - | normAutofit line-space reduction: integer 0-100 or `N%` (stored as OOXML thousandths-of-percent) |
 | `rotation` | `0` | Degrees |
 | `opacity` | - | 0-1 |
 | `list` | - | `bullet`, `dash`, `arrow`, `check`, `star`, `numbered`, `alpha`, `roman`, `none` |
 | `link` | - | Hyperlink: external URL, or internal slide-jump: `slide[N]`, `firstslide`, `lastslide`, `nextslide`, `previousslide`, `endshow` |
 | `tooltip` | - | Hyperlink tooltip text (shown on hover) |
 | `spacing` / `charSpacing` / `letterSpacing` | - | Character spacing (points) |
+| `kern` | - | Minimum kerning size in 1/100 pt (rPr `@kern`) |
 | `indent` | - | Paragraph first-line indent (EMU or units) |
 | `marginLeft` / `marL` | - | Paragraph left margin (EMU or units) |
 | `marginRight` / `marR` | - | Paragraph right margin (EMU or units) |

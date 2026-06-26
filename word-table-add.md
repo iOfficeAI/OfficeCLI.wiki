@@ -24,6 +24,10 @@ Add tables, rows, and cells to the document.
 | `border.top`, `border.bottom`, `border.left`, `border.right` | - | Individual borders |
 | `border.insideH`, `border.insideV` | - | Inside borders |
 | `indent`, `cellSpacing`, `padding` | - | Spacing |
+| `caption` | - | Accessibility caption for the table (`<w:tblCaption>`). Surfaced to assistive technology |
+| `rowBandSize` | `1` | Rows per band when a banded table style applies (`<w:tblStyleRowBandSize>`); e.g. `2` stripes every second row |
+| `colBandSize` | `1` | Columns per band when a banded table style applies (`<w:tblStyleColBandSize>`). Alias: `columnBandSize` |
+| `tblLook` | `04A0` | Conditional-formatting bitmask (4-digit hex) selecting which facets of a conditional/banded style apply (`0x0020` firstRow, `0x0040` lastRow, `0x0080` firstColumn, `0x0100` lastColumn, `0x0200` noHBand, `0x0400` noVBand). Decomposed facets also settable as `tblLook.firstRow` etc. |
 
 ### Examples
 

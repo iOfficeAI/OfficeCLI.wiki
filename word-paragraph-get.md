@@ -22,6 +22,9 @@ Returned attributes when getting a paragraph element.
 | `pagebreakbefore` | boolean | Page break before paragraph |
 | `widowcontrol` | boolean | Widow/orphan control |
 | `shading` | string | Shading fill color. Returns `pattern;fill;color` for non-clear patterns |
+| `shading.val` | string | Shading pattern token (`pct*`/stripe/cross), emitted only for a true pattern shading; solid backgrounds read back as the canonical `fill` key |
+| `shading.fill` | string | Shading fill color hex, pattern shading only |
+| `shading.color` | string | Shading foreground (pattern) color hex, pattern shading only |
 | `pBdr.top` | string | Top border definition |
 | `pBdr.bottom` | string | Bottom border definition |
 | `pBdr.left` | string | Left border definition |
@@ -40,6 +43,28 @@ Returned attributes when getting a paragraph element.
 | `color` | string | First-run font color (hex, e.g. `#FF0000`) |
 | `underline` | string | First-run underline style |
 | `strike` | boolean | First-run strikethrough |
+| `kern` | integer | Kerning threshold (half-points) on an empty paragraph's ¶-mark run. Text-bearing paragraphs surface this under `markRPr.kern` |
+| `effective.size` | string | Inheritance-resolved font size (read-only), from first run's style chain → paragraph style → docDefaults |
+| `effective.font.ascii` / `effective.font.hAnsi` / `effective.font.eastAsia` / `effective.font.cs` | string | Inheritance-resolved Latin / High-ANSI / East-Asian / complex-script font slot (read-only) |
+| `effective.bold` / `effective.italic` | boolean | Inheritance-resolved bold / italic (read-only) |
+| `effective.color` | string | Inheritance-resolved font color (read-only); `#RRGGBB` or scheme color name |
+| `effective.underline` | string | Inheritance-resolved underline style (read-only) |
+| `effective.rtl` | boolean | Inheritance-resolved right-to-left flag (read-only) |
+| `effective.<prop>.src` | string | Source pointer for the matching `effective.<prop>` key (e.g. `/styles/Heading1`, docDefaults). One emitted per effective value above |
+| `markRPr.bold` / `markRPr.italic` / `markRPr.strike` / `markRPr.rtl` | boolean | Paragraph-mark run (¶ glyph) bold / italic / strike / right-to-left flag |
+| `markRPr.bold.cs` / `markRPr.italic.cs` | boolean | Paragraph-mark run complex-script bold / italic (`w:bCs`,`w:iCs`) |
+| `markRPr.rStyle` | string | Paragraph-mark run character style |
+| `markRPr.underline` | string | Paragraph-mark run underline style |
+| `markRPr.size` / `markRPr.size.cs` | string | Paragraph-mark run font size / complex-script font size (unit-qualified pt) |
+| `markRPr.color` | string | Paragraph-mark run color (scheme color name or `#RRGGBB`) |
+| `markRPr.highlight` | string | Paragraph-mark run highlight color |
+| `markRPr.font.latin` / `markRPr.font.ea` / `markRPr.font.cs` | string | Paragraph-mark run Ascii / EastAsia / ComplexScript font |
+| `markRPr.font.ascii` / `markRPr.font.hAnsi` | string | Paragraph-mark run Ascii / HighAnsi font, surfaced separately only when the two slots diverge |
+| `markRPr.font.hint` | string | Paragraph-mark run font slot hint (`eastAsia` / `cs` / `default`) |
+| `markRPr.font.asciiTheme` / `markRPr.font.hAnsiTheme` / `markRPr.font.eaTheme` / `markRPr.font.csTheme` | string | Paragraph-mark run theme font bindings |
+| `markRPr.charSpacing` | string | Paragraph-mark run character spacing (unit-qualified pt) |
+| `markRPr.kern` | integer | Paragraph-mark run kerning threshold (half-points) |
+| `markRPr.lang.latin` / `markRPr.lang.ea` / `markRPr.lang.cs` | string | Paragraph-mark run Latin / East-Asian / complex-script language tags (BCP-47) |
 
 ## Children
 

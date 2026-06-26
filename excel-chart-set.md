@@ -86,6 +86,12 @@ Modify an existing chart's properties.
 | `invertIfNeg` | bool | Invert bars for negative values |
 | `explosion`/`explode` | 0-400 | Pie slice explosion (%) |
 | `errBars`/`errorBars` | error bar type | Error bars |
+| `autotitledeleted` | bool | Suppress the auto-generated "Chart Title" placeholder |
+| `axisposition`/`axispos` | tick/cross keyword | Convenience shortcut for axis `tickLabelPos`/`crossBetween` (see chart-axis for full options) |
+| `crossesAt` | number | Value-axis crossing point |
+| `gapdepth` | number | Depth gap between series in 3D bar/line/area charts (percent) |
+| `plotvisonly`/`plotvisibleonly` | bool | If true, skip plotting hidden worksheet rows/columns |
+| `title.overlay`/`titleoverlay` | bool | If true, title overlays the plot area instead of reserving space above it |
 | `chartArea.border`/`chartBorder` | border format | Chart area border |
 | `plotArea.border`/`plotBorder` | border format | Plot area border |
 | `x`, `y` | EMU or units | Chart position (top-left corner) |

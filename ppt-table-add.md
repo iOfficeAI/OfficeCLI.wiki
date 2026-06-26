@@ -14,6 +14,17 @@ Create tables with rows and cells on a slide.
 | `name` | `Table {N}` | Table name |
 | `x`, `y` | defaults | Position (EMU or units) |
 | `width`, `height` | defaults | Size (EMU or units) |
+| `colWidths` | uniform | Per-column widths as comma- or semicolon-separated lengths (EMU/cm/in/pt). Length must match `cols`; extra/missing entries fall back to the uniform default |
+| `headerFill` | - | Solid fill color applied to row 0 (header) |
+| `bodyFill` | - | Solid fill color applied to rows 1..N (body) |
+| `border.horizontal` | - | Inside-horizontal dividers (between rows). Fans out to bottom of rows 1..N-1 plus top of rows 2..N. Alias: `border.insideH` |
+| `border.vertical` | - | Inside-vertical dividers (between columns). Fans out to right of cols 1..M-1 plus left of cols 2..M. Alias: `border.insideV` |
+| `firstRow` | - | `tblPr` @firstRow flag — header-row styling enabled |
+| `lastRow` | - | `tblPr` @lastRow flag — total-row styling enabled |
+| `firstCol` | - | `tblPr` @firstCol flag — first-column styling enabled |
+| `lastCol` | - | `tblPr` @lastCol flag — last-column styling enabled |
+| `bandedRows` | - | `tblPr` @bandRow flag — alternating row banding from the table style |
+| `bandedCols` | - | `tblPr` @bandCol flag — alternating column banding from the table style |
 
 ## Row Properties
 

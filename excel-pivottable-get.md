@@ -29,6 +29,9 @@ Get pivot table properties and field configuration.
 | `showRowStripes` | bool | Row banding/stripes enabled (default `false`) |
 | `showColStripes` | bool | Column banding/stripes enabled (default `false`) |
 | `showLastColumn` | bool | Special formatting on last column (default `true`) |
+| `collapsedFields` | string | Comma-separated names of fields with collapsed items |
+| `axisAsDataField` | bool | Comma-separated names of fields acting as data field on axis |
+| `sortByField` | string | Comma-separated `field:direction` sort tuples |
 
 ## Examples
 

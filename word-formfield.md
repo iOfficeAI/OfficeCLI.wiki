@@ -17,9 +17,7 @@ Legacy form fields (FORMTEXT, FORMCHECKBOX, FORMDROPDOWN) for fillable documents
 | `value` / `text` | - | Current value (text field content, or selected item) |
 | `checked` | `false` | Checkbox state (bool) |
 | `default` | - | Default value |
-| `maxLength` | - | Max character length (text fields) |
 | `enabled` | `true` | Whether the field is editable |
-| `items` | - | Comma-separated dropdown items |
 
 ### Examples
 
@@ -31,7 +29,7 @@ officecli add report.docx /body --type formfield --prop name=employeeName --prop
 officecli add report.docx /body --type formfield --prop name=agreeTerms --prop type=checkbox --prop checked=false
 
 # Add a dropdown
-officecli add report.docx /body --type formfield --prop name=department --prop type=dropdown --prop items="Sales,Engineering,Marketing,HR"
+officecli add report.docx /body --type formfield --prop name=department --prop type=dropdown
 ```
 
 ## set
@@ -54,7 +52,7 @@ officecli get report.docx /formfield[1]
 officecli get report.docx /formfield[employeeName]
 ```
 
-Returns: name, type, value/checked, enabled, editable (based on protection + enabled state).
+Returns: name, type, value/checked, enabled, editable (based on protection + enabled state), hasFormFieldData (true when the run carries an embedded fldData payload — legacy form-field binary blob).
 
 ## View Output
 

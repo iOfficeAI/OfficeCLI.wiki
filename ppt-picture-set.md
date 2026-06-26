@@ -26,6 +26,7 @@ Modify picture properties including position, size, alt text, cropping, and imag
 | `shadow` | hex color or `<color>:<blur>:<angle>:<dist>:<opacity>` | Picture drop shadow |
 | `link` | URL or `slide[N]` | Hyperlink — accepts URL or in-presentation slide jump |
 | `tooltip` | text | Hyperlink tooltip (requires `link`) |
+| `compressionState` | `email`, `print`, `hqprint`, `screen`, `none` | Blip compression target (`a:blip cstate`). Mirrors PowerPoint's Compress Pictures target use. |
 
 ## Examples
 

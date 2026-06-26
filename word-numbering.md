@@ -150,6 +150,12 @@ officecli get report.docx '/numbering/abstractNum[@id=2]/level[0]'
 officecli get report.docx '/numbering/num[@id=5]'
 ```
 
+Getting the `/numbering` container itself returns read-only counts:
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `abstractNumCount` | number | Total number of abstractNum definitions in numbering.xml |
+
 ## Tab stops on paragraphs
 
 Tab stops can be added to a paragraph or to a paragraph/table style:

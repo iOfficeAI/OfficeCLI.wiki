@@ -46,6 +46,7 @@ Singular aliases accepted: `row`, `col`, `filter`, `value`. Legacy `rowFields`/`
 | `grandTotalCaption` | text | Custom label for the grand total row/column (default: `Grand Total`) |
 | `name` | text (max 255 chars) | Pivot table name (unique within workbook) |
 | `style` | style name | Pivot table style (e.g., `PivotStyleLight16`, `PivotStyleMedium9`) |
+| `defaultSubtotal` | `true` / `false` | Default-subtotal flag for new pivot fields (per-field `<pivotField defaultSubtotal=...>`) |
 
 ## Behavior
 

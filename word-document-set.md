@@ -24,6 +24,9 @@ Set document-level metadata and page setup properties.
 | `marginBottom` | integer (twips) | Bottom margin |
 | `marginLeft` | integer (twips) | Left margin |
 | `marginRight` | integer (twips) | Right margin |
+| `marginHeader` | length (e.g. `1.5cm`) | Header-from-top-edge distance (`pgMar @header`). Convenience readback from `sectPr`; primary edit path is `/section[N]` |
+| `marginFooter` | length (e.g. `1.75cm`) | Footer-from-bottom-edge distance (`pgMar @footer`). Convenience readback from `sectPr`; primary edit path is `/section[N]` |
+| `marginGutter` | length (e.g. `0cm`) | Binding gutter width (`pgMar @gutter`). Convenience readback from `sectPr`; primary edit path is `/section[N]` |
 
 | `protection` | `readOnly`, `comments`, `trackedChanges`, `forms`, `none` | Document protection mode |
 | `accept-changes` | `all` | Accept all tracked changes |
@@ -38,6 +41,7 @@ Set document-level metadata and page setup properties.
 |----------|----------------|-------------|
 | `docDefaults.font` | font name | Default font for all scripts |
 | `docDefaults.font.latin` | font name | Default Latin/Ascii font |
+| `docDefaults.font.hAnsi` | font name | Default hAnsi font slot |
 | `docDefaults.font.eastAsia` | font name | Default East Asian font |
 | `docDefaults.font.cs` | font name | Default Complex Script font |
 | `docDefaults.fontSize` | `12pt`, `10.5pt` | Default font size |
@@ -91,6 +95,7 @@ Set document-level metadata and page setup properties.
 | `doNotDisplayPageBoundaries` | `true`/`false` | Hide page boundaries |
 | `removePersonalInfo` | `true`/`false` | Remove personal info |
 | `removeDateAndTime` | `true`/`false` | Remove date and time |
+| `printFormsData` | `true`/`false` | Print only form data |
 
 ### Theme (all formats)
 

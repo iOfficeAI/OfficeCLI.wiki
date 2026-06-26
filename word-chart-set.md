@@ -51,6 +51,30 @@ Modify chart title, legend, and other properties.
 | `overlap` | - | Bar overlap (-100 to 100) |
 | `view3d`/`camera`/`perspective` | - | 3D rotation: `"rotX,rotY,perspective"` e.g. `"15,20,30"` |
 | `areafill`/`area.fill` | - | Area gradient fill: `"C1-C2[:angle]"` |
+| `radarstyle` | - | Radar subtype (radar): `standard`/`line`, `marker`, `filled`/`fill` |
+| `autotitledeleted` | - | Suppress the auto-generated "Chart Title" placeholder (`true`/`false`) |
+| `axisposition`/`axispos` | - | Axis tick-label position / cross-between shortcut (e.g. `top`) |
+| `bubbleScale` | - | Bubble chart scale (% of default, bubble only) |
+| `catAxisVisible`/`cataxis.visible` | - | Show/hide category axis (`true`/`false`) |
+| `valaxisvisible`/`valaxis.visible` | - | Show/hide value axis (`true`/`false`) |
+| `chartborder`/`chartarea.border` | - | Chart-area outer border line: `color:width:dash` or `none` |
+| `plotborder`/`plotarea.border` | - | Plot-area border line: `color`, `color:width`, `color:width:dash`, or `none` |
+| `combotypes`/`combo.types` | - | Rebuild as combo with per-series types, comma-separated one per series (e.g. `"column,column,line"`) |
+| `crossBetween` | - | Category axis cross-between: `between` / `midCat` |
+| `crosses` | - | Where value axis crosses category axis: `autoZero` (default), `max`, `min` |
+| `crossesAt` | - | Value-axis crosses-at numeric value |
+| `dispBlanksAs` | - | How empty cells render: `gap`, `zero`, `span` |
+| `firstSliceAngle`/`sliceangle` | - | Pie/doughnut first slice angle (degrees) |
+| `gapdepth` | - | Depth gap between series in 3D bar/line/area charts (percent) |
+| `holeSize` | - | Doughnut hole size (10-90 percent) |
+| `leaderlines`/`showleaderlines` | - | Show/hide leader lines connecting labels to slices (pie/doughnut) |
+| `plotvisonly`/`plotvisibleonly` | - | Skip plotting hidden worksheet rows/columns (`true`/`false`) |
+| `shownegbubbles` | - | Render negative-valued bubbles (bubble only) |
+| `sizerepresents` | - | How bubble size maps: `area` (default), `width`/`w` (bubble only) |
+| `title.overlay`/`titleoverlay` | - | Title overlays the plot area instead of reserving space above (`true`/`false`) |
+| `trendline` | - | Trendline per series: `type[:order]` or `type:forward:backward` (`linear`, `exp`, `log`, `poly`, `power`, `movingAvg`); `none` clears |
+| `valaxisline`/`valaxis.line` | - | Value-axis line: `color:width:dash` |
+| `varyColors` | - | Vary colors by data point (`true`/`false`; single-series charts) |
 | `referenceLine`/`refLine` | - | Reference line: value or `"value:color:width:dash"` |
 | `colorRule`/`conditionalColor` | - | Conditional coloring rule |
 | `smooth` | - | Smooth line curves (line/scatter) |

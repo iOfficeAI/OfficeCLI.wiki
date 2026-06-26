@@ -14,6 +14,15 @@ Modify table, row, and cell properties including style, dimensions, text, and fo
 | `name` | text | Table name |
 | `zorder` / `z-order` / `order` | `front` / `back` / `forward` / `backward` / `+1` / `-1` / absolute index | Re-stack the table within the slide shape tree (same vocabulary as shape/picture/chart). |
 | `rowHeight` | EMU or unit-qualified | Uniform row height for every row (parity with per-row `tr[R] --prop height`). |
+| `colWidths` | comma/semicolon-separated lengths | Per-column widths (EMU/cm/in/pt). Length must match cols; extra/missing entries fall back to the uniform default. |
+| `border.horizontal` / `border.insideH` | `WIDTH DASH COLOR` or `STYLE;SIZE;COLOR` | Inside-horizontal dividers (between rows). Fans out to bottom of rows 1..N-1 plus top of rows 2..N. |
+| `border.vertical` / `border.insideV` | `WIDTH DASH COLOR` or `STYLE;SIZE;COLOR` | Inside-vertical dividers (between columns). Fans out to right of cols 1..M-1 plus left of cols 2..M. |
+| `firstRow` | bool | `tblPr` @firstRow flag — header-row styling enabled. |
+| `lastRow` | bool | `tblPr` @lastRow flag — total-row styling enabled. |
+| `firstCol` | bool | `tblPr` @firstCol flag — first-column styling enabled. |
+| `lastCol` | bool | `tblPr` @lastCol flag — last-column styling enabled. |
+| `bandedRows` | bool | `tblPr` @bandRow flag — alternating row banding from the table style. |
+| `bandedCols` | bool | `tblPr` @bandCol flag — alternating column banding from the table style. |
 
 Style presets: `medium1`–`medium4`, `light1`–`light3`, `dark1`–`dark2`, `none`. v1.0.97 also ships a built-in PowerPoint table-style catalogue — pass any of PowerPoint's named styles (`Themed Style 1 - Accent 1`, `Medium Style 2 - Accent 3`, …) or a `{8EC20E35-…}` GUID.
 

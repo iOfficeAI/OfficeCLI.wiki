@@ -102,6 +102,12 @@ Add an embedded chart for data visualization.
 | `explosion`/`explode` | | Pie slice explosion |
 | `errBars`/`errorBars` | | Error bars type |
 | `combotypes`/`combo.types` | | Per-series chart types in combo |
+| `autotitledeleted` | | Suppress the auto-generated "Chart Title" placeholder (bool) |
+| `axisposition`/`axispos` | | Convenience shortcut for axis `tickLabelPos`/`crossBetween` (see chart-axis for full options) |
+| `crossesAt` | | Value-axis crossing point (number) |
+| `gapdepth` | | Depth gap between series in 3D bar/line/area charts (percent) |
+| `plotvisonly`/`plotvisibleonly` | | If true, skip plotting hidden worksheet rows/columns (bool) |
+| `title.overlay`/`titleoverlay` | | If true, title overlays the plot area instead of reserving space above it (bool) |
 
 ## Chart types
 

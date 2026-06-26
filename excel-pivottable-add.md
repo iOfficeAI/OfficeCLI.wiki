@@ -27,6 +27,10 @@ Create a pivot table from a data range.
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
 | `labelFilter` | | `field:op:value[,...]` | Persistent label filter on a row/col field. Operators: `equal`, `notEqual`, `beginsWith`, `endsWith`, `contains`, `notContains`. Emits `<filters>/<pivotFilter>` so the crop survives Excel's **Refresh**. |
 | `topN` | | `field:N[:bottom][:value=ValueField]` | Persistent Top-N filter — keep top (or bottom) N items by a value field. Emits `<filters>/<pivotFilter>` so the crop survives Refresh. |
+| `calculatedField` | | `Name:=Formula` | User-defined formula field (e.g. `Margin:=Sales-Cost`). Use `calculatedField1`, `calculatedField2`, … for multiple. Alias: `calculatedFields`. Add-time only. |
+| `defaultSubtotal` | | `true` \| `false` | Default-subtotal flag for new pivot fields (per-field `<pivotField defaultSubtotal=...>`). |
+| `showDrill` | | `true` \| `false` | Show expand/collapse (+/-) buttons on every pivot field. Add-time only. |
+| `mergeLabels` | | `true` \| `false` | Merge+center repeated outer-axis item cells (`<pivotTableDefinition mergeItem='1'>`). Add-time only. |
 | `fillDownLabels` | | `true` \| `false` | x14 fillDownLabels — Excel 2010+ alternative to `repeatLabels`; renders outer labels on every row at the cell level (read by newer Excel; fallback to `repeatLabels`). |
 
 > Pivot caches are shared across pivots that target the same `source`. `add` reuses an existing cache when the source matches; `set source=` clones the cache copy-on-write so changes don't leak to siblings. PivotCache source key v2 also resolves table refs and named ranges.

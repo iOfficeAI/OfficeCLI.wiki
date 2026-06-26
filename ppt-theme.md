@@ -27,7 +27,11 @@ Access and modify the presentation theme colors and fonts.
 | `hyperlink` | string | Hyperlink color (`#RRGGBB`) |
 | `followedhyperlink` | string | Followed hyperlink color (`#RRGGBB`) |
 | `headingFont` | string | Heading font family |
+| `headingFont.ea` | string | Major (heading) East Asian typeface (CJK) |
+| `headingFont.cs` | string | Major (heading) Complex Script typeface (Arabic/Hebrew/Thai) |
 | `bodyFont` | string | Body font family |
+| `bodyFont.ea` | string | Minor (body) East Asian typeface (CJK) |
+| `bodyFont.cs` | string | Minor (body) Complex Script typeface (Arabic/Hebrew/Thai) |
 
 ## Set Properties
 
@@ -45,6 +49,10 @@ Access and modify the presentation theme colors and fonts.
 | `accent6` | - | Accent 6 color |
 | `hyperlink` | `hlink` | Hyperlink color |
 | `followedhyperlink` | `folhlink` | Followed hyperlink color |
+| `headingFont.ea` | `majorFont.ea`, `majorfont.ea` | Major (heading) East Asian typeface (CJK) |
+| `headingFont.cs` | `majorFont.cs`, `majorfont.cs` | Major (heading) Complex Script typeface (Arabic/Hebrew/Thai) |
+| `bodyFont.ea` | `minorFont.ea`, `minorfont.ea` | Minor (body) East Asian typeface (CJK) |
+| `bodyFont.cs` | `minorFont.cs`, `minorfont.cs` | Minor (body) Complex Script typeface (Arabic/Hebrew/Thai) |
 
 ## Examples
 

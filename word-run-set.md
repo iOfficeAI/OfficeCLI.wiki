@@ -17,6 +17,11 @@ Modify run character formatting, text content, and inline features.
 | `font.latin` | font name | Latin font slot (`rFonts/@ascii` + `@hAnsi`). See [i18n](i18n) for per-script slots. |
 | `font.ea` / `font.eastasia` | font name | East-Asian font slot (`rFonts/@eastAsia`) — Chinese/Japanese/Korean |
 | `font.cs` / `font.complexscript` | font name | Complex-script font slot (`rFonts/@cs`) — Arabic/Hebrew/Thai |
+| `font.hint` | `eastAsia` / `cs` / `default` | Font slot hint (`rFonts/@hint`) — which slot to use for ambiguous CJK characters |
+| `font.asciiTheme` | theme font token | Theme font binding for the ascii slot (`rFonts/@asciiTheme`): `minorHAnsi`, `majorHAnsi`, `minorEastAsia`, `majorEastAsia`, `minorBidi`, `majorBidi` |
+| `font.hAnsiTheme` | theme font token | Theme font binding for the hAnsi slot (`rFonts/@hAnsiTheme`) |
+| `font.eaTheme` / `font.eastAsiaTheme` | theme font token | Theme font binding for the East-Asia slot (`rFonts/@eastAsiaTheme`): `minorEastAsia`, `majorEastAsia` |
+| `font.csTheme` | theme font token | Theme font binding for the complex-script slot (`rFonts/@cstheme`): `minorBidi`, `majorBidi` |
 | `lang.latin` | BCP-47 tag (e.g. `en-US`) | Latin language tag (`<w:lang w:val>`); empty value clears the slot. See [i18n](i18n). |
 | `lang.ea` / `lang.eastasia` | BCP-47 tag | East-Asian language tag (`<w:lang w:eastAsia>`) |
 | `lang.cs` / `lang.complexscript` | BCP-47 tag | Complex-script language tag (`<w:lang w:bidi>`) |
@@ -26,7 +31,7 @@ Modify run character formatting, text content, and inline features.
 | `direction` / `dir` / `rtl` (alias) | `rtl` / `ltr` | Run-level reading direction; writes `<w:rtl/>` on `rPr` |
 | `underline` | OOXML underline enum or aliases | Underline. Full enum: `none`, `single`, `double`, `thick`, `dotted`, `dottedHeavy`, `dash`, `dashLong`, `dashLongHeavy`, `dashDotHeavy`, `dashDotDotHeavy`, `dotDash`, `dotDotDash`, `wave` (alias `wavy`), `wavyHeavy`, `wavyDouble`, `words`. Aliases: `dashed` → `dash`, `dashdot` → `dotDash`. |
 | `underline.color` | hex color | Underline color, distinct from the run text color. (Also available on pptx run.) |
-| `position` | half-points (e.g. `4` for +2pt) | Baseline offset via `<w:position w:val>` (ST_SignedHpsMeasure). Distinct from `vertAlign=super|sub` — keeps full size and offsets by exact half-points. |
+| `position` | half-points (e.g. `4` for +2pt) | Baseline offset via `<w:position w:val>` (ST_SignedHpsMeasure). Distinct from `vertAlign=super`/`sub` — keeps full size and offsets by exact half-points. |
 | `revision.type` | `ins` / `del` / `format` / `moveFrom` / `moveTo` | Track-change creation. `ins`/`del` wrap the run in `<w:ins>`/`<w:del>`; `format` writes `<w:rPrChange>` inside the property block; `moveFrom`/`moveTo` emit paired move-range markers. Pair with `revision.author` / `revision.date` / `revision.id`. Bare `revision=...` is rejected up-front. |
 | `revision.action` | `accept` / `reject` | Act on existing revisions. Use with the `/revision` selector — e.g. `set <doc> '/revision[@author=Alice]' --prop revision.action=accept`. Mixing `revision.action` with any creation key is rejected as ambiguous intent. |
 | `strike` | bool | Strikethrough |
@@ -41,6 +46,7 @@ Modify run character formatting, text content, and inline features.
 | `noProof` | bool | No spell check |
 | `rtl` | bool | Right-to-left |
 | `charSpacing`/`letterSpacing`/`spacing` | pt (e.g., `2pt`) | Character spacing |
+| `kern` | half-points (e.g. `28` = 14pt) | Kerning activation threshold (`<w:kern w:val>`): font sizes at/above this get auto pair kerning. Bare integer, no `pt` suffix; range 0-3277; empty clears. |
 | `shading`/`shd` | shading format | Background |
 | `link` | URL or `none` | Hyperlink |
 | `formula` | LaTeX string | Replace with inline math |

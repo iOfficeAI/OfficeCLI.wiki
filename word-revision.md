@@ -95,6 +95,29 @@ officecli query report.docx 'revision[@type=format]'
 
 Query covers the full revision type set: `ins`, `del`, `format`, `moveFrom`, `moveTo`, `paraMarkIns`, `rPrChange`, `pPrChange`, `sectPrChange`, `tblPrChange`, `trPrChange`, `tcPrChange`, `tblGridChange`. The `nativePath` sub-key carries the underlying OOXML path for tooling.
 
+## Get-only attributes
+
+These read-only keys surface on `get` / `query revision` nodes for the property-change and paragraph-mark revision shapes. They are created implicitly via `revision.author` / `revision.date` / `revision.id` on the host element (or on `dump`→`batch` replay), not set directly.
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `paraMarkIns.author` | string | Author of a paragraph-mark-only insertion (the ¶ mark itself tracked as inserted, distinct from a run-level `w:ins`). On dump→batch the emitter rewrites it to bare `revision.author` on the synthetic paragraph. |
+| `paraMarkIns.date` | string | ISO-8601 timestamp companion to `paraMarkIns.author`. |
+| `paraMarkIns.id` | int | `w:id` of the paragraph-mark insertion. Get-only companion to `paraMarkIns.author`/`.date`. |
+| `paraMarkDel.author` | string | Author of a paragraph-mark deletion (the ¶ join tracked as a deletion). Deletion counterpart of `paraMarkIns.author`. |
+| `paraMarkDel.date` | string | ISO-8601 timestamp companion to `paraMarkDel.author`. |
+| `paraMarkDel.id` | int | `w:id` of the paragraph-mark deletion. Get-only. |
+| `sectPrChange.author` | string | Author of a `w:sectPrChange` on a section (`revision.type=format` equivalent at section scope; snapshot lives in a different OOXML wrapper than rPrChange/pPrChange). |
+| `sectPrChange.date` | string | ISO-8601 timestamp companion to `sectPrChange.author`. |
+| `sectPrChange.id` | string | Stable `w:id` companion to `sectPrChange.author`; preserved across dump→batch so the marker's identity survives the round-trip. |
+| `tblPrChange.author` | string | Author of a `w:tblPrChange` on a table (table-properties revision — borders/style/layout snapshot). |
+| `tblPrChange.date` | string | ISO-8601 timestamp companion to `tblPrChange.author`. |
+| `trPrChange.author` | string | Author of a `w:trPrChange` on a table row (row-properties revision — row height/header/cantSplit snapshot). Separate from `w:trPr/w:ins` (= row insertion). |
+| `trPrChange.date` | string | ISO-8601 timestamp companion to `trPrChange.author`. |
+| `tcPrChange.author` | string | Author of a `w:tcPrChange` on a table cell (cell-properties revision — borders/shading/width snapshot). Separate from `w:tcPr/w:cellIns/w:cellDel`. |
+| `tcPrChange.date` | string | ISO-8601 timestamp companion to `tcPrChange.author`. |
+| `revision.beforeLost` | bool | Get-only signal: true when a `*PrChange` 'before' snapshot cannot round-trip through dump→batch (the prior-formatting baseline is lost on replay), letting the batch emitter warn rather than silently drop it. |
+
 ## Round-trip
 
 `dump` → `batch` round-trips real `tblPrChange` / `trPrChange` / `tcPrChange` diffs (not lossy synthesizations). Contiguous `moveFrom` / `moveTo` wraps are coalesced into single ranges. Per-row `tblPrExChange` uses unique revision ids on cascade so Mac Word doesn't fold them together.

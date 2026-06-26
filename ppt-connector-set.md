@@ -13,6 +13,8 @@ Modify connector line properties.
 | `lineColor` / `line.color` / `line` / `color` | hex or theme | Line color |
 | `lineWidth` / `line.width` | pt | Line width |
 | `lineDash` / `line.dash` | `solid`, `dot`, `dash`, `dashdot`, `longdash`, `longdashdot` | Dash style |
+| `lineJoin` / `linejoin` / `line.join` | `round`, `bevel`, `miter` | Line join style at corners (accepts compound `miter:<lim>`) |
+| `miterLimit` / `miterlimit` / `miter.limit` / `line.miterlimit` | number (1000ths of a percent) | Miter join limit (e.g. `800000` = 800%); implies `lineJoin=miter` |
 | `lineOpacity` / `line.opacity` | 0.0-1.0 | Line opacity |
 | `fill` | hex or `none` | Fill color |
 | `headEnd` / `headend` | arrow type | Head end arrow (e.g., `triangle`, `diamond`, `oval`) |
@@ -40,6 +42,8 @@ officecli set slides.pptx '/slide[1]/connector[1]' --prop lineDash=dash --prop l
 |-----------|------|-------------|
 | `lineColor` | string | Line color (hex) |
 | `lineDash` | string | Dash style |
+| `lineJoin` | string | Line join style (`round`, `bevel`, `miter`) |
+| `miterLimit` | number | Miter join limit (1000ths of a percent) |
 | `lineOpacity` | string | Line opacity |
 | `headEnd` | string | Head end arrow type |
 | `tailEnd` | string | Tail end arrow type |

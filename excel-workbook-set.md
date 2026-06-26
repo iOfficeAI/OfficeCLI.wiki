@@ -44,8 +44,8 @@ Set workbook-level properties such as calculation settings, protection, and meta
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `workbook.protection` | `true`/`false`/`none` | Enable/disable workbook protection |
 | `workbook.lockStructure` | `true`/`false` | Lock workbook structure |
+| `workbook.lockWindows` | `true`/`false` | Lock workbook window size and position |
 | `workbook.password` | text | Workbook password (legacy 16-bit hash). Get exposes presence as `workbook.password=set` (never echoes the actual hash). Set to empty to clear. |
 
 ### Theme (all formats)
@@ -55,6 +55,8 @@ Set workbook-level properties such as calculation settings, protection, and meta
 | `theme.color.<slot>` | hex color | Theme color (dk1, lt1, dk2, lt2, accent1-6, hlink, folHlink) |
 | `theme.font.major.latin` | font name | Major (heading) Latin font |
 | `theme.font.minor.latin` | font name | Minor (body) Latin font |
+| `theme.font.major.eastAsia` | font name | Major (heading) East Asian typeface |
+| `theme.font.minor.eastAsia` | font name | Minor (body) East Asian typeface |
 
 ### Extended Properties (all formats)
 
@@ -74,7 +76,7 @@ officecli set data.xlsx / --prop calc.mode=manual
 officecli set data.xlsx / --prop calc.iterate=true --prop calc.iterateCount=100
 
 # Protect workbook structure
-officecli set data.xlsx / --prop workbook.protection=true
+officecli set data.xlsx / --prop workbook.lockStructure=true
 
 # Set theme heading font
 officecli set data.xlsx / --prop theme.font.major.latin=Arial

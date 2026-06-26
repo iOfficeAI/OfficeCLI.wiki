@@ -35,6 +35,16 @@ officecli get slides.pptx "/slide[1]/placeholder[title]"
 officecli get slides.pptx /slide[1]/placeholder[1]
 ```
 
+Read-only attributes (get only):
+
+| Property | Description |
+|----------|-------------|
+| `effective.size` | Resolved font size inherited from placeholder→layout→master→presentation defaults. Suppressed when `size` is set directly on the placeholder. Read back as unit-qualified pt (e.g. `18pt`). |
+| `effective.font` | Resolved font name inherited from placeholder→layout→master→presentation defaults. Suppressed when `font` is set directly on the placeholder. |
+| `effective.color` | Resolved text color inherited from placeholder→layout→master→presentation defaults. Suppressed when `color` is set directly on the placeholder. Read back as `#`-prefixed uppercase hex (scheme colors pass through). |
+| `effective.bold` | Resolved bold inherited from placeholder→layout→master→presentation defaults. Suppressed when `bold` is set directly on the placeholder. |
+| `inheritedFrom` | Placeholder inheritance source — `layout` when the placeholder definition lives on the parent slide layout (not the slide itself). |
+
 ## set
 
 ```bash

@@ -17,6 +17,13 @@ Add structured document tags (content controls) for forms and structured content
 | `text` | - | Default text content |
 | `items` | - | Comma-separated items (for `dropdown`/`combobox`) |
 | `format` | `yyyy-MM-dd` | Date format (for `date` type) |
+| `placeholderText` | - | docPart gallery reference for the placeholder content (`<w:placeholder><w:docPart w:val=.../></w:placeholder>`) |
+| `date.fullDate` | - | Date-picker selected value as ISO-8601 UTC (`w:fullDate`). The actual chosen date, distinct from the display format |
+| `date.calendar` | - | Date-picker calendar system (`w:calendar`), e.g. `gregorian`, `hijri`, `japan` |
+| `date.lid` | - | Date-picker locale/language id (`w:lid`), e.g. `en-US` |
+| `date.storeMappedDataAs` | - | Date-picker XML-mapping storage type (`w:storeMappedDataAs`), e.g. `dateTime`, `date`, `text` |
+| `comboBox.lastValue` | - | Combobox current selection (`w:lastValue` on `<w:comboBox>`) |
+| `dropDown.lastValue` | - | Dropdown current selection (`w:lastValue` on `<w:dropDownList>`) |
 
 ## Examples
 

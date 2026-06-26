@@ -16,6 +16,13 @@ Returned attributes when getting a table and its child elements.
 | `y` | integer | Vertical position (EMU) |
 | `width` | integer | Width (EMU) |
 | `height` | integer | Height (EMU) |
+| `colWidths` | string | Per-column widths, comma-separated length list (e.g. `2cm,3cm,2cm`) |
+| `firstRow` | boolean | `tblPr` @firstRow flag — header-row styling enabled |
+| `lastRow` | boolean | `tblPr` @lastRow flag — total-row styling enabled |
+| `firstCol` | boolean | `tblPr` @firstCol flag — first-column styling enabled |
+| `lastCol` | boolean | `tblPr` @lastCol flag — last-column styling enabled |
+| `bandedRows` | boolean | `tblPr` @bandRow flag — alternating row banding from the table style |
+| `bandedCols` | boolean | `tblPr` @bandCol flag — alternating column banding from the table style |
 
 ## Row Attributes (`tr`)
 
@@ -59,6 +66,11 @@ Returned attributes when getting a table and its child elements.
 | `color` | string | Font color (hex) |
 | `charspacing` | number | Character spacing (points) |
 | `baseline` | string | Baseline shift |
+| `padding.left` | string | Left cell padding (`a:tcPr` @marL), unit-qualified length (cm/in/pt). Read-only |
+| `padding.right` | string | Right cell padding (`a:tcPr` @marR), unit-qualified. Read-only |
+| `padding.top` | string | Top cell padding (`a:tcPr` @marT), unit-qualified. Read-only |
+| `padding.bottom` | string | Bottom cell padding (`a:tcPr` @marB), unit-qualified. Also settable (alias `margin.bottom`) |
+| `image.relId` | string | Relationship id of an embedded image used as the cell's blip fill |
 
 ## Example
 

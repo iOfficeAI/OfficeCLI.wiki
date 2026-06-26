@@ -14,6 +14,7 @@ Get embedded chart properties.
 | `title.bold` | bool | Title bold |
 | `title.color` | string | Title font color (hex) |
 | `title.font` | string | Title font name |
+| `title.overlay` | bool | Title overlays the plot area instead of reserving space above it |
 | `legend` | string | Legend position (`top`, `bottom`, `left`, `right`, `none`) |
 | `seriesCount` | number | Number of data series |
 | `categories` | string | Comma-separated resolved category values |
@@ -45,6 +46,7 @@ Get embedded chart properties.
 | `minorTickMark` | string | Minor tick style |
 | `tickLabelPos` | string | Tick label position (`nextTo`, `high`, `low`, `none`) |
 | `crosses` | string | Axis crossing point (`autoZero`, `min`, `max`) |
+| `crossesAt` | number | Value-axis crossing point (explicit value) |
 | `crossBetween` | string | Cross between categories (`between`, `midCat`) |
 | `dispUnits` | string | Display units (`thousands`, `millions`, etc.) |
 
@@ -67,6 +69,10 @@ Get embedded chart properties.
 |-----------|------|-------------|
 | `dataLabels` | string | Comma-separated label components (`value`, `category`, `series`, `percent`) |
 | `labelPos` | string | Data label position |
+| `labelFont.size` | number | Data label font size in points (readback of the size slot inside `labelFont=`) |
+| `labelFont.color` | string | Data label font color (hex, e.g. `#FF0000`) |
+| `labelFont.bold` | bool | Data label font bold flag (emitted only when true) |
+| `labelFont.name` | string | Data label font typeface |
 
 ### Line chart features
 

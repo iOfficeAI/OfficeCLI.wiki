@@ -53,6 +53,8 @@ Modify presentation-level properties such as slide dimensions, aspect ratio, and
 | `theme.color.<slot>` | Theme color (dk1, lt1, accent1-6, hlink, folHlink) | `FF0000` |
 | `theme.font.major.latin` | Major (heading) Latin font | `Arial` |
 | `theme.font.minor.latin` | Minor (body) Latin font | `Calibri` |
+| `theme.font.major.eastAsia` | Major (heading) East Asian typeface | `SimSun` |
+| `theme.font.minor.eastAsia` | Minor (body) East Asian typeface | `SimSun` |
 
 ### Extended Properties (all formats)
 

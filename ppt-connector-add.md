@@ -15,6 +15,8 @@ Add connector lines between shapes or as standalone lines on a slide.
 | `line` / `color` / `line.color` | `000000` | Line color |
 | `lineWidth` / `line.width` | `1pt` | Line width |
 | `lineDash` / `linedash` | `solid` | Line dash style |
+| `lineJoin` / `linejoin` / `line.join` | - | Line join style at corners: `round`, `bevel`, `miter` (accepts compound `miter:<lim>`) |
+| `miterLimit` / `miterlimit` / `miter.limit` / `line.miterlimit` | - | Miter join limit in 1000ths of a percent (e.g. `800000` = 800%); implies `lineJoin=miter` |
 | `fill` | hex RGB | Connector fill color |
 | `headEnd` / `headend` | - | Arrow head: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `tailEnd` / `tailend` | - | Arrow tail: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |

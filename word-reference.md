@@ -28,6 +28,12 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Break](word-break-add) | (inline) | [add](word-break-add) |
 | [SDT/Content Control](word-sdt) | `/body/sdt[N]` | [add](word-sdt-add), set, remove |
 | [Form Field](word-formfield) | `/formfield[N]` or `/formfield[Name]` | [add](word-formfield), [set](word-formfield), get |
+| [Chart Axis](word-chart-axis) | `/chart[N]` (axis context) | [set](word-chart-axis), get |
+| [Chart Series](word-chart-series) | `/chart[N]/series[K]` | [add](word-chart-series), set, get, remove |
+| [Field Char](word-fieldchar) | `/body/p[@paraId=X]/r[N]` | [set](word-fieldchar), get, query, remove |
+| [Instruction Text](word-instrtext) | `/body/p[@paraId=X]/r[N]` | [set](word-instrtext), get, query, remove |
+| [Permission Start](word-permstart) | `/body/p[N]/permStart[M]` | [add](word-permstart), get, remove |
+| [Positional Tab](word-ptab) | `/body/p[@paraId=X]/r[N]` | [add](word-ptab), set, get, query, remove |
 
 ## Path Aliases
 

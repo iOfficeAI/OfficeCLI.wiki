@@ -12,6 +12,8 @@ Insert page breaks, column breaks, and text-wrapping breaks.
 |----------|---------|-------------|
 | `type` | `page` | Break type: `page`, `column`, `textwrapping`/`line` |
 
+> **Get / Set on an existing break:** the canonical property key is `breakType` (alias `breaktype`), values `page`, `column`, `textWrapping`, `line`. `add` additionally accepts `type` as a parallel synonym (shown above). Address an existing break by its run path, e.g. `set report.docx /body/p[3]/r[2] --prop breakType=column`.
+
 ## Examples
 
 ```bash

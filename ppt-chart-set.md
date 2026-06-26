@@ -87,6 +87,34 @@ Modify chart properties including title, legend, data labels, and position.
 | `name` | text | Chart element name |
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
+| `autotitledeleted` | bool | Suppress the auto-generated 'Chart Title' placeholder |
+| `axisposition`/`axispos` | position | Convenience shortcut for axis tick label position / cross-between |
+| `bubbleScale`/`bubblescale` | number | Bubble chart scale (% of default). Bubble charts only |
+| `catAxisVisible`/`cataxis.visible` | bool | Hide/show the category axis |
+| `valaxisvisible`/`valaxis.visible` | bool | Hide/show the value axis |
+| `chartborder`/`chartarea.border` | `"color:width:dash"` or `"none"` | Chart-area outer border line |
+| `plotborder`/`plotarea.border` | `"color[:width[:dash]]"` or `"none"` | Plot-area border line |
+| `combotypes`/`combo.types` | comma-separated types | Rebuild as combo chart with per-series chart types (e.g. `"column,column,line"`) |
+| `crossBetween`/`crossbetween` | `between`, `midCat` | Category axis cross-between behavior |
+| `crosses` | `autoZero`, `max`, `min` | Where the value axis crosses the category axis |
+| `crossesAt`/`crossesat` | number | Value-axis crossesAt value |
+| `firstSliceAngle`/`firstsliceangle`/`sliceangle` | number (degrees) | Pie/doughnut first slice angle |
+| `gapdepth` | number (percent) | Depth gap between series in 3D bar/line/area charts |
+| `holeSize`/`holesize` | number (10..90) | Doughnut hole size (percent). Doughnut charts only |
+| `labeloffset` | number (0..1000) | Category-axis label offset (percent of font height) |
+| `labelrotation` | number (-90..90) | Tick-label rotation in degrees; `xaxis.*` targets category, `yaxis.*`/`valaxis.*` targets value |
+| `leaderlines`/`showleaderlines` | bool | Show/hide leader lines connecting data labels to slices (pie/doughnut) |
+| `markercolor`/`marker.color` | hex color | Marker fill color (line/scatter/radar series); fans out to every applicable series |
+| `plotvisonly`/`plotvisibleonly` | bool | If true, skip plotting hidden worksheet rows/columns |
+| `radarstyle` | `standard`/`line`, `marker`, `filled`/`fill` | Radar chart subtype. Radar charts only |
+| `scatterstyle` | `line`, `lineMarker`, `marker`, `smooth`, `smoothMarker` | Scatter chart subtype. Scatter charts only |
+| `serlines`/`serieslines` | bool | Series lines on stacked bar charts |
+| `shownegbubbles` | bool | Render negative-valued bubbles. Bubble charts only |
+| `sizerepresents` | `area`, `width`/`w` | How bubble size value is mapped. Bubble charts only |
+| `ticklabelskip`/`tickskip` | number | Draw tick labels every Nth category (category axis) |
+| `title.overlay`/`titleoverlay` | bool | Title overlays the plot area instead of reserving space above |
+| `trendline` | `type[:order]` or `type:forward:backward` | Add trendline to every series. Types: `linear`, `exp`, `log`, `poly`, `power`, `movingAvg`; `none` clears |
+| `varyColors` | bool | Vary colors by data point (single-series charts) |
 
 ## Examples
 

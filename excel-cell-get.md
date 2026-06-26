@@ -46,8 +46,12 @@ Get cell values, formatting, and row/column properties.
 | `mergeAnchor` | boolean | `true` if this cell is the top-left anchor of a merged range |
 | `richtext` | boolean | `true` if cell contains multiple runs with different formatting |
 | `cachedValue` | any | Last calculated value for formula cells |
+| `computedValue` | any | OfficeCli evaluator's prediction of the formula result. Surfaces only on Get/Query for formula cells when the evaluator could compute a value. Compare against `cachedValue` to detect stale caches (see view issues subtype `formula_cache_stale`). |
 | `uncalculated` | boolean | `true` if formula cell has no cached value yet |
+| `quotePrefix` | boolean | Leading-apostrophe quote-prefix flag. Emitted only when set. Set it via a leading apostrophe on `value` (Excel's force-text idiom). |
 | `locked` | boolean | Cell locked when sheet is protected (only present when `ApplyProtection=true`) |
+| `protection.locked` | boolean | Cell protection lock state — Get-only readback (dotted form). For Add/Set use the flat `locked` key. |
+| `protection.hidden` | boolean | Hide formula in protected sheet — Get-only readback. |
 | `formulahidden` | boolean | Formula hidden in formula bar when protected (only present when `ApplyProtection=true`) |
 | `superscript` | boolean | Superscript text |
 | `subscript` | boolean | Subscript text |

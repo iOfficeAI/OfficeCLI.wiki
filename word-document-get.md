@@ -25,6 +25,21 @@ Returned attributes when getting the document root.
 | `marginBottom` | integer | Bottom margin (twips) |
 | `marginLeft` | integer | Left margin (twips) |
 | `marginRight` | integer | Right margin (twips) |
+| `protectionEnforced` | bool | Whether document protection is enforced (`true`/`false`) |
+| `columns.equalWidth` | bool | Document-default columns equal-width flag (body `sectPr` `cols @equalWidth`) |
+| `columns.separator` | bool | Document-default columns separator flag (body `sectPr` `cols @sep`) |
+| `theme.name` | string | Theme display name (`a:theme/@name`) |
+| `theme.colorScheme` | string | Color scheme name (`a:clrScheme/@name`) |
+| `theme.fontScheme` | string | Font scheme name (`a:fontScheme/@name`) |
+| `theme.formatScheme` | string | Format scheme name (`a:fmtScheme/@name`) |
+| `extended.application` | string | `docProps/app.xml` application identifier (e.g. `Microsoft Word`) |
+| `extended.applicationVersion` | string | `docProps/app.xml` AppVersion field |
+| `extended.pages` | integer | `docProps/app.xml` Pages count |
+| `extended.words` | integer | `docProps/app.xml` Words count |
+| `extended.characters` | integer | `docProps/app.xml` Characters count |
+| `extended.lines` | integer | `docProps/app.xml` Lines count |
+| `extended.paragraphs` | integer | `docProps/app.xml` Paragraphs count |
+| `extended.totalTime` | integer | `docProps/app.xml` TotalTime field (minutes) |
 
 ## Example
 

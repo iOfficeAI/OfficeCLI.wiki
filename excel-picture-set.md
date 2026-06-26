@@ -18,6 +18,7 @@ Modify an existing picture's properties.
 | `glow` | `"COLOR-BLUR"` or `none` | Glow effect (colons auto-converted for backward compatibility) |
 | `reflection` | `tight`/`small`, `half`/`true`, `full`, or percentage | Reflection effect |
 | `softedge` | number | Soft edge radius in pt |
+| `srcRect` | `l=10,r=10,t=5,b=5` | Compound crop spec. Equivalent to `crop.l`/`crop.r`/`crop.t`/`crop.b`. |
 
 ## Examples
 

@@ -28,6 +28,10 @@ Returned attributes when getting table, row, and cell elements.
 | `border.insideH` | string | Inside horizontal border definition |
 | `border.insideV` | string | Inside vertical border definition |
 | `colWidths` | string | Comma-separated column widths (twips) |
+| `caption` | string | Accessibility caption for the table (`<w:tblCaption>`) |
+| `rowBandSize` | integer | Rows per band when a banded table style applies (`<w:tblStyleRowBandSize>`) |
+| `colBandSize` | integer | Columns per band when a banded table style applies (`<w:tblStyleColBandSize>`) |
+| `tblLook` | string | Conditional-formatting bitmask, 4-digit uppercase hex (`<w:tblLook>`) |
 
 ## Row
 

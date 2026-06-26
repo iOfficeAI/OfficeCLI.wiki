@@ -19,6 +19,8 @@ Get table (ListObject) properties.
 | `headerRow` | boolean | Header row visible |
 | `totalRow` | boolean | Total row visible |
 | `columns` | string | Comma-separated column names |
+| `totalFunction` | string | Per-column totals-row function readback (surfaces on the column child node) |
+| `totalLabel` | string | Per-column totals-row label readback (surfaces on the column child node) |
 
 ## Examples
 
