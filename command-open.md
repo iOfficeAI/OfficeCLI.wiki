@@ -43,7 +43,7 @@ Each resident process creates two named pipes:
 - **Ping pipe**: Always responsive for connection checks and shutdown signals
 
 ### Idle Timeout
-The resident process automatically shuts down after **12 minutes** of inactivity. The timer resets on every command.
+The resident shuts down after an idle period — **12 minutes** after an explicit `open`, or **60 seconds** for a resident auto-started by another command. The timer resets on every command. (Separately, a dirty document is flushed to disk after ~10s idle without shutting down — see [When the file on disk is refreshed](#when-the-file-on-disk-is-refreshed).)
 
 ### Command Serialization
 Commands are executed sequentially. Only one command runs at a time, ensuring data integrity.

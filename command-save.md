@@ -10,7 +10,7 @@ officecli save <file>
 
 ## Description
 
-While a [resident process](command-open) is active, mutations (`set`, `add`, `remove`, `batch`) are applied to the in-memory document and reported as success, but the file on disk is **not** rewritten on every command — it is flushed only on `save`, `close`, or the idle timeout. This deferral avoids re-serializing the whole document on each command, which is the whole point of resident mode.
+While a [resident process](command-open) is active, mutations (`set`, `add`, `remove`, `batch`) are applied to the in-memory document and reported as success, but the file on disk is **not** rewritten on every command — it is flushed on `save`, `close`, the idle auto-save (~10s), or idle shutdown. This deferral avoids re-serializing the whole document on each command, which is the whole point of resident mode.
 
 `save` writes the current in-memory state to disk **and leaves the resident running**, so subsequent commands stay fast. Use it whenever another program needs to read the file *mid-session*:
 

@@ -51,7 +51,7 @@ Common errors and solutions for OfficeCLI.
 **Solution:** Use absolute paths for image files, or ensure your working directory is correct.
 
 ### Resident process not responding
-**Cause:** The resident process may have crashed or timed out (12 min idle timeout).
+**Cause:** The resident process may have crashed or timed out (idle timeout: 60s when auto-started, 12 min after an explicit `open`).
 **Solution:** Just run commands directly -- they auto-fallback to non-resident mode. Or use `officecli open file` to restart the resident process.
 
 ### "No data validations found in sheet"
@@ -87,7 +87,7 @@ Common errors and solutions for OfficeCLI.
 - Always `get` before `set` to verify the path exists
 - Use `--json` for programmatic parsing — all commands return a `{ "success": true/false, ... }` envelope
 - On error with `--json`, check `error.code` and `error.suggestion` for machine-readable details
-- Use batch mode for multiple changes (atomic, faster)
+- Use batch mode for multiple changes (one pass, faster; continues on error by default — not atomic)
 - Use resident mode for interactive workflows
 - Path indices are 1-based, `--index` parameter is 0-based
 - Colors are hex without `#`: `FF0000` not `#FF0000`

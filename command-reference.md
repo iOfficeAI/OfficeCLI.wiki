@@ -138,11 +138,8 @@ OfficeCLI performs a daily background version check (at most once per 24 hours).
 
 ## Operating Modes
 
-### Direct Mode (Default)
-Each command opens the document, performs the operation, and saves (if modified). Simple but involves file I/O per command.
-
-### Resident Mode
-Use `open` to start a background process that keeps the document in memory. Subsequent commands communicate via named pipes with near-zero latency. Use `close` to save and stop. Ideal for multi-step workflows.
+### Resident Mode (default)
+Every command auto-starts a background resident on first access (unless `OFFICECLI_NO_AUTO_RESIDENT=1`), keeping the document in memory so subsequent commands communicate via named pipes with near-zero latency. Mutations apply in memory; the disk file is flushed by `save`/`close` or the idle auto-save / idle shutdown — see [When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed). `open`/`close` make the session explicit (and raise the idle timeout to 12 min).
 
 ```
 officecli open report.docx
@@ -151,8 +148,11 @@ officecli set report.docx /body/p[1] --prop bold=true
 officecli close report.docx
 ```
 
+### Direct Mode (`OFFICECLI_NO_AUTO_RESIDENT=1`)
+With auto-resident disabled, each command opens the document, performs the operation, and saves (if modified) before exiting — the disk file is always current, at the cost of file I/O per command.
+
 ### Batch Mode
-Execute multiple commands in a single open/save cycle via JSON input. Best for applying many changes atomically.
+Execute multiple commands in a single pass via JSON input. Best for applying many changes together. Standalone it is one open/save cycle; through a resident it defers the disk write like other commands.
 
 ```
 officecli batch report.docx --input commands.json

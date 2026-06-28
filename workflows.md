@@ -290,7 +290,7 @@ officecli close deck.pptx
 
 ## 4. Batch Modify an Existing Document
 
-Use the `batch` command to apply multiple changes in a single open/save cycle. This is ideal when you need atomic updates and do not need to inspect intermediate results.
+Use the `batch` command to apply multiple changes in a single pass. This is ideal when you have a known set of changes and do not need to inspect intermediate results. (Note: batch is not atomic — by default it continues on error and keeps the changes that succeeded; use `--stop-on-error` to abort on the first failure.)
 
 ```bash
 # Apply several formatting changes to an existing report in one shot
@@ -426,9 +426,9 @@ officecli close report.docx
 
 | Mode | File Opens | File Saves | Best For |
 |------|:----------:|:----------:|----------|
-| Direct (default) | 1 per command | 1 per write command | Single commands or scripts with few steps |
-| Resident (`open`/`close`) | 1 total | 1 total | Interactive workflows, many sequential commands |
-| Batch | 1 total | 1 total | Applying a known set of changes atomically |
+| Resident (default; auto-started, or explicit `open`/`close`) | 1 total | flushed on save/close/idle | Interactive workflows, many sequential commands |
+| Direct (`OFFICECLI_NO_AUTO_RESIDENT=1`) | 1 per command | 1 per write command | When each command must hit disk on its own |
+| Batch | 1 total | 1 (standalone) / deferred (resident) | Applying a known set of changes in one pass |
 
 In a workflow with 20 commands, direct mode opens and saves the file up to 20 times. Resident mode opens once and saves once at `close`, with each intermediate command communicating through named pipes at near-zero latency.
 

@@ -261,9 +261,9 @@ Use [`save`](command-save) for an immediate mid-session flush and `close` when y
 
 ## Notes
 
-- All commands in a batch share a single open/save cycle, making batch mode significantly faster than individual commands.
-- By default, execution stops on the first error. Use `--force` to continue all commands regardless of failures.
-- Succeeded commands' changes are always saved to disk, even when a later command fails (partial save by design — `add` commands are not idempotent, so rollback would cause duplicates on retry).
+- All commands in a batch run in a single pass (one open/save cycle standalone; a deferred flush under a resident), making batch mode significantly faster than individual commands.
+- By default, execution **continues on error** and returns a non-zero exit if any item failed; use `--stop-on-error` to abort on the first failure (`--force` is a deprecated alias of the continue default).
+- Succeeded commands' changes are kept even when a later command fails (partial application by design — `add` commands are not idempotent, so rollback would cause duplicates on retry).
 - Returns **non-zero exit code** when any command fails.
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
 - Add commands accept `path` as fallback when `parent` is not set.
