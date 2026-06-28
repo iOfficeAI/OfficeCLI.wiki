@@ -35,6 +35,16 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 3. **Find** - Locate the operation page for the task you need
 4. **Execute** - Run the commands
 5. **Verify** - `command-validate` to check the result
+6. **Flush** - `officecli save <file>` (or `close`) before any non-OfficeCLI program reads the file — see below
+
+## Persistence — flush before another program reads the file
+
+OfficeCLI keeps the document in an in-memory resident process for speed. Mutations (`set`/`add`/`remove`/`batch`) are applied in memory and reported as success, but the file **on disk is only rewritten on `save`, `close`, or idle-timeout**.
+
+- OfficeCLI commands (`get`/`view`/`query`/`dump`) route through the resident, so they always see your latest edits.
+- A program that opens the file **directly** — python-docx, PizZip, openpyxl, pandas, Microsoft Word, an exporter/renderer, a fresh process — reads the **pre-edit** file until you flush. The change is not lost; it is held in the resident.
+
+**Rule:** after editing, if anything other than OfficeCLI will read the file, run `officecli save <file>` (keeps the resident, stays fast) or `officecli close <file>` (flush + release). Alternatively set `OFFICECLI_NO_AUTO_RESIDENT=1` so every command writes through to disk. See [save](command-save) · [open / close](command-open) · [Troubleshooting](troubleshooting).
 
 ## Quick Lookup Table
 
@@ -228,6 +238,8 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 | Move / reorder elements | [command-move](command-move) |
 | Swap two elements | [command-swap](command-swap) |
 | Batch multiple commands | [command-batch](command-batch) |
+| Flush changes to disk (keep resident) | [command-save](command-save) |
+| Flush + stop resident | [command-open](command-open) |
 | Validate document | [command-validate](command-validate) |
 | Raw XML for Word | [command-raw-word](command-raw-word) |
 | Raw XML for Excel | [command-raw-excel](command-raw-excel) |

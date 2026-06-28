@@ -26,6 +26,10 @@ Common errors and solutions for OfficeCLI.
 **Cause:** Trying to create or overwrite a file that has an active resident process.
 **Solution:** Use `officecli close file` first to release the file, then retry your command.
 
+### Edit reports success but a third-party tool reads the old file
+**Cause:** A resident process is keeping the document in memory. Mutations (`set`/`add`/`remove`/`batch`) are applied in memory and reported as success, but the file on disk is only rewritten on `close` / save / idle-timeout. OfficeCLI commands read the in-memory copy (so they show the change), but a tool that opens the file directly — python-docx, PizZip, openpyxl, pandas, Microsoft Word — reads the unflushed disk file. The change is **not** lost; it is held in the resident.
+**Solution:** Run `officecli save <file>` after your edits to flush to disk — this keeps the resident running so further edits stay fast, which is what you want when a third-party tool reads the file mid-session. Use `officecli close <file>` instead when you are completely done with the file (flush + release). For a workflow where another program reads after *every* command, set `OFFICECLI_NO_AUTO_RESIDENT=1` so each command opens-once / saves-once. See [save](command-save) and [open / close → Deferred flush](command-open#deferred-flush--reading-the-file-with-another-tool).
+
 ### "Named range '{name}' not found"
 **Cause:** The named range doesn't exist in the workbook.
 **Solution:** Use `officecli get file.xlsx /` and check the `namedrange` entries to see available named ranges.

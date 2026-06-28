@@ -21,7 +21,7 @@ If a resident process is already running for the file, the command sends a `__se
 
 ### close
 
-Stops the resident process for the specified file, saving any pending changes. After closing, commands revert to direct file access mode.
+Stops the resident process for the specified file, **flushing any pending in-memory changes to disk**. After closing, commands revert to direct file access mode. See [Deferred flush — reading the file with another tool](#deferred-flush--reading-the-file-with-another-tool) below for why this step matters.
 
 ## Arguments
 
@@ -50,6 +50,45 @@ Commands are executed sequentially. Only one command runs at a time, ensuring da
 
 ### Automatic Fallback
 All commands (view, get, set, add, etc.) automatically detect whether a resident is running. If a resident is available, the command routes through it. Otherwise, the command falls back to direct file access. This means you can use the same command syntax regardless of mode.
+
+## Deferred flush — reading the file with another tool
+
+While a resident process is alive, every mutation (`set`, `add`, `remove`, `batch`) is applied to the **in-memory** document and reported as success, but the file on disk is **not rewritten on each command**. The resident flushes to disk only on:
+
+- `officecli close <file>`,
+- an explicit `save`, or
+- the idle timeout (resident shuts down and saves).
+
+This is intentional — it avoids re-serializing the whole document on every command. The consequence to be aware of:
+
+| Reader | Sees your latest edit? |
+|--------|:---:|
+| Any OfficeCLI command (`get`, `view`, `query`, `dump`, …) — routes **through** the resident | ✅ immediately |
+| A third-party tool opening the file **directly** — python-docx, PizZip, openpyxl, pandas, Microsoft Word, a fresh process | ❌ sees the *pre-edit* file until you flush |
+
+So a sequence like `set` → success → *open the file in python-docx* will read the **old** content, even though the edit succeeded. This is not data loss — the change is held in the resident's memory and is written the moment you flush.
+
+**Correct usage when another program needs to read the result:**
+
+```bash
+officecli set report.docx /body/p[1] --prop bold=true
+officecli save report.docx           # flush to disk, KEEP the resident running (stays fast)
+python my_reader.py report.docx      # third-party reader now sees the edit
+officecli set report.docx /body/p[2] --prop italic=true   # still fast
+officecli close report.docx          # final flush + stop the resident when done
+```
+
+Use [`save`](command-save) for a **mid-session** flush (you have more edits coming) and `close` when you are finished with the file. Both write the same bytes to disk; `save` keeps the resident alive so later commands stay fast, `close` releases the file.
+
+Or skip the resident entirely so every command opens-once / saves-once and the disk file is always current:
+
+```bash
+export OFFICECLI_NO_AUTO_RESIDENT=1
+officecli set report.docx /body/p[1] --prop bold=true   # written to disk immediately
+python my_reader.py report.docx
+```
+
+The trade-off is per-command file I/O (slower for long multi-step workflows), which is exactly what resident mode exists to avoid — so prefer `close` at the end of a batch of edits rather than disabling the resident, unless an external program must read between every command.
 
 ## Examples
 
@@ -84,6 +123,7 @@ officecli close data.xlsx
 
 ## See Also
 
+- [save](command-save) - Flush to disk without stopping the resident (mid-session reads by other tools)
 - [Command Reference](command-reference)
 - [batch](command-batch) - Alternative for multi-command workflows
 

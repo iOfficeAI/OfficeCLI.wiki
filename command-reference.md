@@ -16,7 +16,8 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 |---------|---------|:-:|---|
 | [create](command-create) / `new` | Create a blank Office document | - | [details](command-create) |
 | [open](command-open) | Start resident process (keep document in memory) | No | [details](command-open) |
-| [close](command-open) | Stop resident process and save | Yes | [details](command-open) |
+| [save](command-save) | Flush pending in-memory changes to disk (keeps resident running) | Yes | [details](command-save) |
+| [close](command-open) | Stop resident process and flush changes to disk | Yes | [details](command-open) |
 | [view](command-view) | View document content in various modes | No | [details](command-view) |
 | [get](command-get) | Get a document node by DOM path | No | [details](command-get) |
 | [query](command-query) | Query elements with CSS-like selectors | No | [details](command-query) |
