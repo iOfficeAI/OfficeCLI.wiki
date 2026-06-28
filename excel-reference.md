@@ -33,6 +33,7 @@ Complete reference for OfficeCLI operations on Excel documents.
 | [Page Break](excel-pagebreak) | `/{SheetName}/rowbreak[N]`, `/{SheetName}/colbreak[N]` | [add](excel-pagebreak), set, get, query, remove |
 | [Detected Table](excel-detectedtable) | `/{SheetName}/A1:C10` | [get](excel-detectedtable) (read-only) |
 | [Row](excel-row) | `/{SheetName}/row[N]` | [add](excel-row), set, get, query, remove |
+| [Column](excel-column) | `/{SheetName}/col[X]` | [add](excel-column), set, get, query, remove |
 
 ## Path Notation
 
