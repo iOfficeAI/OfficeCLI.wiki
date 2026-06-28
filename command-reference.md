@@ -27,7 +27,7 @@ OfficeCLI is a command-line tool for reading, creating, and modifying Office doc
 | [move](command-move) | Move an element to a new position | Yes | [details](command-move) |
 | [raw](command-raw) | View/modify raw XML of document parts | Varies | [details](command-raw) |
 | [validate](command-validate) | Validate document against OpenXML schema | No | [details](command-validate) |
-| [batch](command-batch) | Execute multiple commands in one open/save cycle | Yes | [details](command-batch) |
+| [batch](command-batch) | Execute multiple commands in a single pass (standalone = one open/save; through a resident the save is deferred) | Yes | [details](command-batch) |
 | [dump](command-dump) | Serialize document into a replayable batch script (`.docx`; round-trip via `batch`) | No | [details](command-dump) |
 | [refresh](command-refresh) | Recalculate TOC page numbers / PAGE / NUMPAGES / cross-references (`.docx`) | Yes | [details](command-refresh) |
 | [plugins](command-plugins) | List / inspect / lint installed plugins (`dump-reader`, `exporter`, `format-handler` kinds) | No | [details](command-plugins) |

@@ -1,6 +1,6 @@
 # batch
 
-Execute multiple commands in a single open/save cycle.
+Execute multiple commands in a single pass.
 
 ## Synopsis
 
