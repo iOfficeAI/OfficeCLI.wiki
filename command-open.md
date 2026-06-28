@@ -53,20 +53,29 @@ All commands (view, get, set, add, etc.) automatically detect whether a resident
 
 ## Deferred flush — reading the file with another tool
 
-While a resident process is alive, every mutation (`set`, `add`, `remove`, `batch`) is applied to the **in-memory** document and reported as success, but the file on disk is **not rewritten on each command**. The resident flushes to disk only on:
+While a resident process is alive, every mutation (`set`, `add`, `remove`, `batch`) is applied to the **in-memory** document and reported as success, but the file on disk is **not rewritten on each command**. This is intentional — it avoids re-serializing the whole document on every command.
 
-- `officecli close <file>`,
-- an explicit `save`, or
-- the idle timeout (resident shuts down and saves).
+### When the file on disk is refreshed
 
-This is intentional — it avoids re-serializing the whole document on every command. The consequence to be aware of:
+There are four flush triggers — two automatic (time-based) and two explicit (commands). Each either keeps the resident running or stops it:
+
+| Trigger | Type | When | Flushes to disk | Resident after |
+|---------|------|------|:---:|----------------|
+| **idle auto-save** | automatic | ~10s after the last command, if there are unsaved changes | ✅ | **keeps running** (stays fast) |
+| **idle shutdown** | automatic | after the idle timeout with no commands (60s for an auto-started resident, 12 min after an explicit `open`) | ✅ | **stops** (releases the file) |
+| **`save`** | explicit | immediately | ✅ | **keeps running** (stays fast) |
+| **`close`** | explicit | immediately | ✅ | **stops** (releases the file) |
+
+In short: **save = flush + keep**, **close = flush + stop** — and the resident does each automatically when it goes idle (auto-save first at ~10s, auto-shutdown later). The auto-save interval is tunable via `OFFICECLI_RESIDENT_IDLE_SAVE_SECONDS` (set to `0`/`off` to disable and flush only on save/close/shutdown). Auto-save firing does not extend the resident's life — the idle-shutdown clock still runs from the last command.
+
+The consequence to be aware of between flushes:
 
 | Reader | Sees your latest edit? |
 |--------|:---:|
 | Any OfficeCLI command (`get`, `view`, `query`, `dump`, …) — routes **through** the resident | ✅ immediately |
 | A third-party tool opening the file **directly** — python-docx, PizZip, openpyxl, pandas, Microsoft Word, a fresh process | ❌ sees the *pre-edit* file until you flush |
 
-So a sequence like `set` → success → *open the file in python-docx* will read the **old** content, even though the edit succeeded. This is not data loss — the change is held in the resident's memory and is written the moment you flush.
+So a sequence like `set` → success → *immediately open the file in python-docx* will read the **old** content, even though the edit succeeded. This is not data loss — the change is held in the resident's memory; the idle auto-save writes it within ~10s, and `save`/`close` write it at once. When the external read happens right after the edit, flush explicitly rather than relying on the timer.
 
 **Correct usage when another program needs to read the result:**
 

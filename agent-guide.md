@@ -39,12 +39,9 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 
 ## Persistence — flush before another program reads the file
 
-OfficeCLI keeps the document in an in-memory resident process for speed. Mutations (`set`/`add`/`remove`/`batch`) are applied in memory and reported as success, but the file **on disk is only rewritten on `save`, `close`, or idle-timeout**.
+OfficeCLI keeps the document in an in-memory resident for speed. Its own commands (`get`/`view`/`query`/`dump`) route through the resident, so they **always see your latest edits** — within OfficeCLI you never need to save. But a program that opens the file **directly** — python-docx, openpyxl, pandas, Microsoft Word, a renderer, a fresh process — reads the **pre-edit** file until a flush (the change is not lost, just held in memory).
 
-- OfficeCLI commands (`get`/`view`/`query`/`dump`) route through the resident, so they always see your latest edits.
-- A program that opens the file **directly** — python-docx, PizZip, openpyxl, pandas, Microsoft Word, an exporter/renderer, a fresh process — reads the **pre-edit** file until you flush. The change is not lost; it is held in the resident.
-
-**Rule:** after editing, if anything other than OfficeCLI will read the file, run `officecli save <file>` (keeps the resident, stays fast) or `officecli close <file>` (flush + release). Alternatively set `OFFICECLI_NO_AUTO_RESIDENT=1` so every command writes through to disk. See [save](command-save) · [open / close](command-open) · [Troubleshooting](troubleshooting).
+**Rule:** after editing, if anything other than OfficeCLI will read the file, flush first — `officecli save <file>` (keeps the resident, stays fast) or `officecli close <file>` (flush + release). A live resident also auto-flushes ~10s after going idle. The full flush model (auto-save / auto-close / save / close, env tuning) is in [open / close → When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed). See also [save](command-save) · [Troubleshooting](troubleshooting).
 
 ## Quick Lookup Table
 
