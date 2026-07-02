@@ -39,6 +39,7 @@ Searches the document for elements matching a CSS-like selector expression. Retu
 | `<=` | Less or equal (numeric) | `[size<=12pt]` |
 
 Notes:
+- **Filter diagnostics (v1.0.124+):** when no matches are returned, `--json` output includes a structured `filterDiagnostic` object naming the unknown key (or the operator that didn't match) and a `did-you-mean` list — matches on both the full key and the last segment of a dotted key. Emitted operator-independently, so `[size>=99]` on the wrong element type explains why instead of returning silent-empty.
 - Can combine: `shape[fill=FF0000][size>=24pt]` (implicit AND)
 - **Boolean `and` / `or`:** `cell[value>5000 or value<100]`, `cell[(type=Number or type=Date) and value>0]`. Applies to `query`, `set`, and `remove` across all three formats via the shared filter engine.
 - **Has-attribute exists:** `[link]` matches any element where the attribute is present and non-empty.

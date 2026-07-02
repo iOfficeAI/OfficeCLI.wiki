@@ -53,7 +53,7 @@ The MCP server exposes a **single unified `officecli` tool** with a `command` pa
 |-----------------|-------------|----------------|
 | `create` | Create blank document | `file`, `type` |
 | `view` | View content | `file`, `mode` (text/annotated/outline/stats/issues/html/screenshot), `start`, `end`, `maxLines`, `cols`. `mode=screenshot` returns a base64 PNG inline. |
-| `get` | Get element by path | `file`, `path`, `depth` |
+| `get` | Get element by path | `file`, `path`, `depth`, `save` (destination path — extracts a node's binary payload, mirrors CLI `get save=<dest>`) |
 | `query` | Query with selectors | `file`, `selector` |
 | `set` | Modify properties | `file`, `path`, `props` |
 | `add` | Add elements | `file`, `parent`, `type`, `props`, `index`, `from` |
@@ -67,6 +67,8 @@ The MCP server exposes a **single unified `officecli` tool** with a `command` pa
 | `load_skill` | Return embedded SKILL.md content for a specialized skill | `name` (e.g. `pptx`, `morph-ppt`, `financial-model`) |
 
 All commands share the same tool — `command` is the only required parameter. All other parameters are optional and depend on the command.
+
+> **v1.0.120+:** the MCP tool is a thin shell over the `officecli` command line — the router in-process shells out to the CLI, so MCP and CLI behavior stay in lockstep by construction. The tool description carries an always-on **directive skill trigger** so agents load the right specialized skill before their first mutation, and a **delivery gate** that instructs vision-capable models to self-verify via a screenshot before reporting completion.
 
 ### load_skill tool
 
@@ -96,4 +98,4 @@ Returns a strategy guide and format-specific property reference for the specifie
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.71*
+*Based on OfficeCLI v1.0.127*

@@ -31,6 +31,12 @@ DrawingML text box (`w:drawing` → `wps:wsp` with `txBox="1"`). Carries an inne
 | `gradient` | Linear gradient `C1;C2[;ANGLE]` or `radial:C1;C2` |
 | `shadow` | `COLOR[;BLUR[;ANGLE[;DIST[;OPACITY]]]]` or `none` |
 | `opacity` | `0.0–1.0` or `0–100` — auto-scaled |
+| `fill=none` / `fill=transparent` | Emits `a:noFill` — reachable from the high-level command (was previously rejected by the color parser). |
+| `line.color=none` | Borderless outline via `a:noFill`. |
+| `fill.gradient` | Also accepts the chart-style `"C1-C2:angle"` spec (`a:lin angle`) so a gradient string is portable between charts and textboxes. |
+| `cornerRadius` / `adj` | Sets a shape's adjust handle (e.g. `roundRect` corner radius) via `<a:avLst><a:gd name="adj">`. |
+| `behindDoc` | Bool — place behind body text. |
+| `relativeHeight` / `zorder` | Anchor stacking order (front-to-back). |
 
 ## Examples
 
@@ -49,10 +55,14 @@ officecli add report.docx /body/p[1] --type textbox \
   --prop text="标题"
 ```
 
+## Set on shape/textbox `spPr`
+
+v1.0.127+ supports `set` on the shape properties block for existing textboxes/shapes — `fill`, `line.*`, `x`/`y`/`width`/`height`, `geometry` all propagate to the underlying `spPr` in place, no remove + re-add needed.
+
 ## See Also
 
 - [Word: Shape](word-shape) — bare `wps:wsp` without text body
 - [Word Reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.112*
+*Based on OfficeCLI v1.0.127*

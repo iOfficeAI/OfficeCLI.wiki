@@ -26,6 +26,10 @@ officecli skills <target>          # Legacy: install base skill to specific agen
 
 `officecli load_skill <name>` prints the embedded SKILL.md contents to stdout with no side effects. It is the print-only counterpart to the MCP `load_skill` tool — same name, identical semantics. The `## Setup` section is stripped from the output (agents don't need it on dynamic load).
 
+**`officecli load_skill` with no name** returns a **skill catalog** — a JSON list of every registered skill (base + specialized) with their trigger descriptions, so agents can discover what's available without a hardcoded list.
+
+**Bundled reference files** (e.g. `word-form` cheat sheets) are also served over `load_skill` — pass the reference name to fetch its content.
+
 ```bash
 officecli load_skill morph-ppt           # print SKILL.md to stdout
 officecli load_skill financial-model
@@ -82,6 +86,9 @@ officecli skills install pptx claude
 # Print SKILL.md content to stdout (good for agent harnesses; no install)
 officecli load_skill morph-ppt
 
+# Discover what's registered (JSON catalog)
+officecli load_skill
+
 # Install for a specific agent client (legacy)
 officecli skills claude
 officecli skills copilot
@@ -103,4 +110,4 @@ officecli skills all
 - [Agent Guide](agent-guide) - Wiki navigation for AI agents
 
 ---
-*Based on OfficeCLI v1.0.71*
+*Based on OfficeCLI v1.0.127*

@@ -12,6 +12,7 @@ Add an inline or floating image to the document.
 | `width` | `6in` | Width (EMU or units: cm, in, pt, px) |
 | `height` | `4in` | Height |
 | `alt` | - | Alt text (also declared in schema) |
+| `decorative` | - | Bool. Mark the picture as decorative (`isDecorative="1"` on the nvPr) so screen readers skip it. Get returns `decorative=true|false`. |
 | `anchor` | `false` | Floating (vs inline) |
 | `wrap` | - | `none`, `square`, `tight`, `through`, `topAndBottom`, `behind`, `inFront` |
 | `hPosition`, `vPosition` | - | Position (EMU) |

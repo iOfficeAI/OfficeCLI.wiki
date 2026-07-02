@@ -89,6 +89,8 @@ officecli close report.docx          # final flush + stop the resident when done
 
 Use [`save`](command-save) for a **mid-session** flush (you have more edits coming) and `close` when you are finished with the file. Both write the same bytes to disk; `save` keeps the resident alive so later commands stay fast, `close` releases the file.
 
+> **v1.0.121+:** `save` and `close` are graceful no-ops when no resident is running (each command already writes at exit — there's nothing to flush). This makes the `edit … then close` habit safe to script even when the resident has already timed out.
+
 Or skip the resident entirely so every command opens-once / saves-once and the disk file is always current:
 
 ```bash

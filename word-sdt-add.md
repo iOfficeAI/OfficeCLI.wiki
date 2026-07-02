@@ -10,7 +10,7 @@ Add structured document tags (content controls) for forms and structured content
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `sdtType`/`controltype` | `text` | Control type: `text`, `richtext`, `dropdown`, `combobox`, `date` |
+| `sdtType`/`controltype` | `text` | Control type: `text`, `richtext`, `dropdown`, `combobox`, `date`, `checkbox` (`<w14:checkbox>` — round-trips checked/unchecked state and custom glyphs) |
 | `alias`/`name` | - | Display name |
 | `tag` | - | Tag identifier |
 | `lock` | `unlocked` | Lock mode: `unlocked`, `contentlocked`, `sdtlocked`, `sdtcontentlocked` |
@@ -24,6 +24,8 @@ Add structured document tags (content controls) for forms and structured content
 | `date.storeMappedDataAs` | - | Date-picker XML-mapping storage type (`w:storeMappedDataAs`), e.g. `dateTime`, `date`, `text` |
 | `comboBox.lastValue` | - | Combobox current selection (`w:lastValue` on `<w:comboBox>`) |
 | `dropDown.lastValue` | - | Dropdown current selection (`w:lastValue` on `<w:dropDownList>`) |
+| `checkbox.checked` | `false` | Checkbox current state (`<w14:checkbox><w14:checked>`) |
+| `checkbox.checkedState` / `checkbox.uncheckedState` | - | Custom glyph for the checkbox's checked / unchecked state (Unicode code point) |
 
 ## Examples
 
@@ -48,4 +50,4 @@ officecli add report.docx /body --type sdt --prop sdtType=combobox --prop alias=
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.127*

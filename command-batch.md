@@ -50,7 +50,7 @@ The input is a JSON array of command objects. Each object has the following fiel
 | `before` | string | No | Insert/move before anchor path or `find:text` (for add, move) |
 | `to` | string | No | Target parent (for move). Auto-inferred from after/before if omitted. |
 | `path2` | string | No | Second element path (for swap) |
-| `props` | object | No | Properties as key-value pairs (for set, add) |
+| `props` | object OR string[] | No | Properties for set / add. Accepts an object (`{"font":"Arial","size":"12pt"}`) or an array of `"k=v"` strings (`["font=Arial","size=12pt"]`) — the latter is friendlier to hand-authored JSONL and mirrors the CLI `--prop k=v` form. |
 | `selector` | string | No | CSS-like selector (for query) |
 | `mode` | string | No | View mode (for view) |
 | `depth` | int | No | Child depth (for get) |
