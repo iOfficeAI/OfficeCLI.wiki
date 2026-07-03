@@ -43,7 +43,7 @@ Each resident process creates two named pipes:
 - **Ping pipe**: Always responsive for connection checks and shutdown signals
 
 ### Idle Timeout
-The resident shuts down after an idle period — **12 minutes** after an explicit `open`, or **60 seconds** for a resident auto-started by another command. The timer resets on every command. (Separately, a dirty document is flushed to disk after ~10s idle without shutting down — see [When the file on disk is refreshed](#when-the-file-on-disk-is-refreshed).)
+The resident shuts down after an idle period — **12 minutes** after an explicit `open`, or **60 seconds** for a resident auto-started by another command. The timer resets on every command. (Separately, a dirty document is flushed to disk shortly after going idle — adaptive 2–10s by default — without shutting down; see [When the file on disk is refreshed](#when-the-file-on-disk-is-refreshed).)
 
 ### Command Serialization
 Commands are executed sequentially. Only one command runs at a time, ensuring data integrity.
@@ -61,12 +61,21 @@ There are four flush triggers — two automatic (time-based) and two explicit (c
 
 | Trigger | Type | When | Flushes to disk | Resident after |
 |---------|------|------|:---:|----------------|
-| **idle auto-save** | automatic | ~10s after the last command, if there are unsaved changes | ✅ | **keeps running** (stays fast) |
+| **idle auto-save** | automatic | shortly after the last command (adaptive 2–10s, scaled to the document's measured save cost), if there are unsaved changes | ✅ | **keeps running** (stays fast) |
 | **idle shutdown** | automatic | after the idle timeout with no commands (60s for an auto-started resident, 12 min after an explicit `open`) | ✅ | **stops** (releases the file) |
 | **`save`** | explicit | immediately | ✅ | **keeps running** (stays fast) |
 | **`close`** | explicit | immediately | ✅ | **stops** (releases the file) |
 
-In short: **save = flush + keep**, **close = flush + stop** — and the resident does each automatically when it goes idle (auto-save first at ~10s, auto-shutdown later). The auto-save interval is tunable via `OFFICECLI_RESIDENT_IDLE_SAVE_SECONDS` (set to `0`/`off` to disable and flush only on save/close/shutdown). Auto-save firing does not extend the resident's life — the idle-shutdown clock still runs from the last command.
+In short: **save = flush + keep**, **close = flush + stop** — and the resident does each automatically when it goes idle (auto-save first, auto-shutdown later). Auto-save firing does not extend the resident's life — the idle-shutdown clock still runs from the last command.
+
+The auto-save timing is one policy knob, `OFFICECLI_RESIDENT_FLUSH`:
+
+| Value | Behavior |
+|-------|----------|
+| `auto` (default) | idle debounce adapts to the document: 4 × the smoothed save duration, clamped to 2–10s. Typical documents flush ~2s after going idle; a data-heavy workbook whose save takes seconds backs off automatically. |
+| `each` | flush **before every mutation command returns** — success implies the change is on disk. The deterministic choice for pipelines where another program reads the file after each command; keeps the resident (and its parse cache) alive. |
+| `<seconds>` | fixed idle debounce (the pre-adaptive behavior; also settable via the legacy `OFFICECLI_RESIDENT_IDLE_SAVE_SECONDS`) |
+| `off` / `0` | never auto-flush; only `save`/`close`/shutdown write to disk |
 
 The consequence to be aware of between flushes:
 
@@ -75,7 +84,7 @@ The consequence to be aware of between flushes:
 | Any OfficeCLI command (`get`, `view`, `query`, `dump`, …) — routes **through** the resident | ✅ immediately |
 | A third-party tool opening the file **directly** — python-docx, PizZip, openpyxl, pandas, Microsoft Word, a fresh process | ❌ sees the *pre-edit* file until you flush |
 
-So a sequence like `set` → success → *immediately open the file in python-docx* will read the **old** content, even though the edit succeeded. This is not data loss — the change is held in the resident's memory; the idle auto-save writes it within ~10s, and `save`/`close` write it at once. When the external read happens right after the edit, flush explicitly rather than relying on the timer.
+So a sequence like `set` → success → *immediately open the file in python-docx* will read the **old** content, even though the edit succeeded. This is not data loss — the change is held in the resident's memory; the idle auto-save writes it shortly after the session goes idle (typically ~2s), and `save`/`close` write it at once. When the external read happens right after the edit, flush explicitly rather than relying on the timer.
 
 **Correct usage when another program needs to read the result:**
 

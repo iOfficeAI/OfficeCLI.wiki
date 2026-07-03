@@ -41,7 +41,7 @@ Quick reference for AI agents to find the right OfficeCLI wiki page.
 
 OfficeCLI keeps the document in an in-memory resident for speed. Its own commands (`get`/`view`/`query`/`dump`) route through the resident, so they **always see your latest edits** — within OfficeCLI you never need to save. But a program that opens the file **directly** — python-docx, openpyxl, pandas, Microsoft Word, a renderer, a fresh process — reads the **pre-edit** file until a flush (the change is not lost, just held in memory).
 
-**Rule:** after editing, if anything other than OfficeCLI will read the file, flush first — `officecli save <file>` (keeps the resident, stays fast) or `officecli close <file>` (flush + release). A live resident also auto-flushes ~10s after going idle. The full flush model (auto-save / auto-close / save / close, env tuning) is in [open / close → When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed). See also [save](command-save) · [Troubleshooting](troubleshooting).
+**Rule:** after editing, if anything other than OfficeCLI will read the file, flush first — `officecli save <file>` (keeps the resident, stays fast) or `officecli close <file>` (flush + release). A live resident also auto-flushes shortly after going idle (adaptive 2–10s); for read-after-every-edit pipelines set `OFFICECLI_RESIDENT_FLUSH=each` so mutations land on disk before returning. The full flush model (auto-save / auto-close / save / close, env tuning) is in [open / close → When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed). See also [save](command-save) · [Troubleshooting](troubleshooting).
 
 ## Quick Lookup Table
 

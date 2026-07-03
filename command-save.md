@@ -10,7 +10,7 @@ officecli save <file>
 
 ## Description
 
-While a [resident process](command-open) is active, mutations (`set`, `add`, `remove`, `batch`) are applied to the in-memory document and reported as success, but the file on disk is **not** rewritten on every command — it is flushed on `save`, `close`, the idle auto-save (~10s), or idle shutdown. This deferral avoids re-serializing the whole document on each command, which is the whole point of resident mode.
+While a [resident process](command-open) is active, mutations (`set`, `add`, `remove`, `batch`) are applied to the in-memory document and reported as success, but the file on disk is **not** rewritten on every command — it is flushed on `save`, `close`, the idle auto-save (adaptive 2–10s), or idle shutdown. This deferral avoids re-serializing the whole document on each command, which is the whole point of resident mode.
 
 `save` writes the current in-memory state to disk **and leaves the resident running**, so subsequent commands stay fast. Use it whenever another program needs to read the file *mid-session*:
 
@@ -26,10 +26,10 @@ A live resident also flushes on its own when it goes idle, so `save` is the *imm
 |---------|:---:|:---:|------|
 | **`save`** (explicit) | ✅ | ✅ stays fast | immediately |
 | **`close`** (explicit) | ✅ | ❌ releases file | immediately |
-| **idle auto-save** | ✅ | ✅ stays fast | ~10s idle (tunable via `OFFICECLI_RESIDENT_IDLE_SAVE_SECONDS`) |
+| **idle auto-save** | ✅ | ✅ stays fast | shortly after going idle — adaptive 2–10s by default (policy via `OFFICECLI_RESIDENT_FLUSH`: `each`/`auto`/`<seconds>`/`off`) |
 | **idle shutdown** | ✅ | ❌ releases file | 60s auto-start / 12 min after `open` |
 
-`save` = flush + keep, `close` = flush + stop. Run `save` when an external tool needs the file *right now* instead of waiting up to ~10s for the auto-save. See [open / close → When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed).
+`save` = flush + keep, `close` = flush + stop. Run `save` when an external tool needs the file *right now* instead of waiting for the idle auto-save — or set `OFFICECLI_RESIDENT_FLUSH=each` so every mutation is flushed before it returns. See [open / close → When the file on disk is refreshed](command-open#when-the-file-on-disk-is-refreshed).
 
 ## Arguments
 
@@ -65,7 +65,8 @@ python tools/officeshot.py deck.pptx -d /tmp/shots/
 
 - **`save`** — mid-session flush *now*; an external program must read the file but you have more edits coming. Fastest for long workflows.
 - **`close`** — you are done with this file; flush and release it (also lets `create` overwrite it).
-- **idle auto-save** — you do nothing; the resident flushes ~10s after the last command and stays running. Good enough when the external read is not time-critical; use `save` when it cannot wait.
+- **idle auto-save** — you do nothing; the resident flushes shortly after the last command (adaptive 2–10s) and stays running. Good enough when the external read is not time-critical; use `save` when it cannot wait.
+- **`OFFICECLI_RESIDENT_FLUSH=each`** — every mutation is on disk before its command returns, and the resident stays warm. The deterministic choice for pipelines where another program reads after every command; much faster than `OFFICECLI_NO_AUTO_RESIDENT=1` on large documents because the parse cache survives.
 - **`OFFICECLI_NO_AUTO_RESIDENT=1`** — skip the resident entirely; every command opens-once / saves-once so the disk file is always current. Simplest when an external program reads after *every* command, at the cost of per-command file I/O.
 
 ## See Also

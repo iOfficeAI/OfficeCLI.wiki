@@ -247,7 +247,7 @@ officecli batch report.docx --input commands.json   # applied AND saved to disk
 python my_reader.py report.docx                      # reads the new content
 ```
 
-But if a resident is already running for the file — because you called `open`, or ran any earlier command that auto-started one — the batch is applied in memory and the save is **deferred**. It will be flushed automatically by the idle auto-save (~10s after the last command), but if a non-OfficeCLI tool must read the file right away, flush explicitly:
+But if a resident is already running for the file — because you called `open`, or ran any earlier command that auto-started one — the batch is applied in memory and the save is **deferred**. It will be flushed automatically by the idle auto-save (adaptive 2–10s after the last command), but if a non-OfficeCLI tool must read the file right away, flush explicitly:
 
 ```bash
 officecli open report.docx                           # resident now holds the file
@@ -268,7 +268,7 @@ Use [`save`](command-save) for an immediate mid-session flush and `close` when y
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
 - Add commands accept `path` as fallback when `parent` is not set.
 - A **standalone** batch (no resident running) opens the file, applies every item, and **saves to disk before exiting** — no separate `save`/`close` is needed, and an external tool can read the file immediately afterward.
-- When a **resident is active** (you ran `open`, or any prior command auto-started one), the batch is forwarded into the resident and applied **in memory with the save deferred** — the file on disk is *not* updated until a flush: the idle auto-save (~10s), `officecli save`, `officecli close`, or idle shutdown. This is the same deferred-flush behavior as individual commands; see [Persisting changes for external readers](#persisting-changes-for-external-readers) below. (A read routed through OfficeCLI still sees the change immediately.)
+- When a **resident is active** (you ran `open`, or any prior command auto-started one), the batch is forwarded into the resident and applied **in memory with the save deferred** — the file on disk is *not* updated until a flush: the idle auto-save (adaptive 2–10s), `officecli save`, `officecli close`, or idle shutdown. (Under `OFFICECLI_RESIDENT_FLUSH=each` the batch flushes once, before it returns.) This is the same deferred-flush behavior as individual commands; see [Persisting changes for external readers](#persisting-changes-for-external-readers) below. (A read routed through OfficeCLI still sees the change immediately.)
 
 ## See Also
 
