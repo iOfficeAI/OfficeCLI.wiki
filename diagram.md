@@ -6,12 +6,16 @@ Like `equation`, `diagram` is an **Add-only synthesizer** — after add it lives
 
 ## Properties
 
-| Property | Description |
-|----------|-------------|
-| `mermaid` / `text` / `dsl` | Inline mermaid source. |
-| `src` / `path` | Path to a `.mmd` source file. Mutually exclusive with `mermaid=`. |
-| `render` | `auto` (default), `native`, `image`. See below. |
-| `x` / `y`, `width` / `height` | Position and size (EMU or unit-qualified). |
+| Property | Description | pptx | docx |
+|----------|-------------|:----:|:----:|
+| `mermaid` / `text` / `dsl` | Inline mermaid source. | ✓ | ✓ |
+| `src` / `path` | Path to a `.mmd` source file. Mutually exclusive with `mermaid=`. | ✓ | ✓ |
+| `render` | `auto` (default), `native`, `image`. See below. | ✓ | ✓ |
+| `width` / `height` | Size the diagram is scaled to fit (aspect ratio preserved; may letterbox on pptx, may enlarge on docx). | ✓ | ✓ |
+| `x` / `y` | Top-left position. Default: centered on the slide. | ✓ | **not accepted** |
+| `poster` | When `true`, grow the slide to the diagram's natural size instead of fitting the diagram into the slide. | ✓ | — |
+
+**docx has no add-time `x`/`y`** — a docx diagram is placed as a floating shape and repositioned afterward via `set /body/group[N] --prop x=... --prop y=...` (see below), not at `add` time.
 
 ## Render paths
 
@@ -31,6 +35,10 @@ officecli add deck.pptx /slide[1] --type diagram \
   --prop mermaid="flowchart LR; A[Start] --> B{Ready?} --> C[Ship]; B -->|no| D[Fix]" \
   --prop x=2cm --prop y=3cm --prop width=20cm --prop height=10cm
 
+# Word — sized only (no x/y at add-time on docx); reposition afterward via the group
+officecli add report.docx /body --type diagram \
+  --prop mermaid="flowchart LR; A --> B --> C" --prop width=16cm --prop height=8cm
+
 # Word — from a .mmd file, force native so shapes stay editable
 officecli add report.docx /body --type diagram --prop path=architecture.mmd --prop render=native
 
@@ -45,8 +53,7 @@ officecli set report.docx /body/group[1] --prop x=3cm --prop y=6cm
 ## See Also
 
 - [equation](word-equation) — same Add-only synthesizer pattern for math
-- [word-group](word-group)
 - [ppt-group](ppt-group)
 
 ---
-*Based on OfficeCLI v1.0.128*
+*Based on OfficeCLI v1.0.129*

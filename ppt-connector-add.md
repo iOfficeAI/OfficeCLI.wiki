@@ -21,8 +21,8 @@ Add connector lines between shapes or as standalone lines on a slide.
 | `headEnd` / `headend` | - | Arrow head: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `tailEnd` / `tailend` | - | Arrow tail: `none`, `triangle`, `stealth`, `diamond`, `oval`, `arrow` |
 | `rotation` | `0` | Rotation (degrees) |
-| `startShape` / `from` | - | Connected start shape — accepts numeric shape ID or `@name=ShapeName` selector |
-| `endShape` / `to` | - | Connected end shape — accepts numeric shape ID or `@name=ShapeName` selector |
+| `startShape` / `from` | - | Connected start shape. Accepts: a numeric shape index (`1`, `2`, …), a full path (`/slide[N]/shape[M]`), or a full `@name`/`@id` path (`/slide[N]/shape[@name=Foo]`, `/slide[N]/shape[@id=M]`). A **bare** `@name=Foo` (with no `/slide[N]/shape[...]` wrapper) is rejected — the selector must be the full path form. |
+| `endShape` / `to` | - | Connected end shape — same accepted forms as `startShape`/`from`. |
 
 ### Line Dash Styles
 
@@ -45,8 +45,8 @@ officecli add slides.pptx /slide[1] --type connector --prop x=5cm --prop y=5cm -
 # Elbow connector between shapes
 officecli add slides.pptx /slide[1] --type connector --prop preset=elbow --prop startShape=1 --prop endShape=2
 
-# Connector by shape name
-officecli add slides.pptx /slide[1] --type connector --prop from=@name=Box1 --prop to=@name=Box2
+# Connector by shape name (full path form required — bare @name=Box1 is rejected)
+officecli add slides.pptx /slide[1] --type connector --prop 'from=/slide[1]/shape[@name=Box1]' --prop 'to=/slide[1]/shape[@name=Box2]'
 
 # Curved connector
 officecli add slides.pptx /slide[1] --type connector --prop preset=curve --prop startShape=1 --prop endShape=3 --prop line=336699 --prop lineWidth=1.5pt
@@ -62,4 +62,4 @@ officecli add slides.pptx /slide[1] --type connector --prop x=3cm --prop y=5cm -
 ```
 
 ---
-*Based on OfficeCLI v1.0.71*
+*Based on OfficeCLI v1.0.129*

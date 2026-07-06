@@ -25,13 +25,14 @@ Create a pivot table from a data range.
 | `blankRows` | | `true` \| `false` | Insert blank line after each outer group (default: `false`). Excel's "Insert Blank Line After Each Item" in Report Layout menu. |
 | `grandTotalCaption` | | text | Custom label for the grand total row/column (default: `Grand Total`) |
 | `style` | | style name | Pivot table style (default: `PivotStyleLight16`) |
-| `labelFilter` | | `field:op:value[,...]` | Persistent label filter on a row/col field. Operators: `equal`, `notEqual`, `beginsWith`, `endsWith`, `contains`, `notContains`. Emits `<filters>/<pivotFilter>` so the crop survives Excel's **Refresh**. |
-| `topN` | | `field:N[:bottom][:value=ValueField]` | Persistent Top-N filter — keep top (or bottom) N items by a value field. Emits `<filters>/<pivotFilter>` so the crop survives Refresh. |
+| `labelFilter` | | `field:type:value` | Row-level pre-cache label filter on a **single** field (not comma-chainable — repeat the whole `add` invocation with a narrower source for a second filter). `type` is one of `equals`, `notEquals`, `beginsWith`, `endsWith`, `contains`, `notContains`, `greaterThan`, `greaterThanEqual`, `lessThan`, `lessThanEqual`, `between`, `notBetween`. Example: `Region:beginsWith:N`. **Add-time only — Set ignores this key.** |
+| `topN` | | integer (e.g. `10`) | Keep only the top-N row keys ranked by the first value field's aggregate. Plain count — no field prefix, no bottom-N variant. Filter applied to source rows pre-cache. **Add-time only — Set ignores this key.** |
 | `calculatedField` | | `Name:=Formula` | User-defined formula field (e.g. `Margin:=Sales-Cost`). Use `calculatedField1`, `calculatedField2`, … for multiple. Alias: `calculatedFields`. Add-time only. |
 | `defaultSubtotal` | | `true` \| `false` | Default-subtotal flag for new pivot fields (per-field `<pivotField defaultSubtotal=...>`). |
 | `showDrill` | | `true` \| `false` | Show expand/collapse (+/-) buttons on every pivot field. Add-time only. |
 | `mergeLabels` | | `true` \| `false` | Merge+center repeated outer-axis item cells (`<pivotTableDefinition mergeItem='1'>`). Add-time only. |
-| `fillDownLabels` | | `true` \| `false` | x14 fillDownLabels — Excel 2010+ alternative to `repeatLabels`; renders outer labels on every row at the cell level (read by newer Excel; fallback to `repeatLabels`). |
+
+> `fillDownLabels` is **not a separate feature** — it's a case-insensitive alias for `repeatLabels` (schema aliases: `repeatlabels`, `repeatItemLabels`, `repeatAllLabels`, `fillDownLabels`). Use `repeatLabels=true`; `fillDownLabels=true` behaves identically.
 
 > Pivot caches are shared across pivots that target the same `source`. `add` reuses an existing cache when the source matches; `set source=` clones the cache copy-on-write so changes don't leak to siblings. PivotCache source key v2 also resolves table refs and named ranges.
 
