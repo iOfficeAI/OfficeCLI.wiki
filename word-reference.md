@@ -21,6 +21,7 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Comment](word-comment) | (attached) | [add](word-comment-add) |
 | [TOC](word-toc) | `/toc[N]` | [add](word-toc-add), remove |
 | [Equation](word-equation) | (inline/block) | [add](word-equation-add) |
+| [Diagram (mermaid)](diagram) | `/body` (add only — synthesized into a native group of shapes or a picture; no persistent `diagram` node) | [add](diagram) |
 | [Style](word-style) | `/styles/{StyleId}` | [add](word-style-add), [set](word-style-set) |
 | [Numbering](word-numbering) | `/numbering/abstractNum[@id=N]`, `/numbering/num[@id=N]`, `/.../level[L]` | [add](word-numbering) (`abstractNum`/`num`/`lvl`/`tab`), set, get, query, remove |
 | [Chart](word-chart) | `/chart[N]` | [add](word-chart-add), [set](word-chart-set), remove |

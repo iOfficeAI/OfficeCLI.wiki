@@ -19,6 +19,7 @@ Complete reference for OfficeCLI operations on PowerPoint documents.
 | [Group](ppt-group) | `/slide[N]/group` | [add](ppt-group-add), set, get |
 | [Video / Audio](ppt-video) | `/slide[N]/video[M]` | [add](ppt-video-add), [set](ppt-video-set), [get](ppt-video-get) |
 | [Equation](ppt-equation) | `/slide[N]/equation` | [add](ppt-equation-add), set |
+| [Diagram (mermaid)](diagram) | `/slide[N]` (add only — synthesized into shapes or a picture; no persistent `diagram` node) | [add](diagram) |
 | Slide Master | `/slidemaster[N]` | get, set (name, shapes) |
 | Slide Layout | `/slidelayout[N]` | get, set (name, shapes) |
 | [Paragraph](ppt-paragraph) | `/slide[N]/shape[M]/paragraph[P]` | [add](ppt-paragraph-add), set, get |
