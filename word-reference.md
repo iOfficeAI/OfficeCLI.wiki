@@ -14,6 +14,8 @@ Complete reference for OfficeCLI operations on Word documents.
 | [Watermark](word-watermark) | `/watermark` | [add](word-watermark-add), [set](word-watermark-set) |
 | [Section](word-section) | `/section[N]` | [add](word-section-add), [set](word-section-set) |
 | [Picture](word-picture) | (inline/floating) | [add](word-picture-add), set, get |
+| [Shape](word-shape) | `/body/p[N]/shape[M]` | add, set, get, remove |
+| [Textbox](word-textbox) | `/body/p[N]/textbox[M]` | add, set, get, remove |
 | [OLE Object](word-ole) | `/body/ole[N]`, `/header[N]/ole[M]`, `/footer[N]/ole[M]` | [add](command-add-word#ole--embedded-object), [set](word-ole#set), [get](word-ole#get-attributes), [query](word-ole#query), remove |
 | [Bookmark](word-bookmark) | `/bookmark[Name]` | [add](word-bookmark-add), [set](word-bookmark-set) |
 | [Footnote/Endnote](word-footnote) | `/footnote[N]`, `/endnote[N]` | [add](word-footnote-add), remove |
