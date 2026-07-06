@@ -220,5 +220,15 @@ officecli add data.xlsx /Sheet1 --type chart \
   --prop categories="Cracks,Scratches,Chips,Dents,Stains,Other"
 ```
 
+## Add a series to an existing chart
+
+Point `add --type series` (alias `chart-series`) at an existing chart to append a new series. `color=` picks a fill; per-series unsupported props are surfaced instead of silently dropped:
+
+```bash
+officecli add data.xlsx /Sheet1/chart[1] --type series --prop name="2027" --prop values="=Sheet1!B2:B13" --prop color=ED7D31
+```
+
+`title=none` (or empty string) suppresses the title on `add`.
+
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.129*

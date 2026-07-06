@@ -53,6 +53,19 @@ officecli set slides.pptx /slide[1]/shape[1] --prop text="Updated!"
 officecli add slides.pptx /slide[1] --type shape --prop text="New shape"
 ```
 
+## HTTP API
+
+The watch server also exposes an HTTP API for programmatic edits from the browser preview or scripts:
+
+| Endpoint | Purpose | Payload |
+|----------|---------|---------|
+| `POST /api/send` | Run any single verb — `set`, `add` (including `add --from`), `remove`, `move`, `swap`, `get` | `{ "command": "set", "path": "/slide[1]/shape[1]", "props": {...} }` (canonical `path` key; the transitional `parent` alias for add is accepted) |
+| `POST /api/batch` | Run a batch (same schema as CLI `batch`) atomically | `[ { command, path, props, ... }, ... ]` |
+
+> **Rename note (v1.0.129+):** the earlier `/api/edit` endpoint was renamed to `/api/send`. It now covers the full read/mutate/query verb set instead of just edits.
+
+All API paths reuse the CLI vocabulary and produce byte-identical stdout so the browser and CLI agree on what happened. Mutations flow through the resident, so `watch` and any subsequent `set` / `add` in a terminal target the same in-memory DOM and stay coherent.
+
 ## unwatch
 
 ```
@@ -150,4 +163,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.129*
