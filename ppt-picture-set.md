@@ -22,8 +22,8 @@ Modify picture properties including position, size, alt text, cropping, and imag
 | `name` | text | Picture name |
 | `brightness` | -100..100 | Brightness adjustment (`a:lum mod`) |
 | `contrast` | -100..100 | Contrast adjustment |
-| `glow` | hex color or `<color>:<radius>` | Picture glow effect |
-| `shadow` | hex color or `<color>:<blur>:<angle>:<dist>:<opacity>` | Picture drop shadow |
+| `glow` | hex/scheme color, or `color-radius-opacity` (**hyphen**-delimited, not colon) | Picture glow effect. `radius` in points, `opacity` 0-100. E.g. `FF0000-12-75`. |
+| `shadow` | hex/scheme color, or `color-blur-angle-dist-opacity` (**hyphen**-delimited, not colon) | Picture drop shadow. `blur`/`dist` in points, `angle` in degrees, `opacity` 0-100. E.g. `000000-10-45-6-50`. Readback is always `#RRGGBB-blur-angle-dist-opacity`. |
 | `link` | URL or `slide[N]` | Hyperlink — accepts URL or in-presentation slide jump |
 | `tooltip` | text | Hyperlink tooltip (requires `link`) |
 | `compressionState` | `email`, `print`, `hqprint`, `screen`, `none` | Blip compression target (`a:blip cstate`). Mirrors PowerPoint's Compress Pictures target use. |
