@@ -47,32 +47,23 @@ officecli mcp uninstall claude
 
 ## Exposed Tools
 
-The MCP server exposes a **single unified `officecli` tool** with a `command` parameter for routing:
+The MCP server exposes a **single tool named `officecli`** with exactly one parameter, `command` — a raw CLI command line (string, or a pre-split argv array for values containing spaces/quotes), passed through verbatim to the same CLI engine as the terminal binary. There is **no structured per-verb parameter schema** (no `file`/`path`/`props`/`parent` fields) — the tool description explicitly says "Pass an officecli command line in `command`... it runs through the same CLI you'd use in a terminal."
 
-| `command` value | Description | Key Parameters |
-|-----------------|-------------|----------------|
-| `create` | Create blank document | `file`, `type` |
-| `view` | View content | `file`, `mode` (text/annotated/outline/stats/issues/html/screenshot), `start`, `end`, `maxLines`, `cols`. `mode=screenshot` returns a base64 PNG inline. |
-| `get` | Get element by path | `file`, `path`, `depth`, `save` (destination path — extracts a node's binary payload, mirrors CLI `get save=<dest>`) |
-| `query` | Query with selectors | `file`, `selector` |
-| `set` | Modify properties | `file`, `path`, `props` |
-| `add` | Add elements | `file`, `parent`, `type`, `props`, `index`, `from` |
-| `remove` | Remove elements | `file`, `path` |
-| `move` | Move elements | `file`, `path`, `to`, `index` |
-| `validate` | Validate document | `file` |
-| `batch` | Batch operations | `file`, `commands` (JSON array) |
-| `raw` | Raw XML operations | `file`, `part`, `xpath`, `action`, `xml` |
-| `merge` | Template merge | `file`, `output`, `data` (JSON object) |
-| `help` | Get format reference | `format` (`xlsx`, `pptx`, `docx`) |
-| `load_skill` | Return embedded SKILL.md content for a specialized skill | `name` (e.g. `pptx`, `morph-ppt`, `financial-model`) |
+```json
+{ "command": "add deck.pptx /slide[1] --type shape --prop text=Hi" }
+{ "command": "set report.docx /body/p[1] --prop bold=true" }
+{ "command": "view deck.pptx screenshot --page 2" }
+{ "command": "help pptx shape" }
+{ "command": "load_skill pptx" }
+```
 
-All commands share the same tool — `command` is the only required parameter. All other parameters are optional and depend on the command.
+All CLI verbs are reachable this way: `create`, `view` (modes `text`/`annotated`/`outline`/`stats`/`issues`/`html`/`svg`/`screenshot`/`forms`), `get`, `query`, `set`, `add`, `remove`, `move`, `swap`, `validate`, `batch`, `raw`, `raw-set`, `help`, `load_skill`, and the rest of the CLI's command list — `load_skill` is a verb passed inside `command`, **not** a separate top-level MCP tool. Add `--json` to `get`/`query`/`validate`/`view issues` for structured output, same as the CLI.
 
-> **v1.0.120+:** the MCP tool is a thin shell over the `officecli` command line — the router in-process shells out to the CLI, so MCP and CLI behavior stay in lockstep by construction. The tool description carries an always-on **directive skill trigger** so agents load the right specialized skill before their first mutation, and a **delivery gate** that instructs vision-capable models to self-verify via a screenshot before reporting completion.
+> **v1.0.120+:** the MCP tool is a thin shell over the `officecli` command line — the router in-process shells out to the CLI, so MCP and CLI behavior stay in lockstep by construction. The tool description carries an always-on **delivery gate**: before reporting a document finished, `validate` (schema), `view issues` + a `view text` placeholder scan (content), and a `view screenshot` visual audit (layout) — "validate passing is NOT delivery."
 
-### load_skill tool
+### load_skill
 
-The MCP server also exposes a top-level `load_skill` tool that mirrors the CLI `officecli load_skill <name>`. It returns the embedded SKILL.md content for the named specialized skill (e.g. `pptx`, `docx`, `xlsx`, `morph-ppt`, `pitch-deck`, `academic-paper`, `data-dashboard`, `financial-model`) with the `## Setup` section stripped, so agents can dynamically load just the scene-layer guide for the artifact they're producing without reinstalling anything.
+Invoked as `{"command": "load_skill <name>"}`, mirroring the CLI `officecli load_skill <name>`. Returns the embedded SKILL.md content for the named specialized skill (e.g. `pptx`, `docx`, `xlsx`, `morph-ppt`, `pitch-deck`, `academic-paper`, `data-dashboard`, `financial-model`) so agents can dynamically load just the scene-layer guide for the artifact they're producing without reinstalling anything.
 
 ### help command
 
