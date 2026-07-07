@@ -36,13 +36,15 @@ officecli add report.docx /body/tbl[1] --type row --prop revision.author=Alice
 # Capture an rPrChange / pPrChange diff on a set
 officecli set report.docx /body/p[1]/r[1] --prop bold=true --prop revision.type=format --prop revision.author=Bob
 
-# Paired move-range markers
-officecli move report.docx /body/p[3] --to /body --index 8 --prop revision.author=Alice
-# (move + revision auto-pairs moveFrom/moveTo internally)
+# Paired move-range markers (run-level path — paragraph-level move-tracking is not supported)
+officecli move report.docx "/body/p[3]/r[1]" --to "/body/p[1]" --index 1 --prop revision.author=Alice
+# (move + revision auto-pairs moveFrom/moveTo internally, matching w:id on both wrappers)
 
 # Delete with a tracked deletion wrapper
 officecli remove report.docx /body/p[5] --prop revision.author=Alice
 ```
+
+**Move tracking is run-level only.** `move` + `revision.author` on a paragraph-level path (`/body/p[N]`) is rejected with "move + trackChange is supported for run-level paths only" — target the run inside the paragraph instead (`/body/p[N]/r[M]`).
 
 `set` + `revision.type` also extends to `sectPrChange` / `tblPrChange` / `trPrChange` / `tcPrChange`, and table-level set + revision captures `tblGridChange` when the parent grid mutates. Per-row `tblPrExChange` cascades so Mac Word renders table-level revisions.
 
@@ -88,10 +90,12 @@ officecli set report.docx /revision[3] --prop revision.action=accept
 # Enumerate all revisions
 officecli query report.docx revision
 
-# Filter
-officecli query report.docx 'revision[@author=Alice]'
-officecli query report.docx 'revision[@type=format]'
+# Filter — query requires the dotted key form (unlike `set`'s bare @author/@type — see above)
+officecli query report.docx 'revision[@revision.author=Alice]'
+officecli query report.docx 'revision[@revision.type=format]'
 ```
+
+> **Note:** `query`'s selector attribute names are the dotted `revision.author`/`revision.type` (bare `@author`/`@type` return "unknown key" warnings and 0 matches on `query`). This is the opposite of `set`'s per-target selector (`/revision[@author=...]`, `/revision[@type=...]`), which uses the bare form and rejects the dotted form as a malformed path segment.
 
 Query covers the full revision type set: `ins`, `del`, `format`, `moveFrom`, `moveTo`, `paraMarkIns`, `rPrChange`, `pPrChange`, `sectPrChange`, `tblPrChange`, `trPrChange`, `tcPrChange`, `tblGridChange`. The `nativePath` sub-key carries the underlying OOXML path for tooling.
 
