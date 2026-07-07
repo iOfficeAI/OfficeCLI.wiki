@@ -29,7 +29,7 @@ Create a pivot table from a data range.
 | `topN` | | integer (e.g. `10`) | Keep only the top-N row keys ranked by the first value field's aggregate. Plain count — no field prefix, no bottom-N variant. Filter applied to source rows pre-cache. **Add-time only — Set ignores this key.** |
 | `calculatedField` | | `Name:=Formula` | User-defined formula field (e.g. `Margin:=Sales-Cost`). Use `calculatedField1`, `calculatedField2`, … for multiple. Alias: `calculatedFields`. Add-time only. |
 | `defaultSubtotal` | | `true` \| `false` | Default-subtotal flag for new pivot fields (per-field `<pivotField defaultSubtotal=...>`). |
-| `showDrill` | | `true` \| `false` | Show expand/collapse (+/-) buttons on every pivot field. Add-time only. |
+| `showDrill` | | `true` \| `false` | Despite the name, this toggles each row/col field's header **dropdown filter button** (`<pivotField showDropDowns=...>`), not the +/- expand/collapse triangles (those aren't a configurable field-level toggle in OOXML — they always render when a field has subtotal groups). `showDrill=false` writes `showDropDowns="0"`; `true`/omitted leaves it at the XML default (shown). Add-time only. |
 | `mergeLabels` | | `true` \| `false` | Merge+center repeated outer-axis item cells (`<pivotTableDefinition mergeItem='1'>`). Add-time only. |
 
 > `fillDownLabels` is **not a separate feature** — it's a case-insensitive alias for `repeatLabels` (schema aliases: `repeatlabels`, `repeatItemLabels`, `repeatAllLabels`, `fillDownLabels`). Use `repeatLabels=true`; `fillDownLabels=true` behaves identically.
