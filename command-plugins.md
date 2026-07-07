@@ -16,7 +16,7 @@ officecli plugins lint <name> [--fixture <path>] [--json]
 |------------|-------------|
 | `list` | List plugins discoverable in the standard search paths |
 | `info <name>` | Show the full manifest for a single plugin |
-| `lint <name>` | Sanity-check a plugin (manifest schema, capability probe, optional round-trip against a fixture). |
+| `lint <name>` | **`dump-reader` plugins only.** Runs `<plugin> dump <fixture>`, parses the emitted BatchItem stream, and verifies every `--prop` key on `add` commands is declared in the plugin's target-format `schemas/help/<target>/*.json`. Exits 1 on any unknown prop. Requires `--fixture <path>` (or `$OFFICECLI_LINT_FIXTURE`). Does not apply to `exporter` or `format-handler` plugins. |
 
 ## Plugin kinds
 
@@ -55,14 +55,13 @@ officecli plugins list --json
 # Inspect one
 officecli plugins info officecli-doc
 
-# Sanity-check (optionally with a sample file)
+# Lint a dump-reader plugin's prop coverage against schema (fixture required)
 officecli plugins lint officecli-doc --fixture tests/sample.doc
 ```
 
 ## See Also
 
-- [export](command-export) — `view <file> pdf` is the supported surface
-- [view](command-view) — `pdf`, `forms`, `svg` modes can route through plugins
+- [view](command-view) — `view <file> pdf`, `forms`, `svg` modes can route through plugins
 
 ---
 *Based on OfficeCLI v1.0.97*
