@@ -78,7 +78,7 @@ officecli add data.xlsx /Sheet1 --type col --prop name=C
 officecli add data.xlsx /Sheet1 --type col --index 2 --prop width=20
 ```
 
-> **Note:** Excel's native path notation (`Sheet1!A1`, `Sheet1!A:A`, `Sheet1!1:1`) is also accepted as an alias for the DOM-style paths (`/Sheet1/A1`, `/Sheet1/col[A]`, `/Sheet1/row[1]`). The bare whole-column / whole-row forms `B:B` and `1:1` are also accepted (v1.0.129+); mistyping — e.g. `B:C` — returns an actionable `col[B]` / `row[1]` hint instead of a silent error.
+> **Note:** Excel's native path notation (`Sheet1!A1`, `Sheet1!A:A`, `Sheet1!1:1`) is also accepted as an alias for the DOM-style paths (`/Sheet1/A1`, `/Sheet1/col[A]`, `/Sheet1/row[1]`). The whole-column / whole-row forms also work directly under a sheet prefix — `/Sheet1/B:B` and `/Sheet1/1:1` (v1.0.129+) resolve the same as `/Sheet1/col[B]` / `/Sheet1/row[1]`. A **multi-column/row span** like `/Sheet1/B:C` is accepted by `set` (applies to the whole span) but rejected by `get`/single-target reads with a message pointing at the single-column form (`col[B] … col[C]`) instead of a bare parse failure.
 
 ---
 *Based on OfficeCLI v1.0.97*
