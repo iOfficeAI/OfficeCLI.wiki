@@ -37,8 +37,8 @@ officecli add report.docx /numbering --type abstractNum [--prop ...]
 | `format` | `decimal`, `lowerLetter`, `upperLetter`, `lowerRoman`, `upperRoman`, `bullet`, `none` |
 | `text` | Level format string (e.g. `%1.`, `%1.%2.`, `•`) |
 | `start` | Starting number |
-| `indent` | Left indent (twips or unit-qualified: `0.5in`, `1cm`) |
-| `hanging` | Hanging indent |
+| `indent` | Left indent in **raw twips only** (int) — unit-qualified values like `0.5in`/`1cm` are rejected ("Expected an integer"). Default `(ilvl+1)*720`. |
+| `hanging` | Hanging indent in **raw twips only** (int). Default `360`. |
 | `justification` | `left`, `center`, `right` |
 | `suff` | Suffix character: `tab`, `space`, `nothing` |
 | `font` | Font family for the marker |
@@ -54,11 +54,11 @@ Levels left unset cycle through `decimal` / `lowerLetter` / `lowerRoman` (or bul
 ### Examples
 
 ```bash
-# Multilevel template with custom level 0 + level 1
+# Multilevel template with custom level 0 + level 1 (indent in twips: 720 = 0.5in, 1440 = 1in)
 officecli add report.docx /numbering --type abstractNum --prop name="MyOutline" \
   --prop type=multilevel \
-  --prop level0.format=decimal --prop "level0.text=%1." --prop level0.indent=0.5in \
-  --prop level1.format=lowerLetter --prop "level1.text=%2)" --prop level1.indent=1in
+  --prop level0.format=decimal --prop "level0.text=%1." --prop level0.indent=720 \
+  --prop level1.format=lowerLetter --prop "level1.text=%2)" --prop level1.indent=1440
 
 # Bullet template
 officecli add report.docx /numbering --type abstractNum \
