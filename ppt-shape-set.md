@@ -215,4 +215,4 @@ Updated /slide[1]/shape[1]: x=5cm, y=5cm
 - **Slide transitions**: 12 new PowerPoint 2013+ p15 preset transitions in addition to morph/p14
 
 ---
-*Based on OfficeCLI v1.0.112*
+*Based on OfficeCLI v1.0.131*

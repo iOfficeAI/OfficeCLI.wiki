@@ -62,4 +62,4 @@ Get/Set/Query at the column level are not implemented — read width via `/body/
 Cells accept `hMerge` for horizontal merge (parity with vertical `vMerge`). Cell-level `hMerge=continue` marks continuation cells; `hMerge=restart` (or omission) is the leading cell.
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.131*

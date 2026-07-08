@@ -76,4 +76,4 @@ A connector added with `from`/`to` but no explicit `x`/`y`/`width`/`height` anch
 In the browser preview, the connector's stroke is hittable (click / drag to select or drag) while the bounding rectangle stays click-through, so shapes underneath a connector remain selectable normally.
 
 ---
-*Based on OfficeCLI v1.0.129*
+*Based on OfficeCLI v1.0.131*
