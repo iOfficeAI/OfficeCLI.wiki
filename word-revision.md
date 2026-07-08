@@ -132,7 +132,7 @@ These read-only keys surface on `get` / `query revision` nodes for the property-
 |------|---------|
 | `revision` | Data — a tracked edit (this page) |
 | `revisionNumber` | Per-save counter on `docProps/core.xml`, surfaced in Word's *File → Info → Properties → Revision number* |
-| `trackChanges` | Reserved for a future *settings* toggle (Word's "Track Changes" on/off button) |
+| `trackChanges` | (v1.0.132+) Alias for `trackRevisions` — the document-level Track Changes **mode** toggle (Word: Review → Track Changes), distinct from the per-run/paragraph `revision.type` keys that author tracked-change data on this page. `set report.docx /settings --prop trackRevisions=true` (or `--prop trackChanges=true`) turns the document into tracked mode; `get report.docx /` surfaces `trackRevisions=true` directly in `format` (canonical key only — `trackChanges` never appears on readback). Set-only on `/settings` or `/`; no `add`. |
 
 ## See Also
 
@@ -141,4 +141,4 @@ These read-only keys surface on `get` / `query revision` nodes for the property-
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.105*
+*Based on OfficeCLI v1.0.132*
