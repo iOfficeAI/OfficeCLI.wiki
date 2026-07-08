@@ -4,6 +4,8 @@ Tables in Word documents with rows and cells, supporting styles, borders, mergin
 
 **Path:** `/body/tbl[N]`, `/body/tbl[N]/tr[M]`, `/body/tbl[N]/tr[M]/tc[K]`
 
+> **Note:** `cantSplit`, `nowrap`, and `hideMark` are row/cell-scoped (matching where OOXML stores them) — passing them to `add --type table` is rejected as UNSUPPORTED. Set them on the row (`cantSplit`) or cell (`nowrap`, `hideMark`) instead — see [Table Add](word-table-add) / [Table Set](word-table-set).
+
 ## Operations
 
 - [get](word-table-get) - Returned attributes and output format

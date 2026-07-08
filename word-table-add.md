@@ -62,6 +62,7 @@ officecli add report.docx /body --type table --prop data=https://example.com/dat
 | `height` | - | Row height (twips or with unit: `1.5cm`, `0.5in`, `36pt`) |
 | `height.exact` | - | Exact row height (twips or with unit) |
 | `header` | - | Repeat row as header |
+| `cantSplit` | - | `w:cantSplit` — keep the row on one page (no break across pages). Row-scoped: apply per row, not on the table. |
 | `c1`, `c2`, `c3`, ... | (empty) | Cell text by position |
 
 ### Examples
