@@ -56,7 +56,20 @@ officecli get slides.pptx /slide[1]/shape[2]
 
 ## Glued endpoints follow shape moves (v1.0.129+)
 
-A connector created with `from=`/`to=` (or `startShape=`/`endShape=`) that references shape IDs or `@name=` selectors is **glued** — moving or resizing either endpoint shape automatically updates the connector's coordinates so it stays attached. Watch preview reflects the reroute on the same SSE tick as the move.
+A connector created with `from=`/`to=` (or `startShape=`/`endShape=`) that references shape IDs or `@name=` selectors is **glued** — moving or resizing either endpoint shape automatically updates the connector's coordinates so it stays attached. Watch preview reflects the reroute on the same SSE tick as the move. Align and distribute (`set /slide[N] --prop align=... --prop targets=...`) reroute attached connectors so they follow moved shapes too.
+
+## Edge-to-edge anchoring (v1.0.131+)
+
+A connector added with `from`/`to` but no explicit `x`/`y`/`width`/`height` anchors **edge-to-edge**, not center-to-center — it picks the facing edge pair from the dominant center-to-center axis (`|dx|>=|dy|` → right/left, else bottom/top) so the drawn line spans the gap between the two shapes instead of running through both boxes. Confirmed live: connecting a box at `x=1cm,width=3cm` to a box at `x=10cm` produces a connector at `x=4cm, width=6cm` (right edge of A to left edge of B), not the old center-to-center span.
+
+| Property | Accepted Values | Description |
+|----------|----------------|-------------|
+| `fromSide` / `fromside` / `startSide` / `startside` | `top`, `bottom`, `left`, `right`, `center` | Force which edge of the `from` shape the line leaves. Omitted = auto-pick the facing edge. `center` reproduces the legacy center-to-center look. |
+| `toSide` / `toside` / `endSide` / `endside` | `top`, `bottom`, `left`, `right`, `center` | Force which edge of the `to` shape the line enters. Omitted = auto-pick. |
+| `fromIdx` / `fromidx` / `startIdx` / `startidx` | int (0-based) | Low-level connection-site index on the `from` shape (`a:stCxn idx`). Prefer `fromSide` unless you know the preset's `cxnLst` ordering. |
+| `toIdx` / `toidx` / `endIdx` / `endidx` | int (0-based) | Low-level connection-site index on the `to` shape (`a:endCxn idx`). Prefer `toSide`. |
+
+> **Note:** the chosen side only drives the drawn geometry (offset/extent) — the low-level `stCxn`/`endCxn` idx isn't derived from a side yet, so after a manual drag in PowerPoint the connector re-anchors to the auto-picked edge, not the side you forced.
 
 ## Watch preview hit-testing
 

@@ -16,7 +16,11 @@ Group multiple shapes together on a slide.
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
 | `rotation` / `rotate` | degrees | Rotation |
-| `fill` | hex RGB or `none` | Group fill |
+| `link` | URL or `slide[N]` | Hyperlink — accepts URL or in-presentation slide jump |
+| `tooltip` | text | Hyperlink tooltip (requires `link`) |
+| `ungroup` | `true` | (v1.0.131+) Dissolve the group: promote every member back onto the slide, flattening each transform from the group's child coordinate space to slide-absolute, then remove the empty group. Set-only, terminal (other props on the same command are ignored). A group rotation is reported as unsupported (positions flatten without rotation compensation). |
+
+> **`fill` is rejected.** `p:grpSpPr` does not support fill in OOXML — PowerPoint ignores any fill set on a group. Apply fill to the child shapes instead.
 
 ## Get Attributes
 
@@ -34,8 +38,11 @@ Group multiple shapes together on a slide.
 # Set group position and size
 officecli set slides.pptx /slide[1]/group[1] --prop x=2cm --prop y=3cm --prop width=15cm --prop height=10cm
 
-# Set group fill
-officecli set slides.pptx /slide[1]/group[1] --prop fill=4472C4
+# Add a hyperlink + tooltip
+officecli set slides.pptx /slide[1]/group[1] --prop link=https://example.com --prop tooltip="Open docs"
+
+# Dissolve a group back onto the slide (v1.0.131+)
+officecli set slides.pptx /slide[1]/group[1] --prop ungroup=true
 
 # Get group properties
 officecli get slides.pptx /slide[1]/group[1]
