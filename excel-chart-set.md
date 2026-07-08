@@ -22,7 +22,7 @@ Modify an existing chart's properties.
 | `categories` | comma-separated | Update category labels |
 | `data` | Series1:1,2,3;Series2:4,5,6 | Update all series data |
 | `series1`..`seriesN` | Name:val1,val2 | Update individual series |
-| `labelPos`/`labelposition` | position keyword | Label position: `center`/`ctr`, `insideEnd`/`inside`, `insideBase`/`base`, `outsideEnd`/`outside`, `bestFit`/`best`/`auto`, `top`/`t`, `bottom`/`b`, `left`/`l`, `right`/`r` |
+| `labelPos`/`labelposition` | position keyword | Label position: `center`/`ctr`, `insideEnd`/`inside`, `insideBase`/`base`, `outsideEnd`/`outside`, `bestFit`/`best`/`auto`, `top`/`t`, `bottom`/`b`, `left`/`l`, `right`/`r`. (v1.0.131+) `dataLabels.position` / `dataLabels.pos` / `dataLabels.labelpos` are accepted aliases, routed through the same setter. |
 | `labelFont` | `"size:color:bold"` | Label font e.g. `"10:FF0000:true"` |
 | `gridlines`/`majorGridlines` | `true`, `none`/`false`, or `"color:widthPt:dash"` | Major gridlines configuration |
 | `minorGridlines` | same as `gridlines` | Minor gridlines configuration |
