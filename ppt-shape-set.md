@@ -70,6 +70,20 @@ All properties from [Shape-Add](ppt-shape-add), plus:
 
 > **Note:** Gradient readback returns semicolon format (e.g. `linear;C1;C2;angle`).
 
+## Character-offset formatting (`range=`, v1.0.131+)
+
+Format a character span within a shape/textbox without addressing an individual run — set it on the **shape or paragraph path**, not on `run[K]`:
+
+```bash
+officecli set slides.pptx /slide[1]/shape[1] --prop range=11:18 --prop bold=true --prop color=FF0000
+officecli set slides.pptx /slide[1]/shape[1]/paragraph[1] --prop range=0:5 --prop italic=true
+```
+
+- Value is one or more `start:end` spans, **0-based and half-open**, colon-separated; multiple disjoint spans are comma-separated (`range=6:11,20:25`) and normalized to ascending order.
+- The paragraph scope is carried by the **path**: a shape path spans all its paragraphs (offsets relative to the concatenated run text across paragraphs), a `/paragraph[P]` path is that paragraph only. A single span may straddle a paragraph boundary.
+- The offset-based sibling of `find=` — use `range` when you already know the exact character offsets (e.g. from a live editor selection); use `find` when you only know the text. **`find` and `range` are mutually exclusive** on one call.
+- **Formatting only** — `range` requires a format property; `text=` is rejected alongside it.
+
 ## Motion Path Format
 
 Format: `"M x y L x y E[-DURATION[-TRIGGER[-delay=N][-easing=N]]]"` or `none`

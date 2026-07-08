@@ -30,7 +30,7 @@ Modify slide properties including background, transition, advance timing, and sp
 - Shape-relative: `left`, `center`, `right`, `top`, `middle`, `bottom`
 - Slide-relative: `slide-left`, `slide-center`, `slide-right`, `slide-top`, `slide-middle`, `slide-bottom`
 
-Use `targets=shape[1],shape[2]` to target specific shapes; omit for all shapes.
+Use `targets=shape[1],shape[2]` to target specific shapes; omit for all shapes. Positional (`shape[N]`) and bare-number (`N`) tokens are both accepted, and (v1.0.131+) so is the `shape[@id=N]` path form that `get`/`query` emit — e.g. `targets=shape[@id=100000],shape[@id=100001]` — letting you pass a selection's paths directly without remapping to positional indices (positional order shifts as shapes are added/removed, so `@id=` is the stable reference). An unresolvable `@id=` contributes no shape rather than erroring. Align/distribute reroute any attached connectors so they follow the moved shapes.
 
 ## Background Format
 
