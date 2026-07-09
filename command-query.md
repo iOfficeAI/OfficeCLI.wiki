@@ -5,7 +5,7 @@ Query document elements using CSS-like selectors.
 ## Synopsis
 
 ```
-officecli query <file> <selector> [--find <text>] [--json]
+officecli query <file> <selector> [--find <text>] [--json | --compact [--fields k,v,...]]
 ```
 
 ## Description
@@ -24,7 +24,9 @@ Searches the document for elements matching a CSS-like selector expression. Retu
 | Name | Type | Required | Default | Description |
 |------|------|:--------:|---------|-------------|
 | `--find` | string | No | - | Case-insensitive text/value substring filter — hard rename of the legacy `--text` flag. |
-| `--json` | bool | No | `false` | Output as structured JSON |
+| `--json` | bool | No | `false` | Output as structured JSON. Mutually exclusive with `--compact`. |
+| `--compact` | bool | No | `false` | (v1.0.134+, pptx/docx only) One line per element instead of the full JSON tree — see [--compact output](#--compact-output) below. |
+| `--fields` | string | No | - | Comma-separated Format keys appended as extra `k=v` columns in `--compact` output (e.g. `--fields x,y,width`). Only meaningful with `--compact`. |
 
 ## Selector Syntax
 
@@ -42,6 +44,7 @@ Notes:
 - **Filter diagnostics (v1.0.124+):** when no matches are returned, `--json` output includes a structured `filterDiagnostic` object naming the unknown key (or the operator that didn't match) and a `did-you-mean` list — matches on both the full key and the last segment of a dotted key. Emitted operator-independently, so `[size>=99]` on the wrong element type explains why instead of returning silent-empty.
 - Can combine: `shape[fill=FF0000][size>=24pt]` (implicit AND)
 - **Boolean `and` / `or`:** `cell[value>5000 or value<100]`, `cell[(type=Number or type=Date) and value>0]`. Applies to `query`, `set`, and `remove` across all three formats via the shared filter engine.
+- **`not(...)` negation (v1.0.134+):** `not(expr)` negates the inner expression — `cell[not(value=hi)]` matches every cell whose value isn't `hi`. `not(key)` alone (no operator) is exists-negation — `cell[not(bold)]` matches cells where `bold` is absent/falsy, the "column is empty" case that previously had no spelling. Word-bounded: a column literally named `not` still works as a predicate (`[not=5]`) and can be exists-checked with quotes (`["not"]`).
 - **Top-level comma union (v1.0.133+):** a comma **outside** any `[...]`/`(...)`/quotes splits the selector into independently-evaluated parts whose results are unioned (deduped by path) — `row[Dept=Sales],row[Dept=Marketing]` matches rows satisfying either predicate, across `query`/`set`/`remove` on all three formats. A comma **inside** brackets is not a union split: `row[Dept=A,B]` stays one predicate string passed to the handler. Positional unions (`shape[1],shape[3]`) worked before this fix; predicate unions (`row[Dept=Sales],row[Dept=Marketing]`) previously collapsed to an impossible AND and silently matched nothing outside PowerPoint.
 - **Has-attribute exists:** `[link]` matches any element where the attribute is present and non-empty.
 - **Excel row-by-column-name:** `Sheet1!row[Salary>5000]` matches rows where the named column's value satisfies the predicate (also works on detected header-row tables). OR'd table-column predicates inside `row[…]` fail loud, never silent.
@@ -132,6 +135,30 @@ With `--json`, the output is an object containing the match count and an array o
 
 Each element in the `Results` array is a DocumentNode with the same fields as described in [get Output Format](command-get#output-format): `Path`, `Type`, `Text`, `Preview`, `Style`, `ChildCount`, `Format`, and `Children`.
 
+### `--compact` Output (v1.0.134+, pptx/docx only)
+
+For agent loops that only need path + text to locate an edit target, the full JSON tree is tens of fields of noise per node — on multi-page decks the output can run to tens of thousands of characters and get truncated by observation limits, silently hiding matches. `--compact` renders one TSV-ish line per element instead:
+
+```
+{path}<TAB>[{label}]<TAB>"{text, ≤60 chars, \t/\n/"/\\ escaped, … if truncated}"
+{path}<TAB>[table {R}x{C}]                    (tables fold to one line, no cell descent)
+{path}<TAB>[{label}]<TAB>(empty)               (no text)
+total: N of M elements[ / K slides]            (always the final line, even on 0 matches)
+```
+
+- **pptx** labels carry the semantic type (`title`/`placeholder`/`textbox`/`shape`); **docx** paragraphs label by style name.
+- `N` equals the element lines above (a folded table counts as 1) — `lineCount-1 == N` mechanically proves the reader saw every match.
+- `M` counts all top-level frames regardless of selector (docx excludes `sectPr` — layout metadata isn't addressable).
+- `--fields x,y,width` appends opt-in `k=v` columns after the text column (a missing key emits `k=`).
+- **This is a stability contract** — column order, the TAB separator, `…` truncation, `(empty)`, `[label]` brackets, and the total-line shape may only gain new trailing columns, never change or reorder existing ones.
+- **xlsx rejects `--compact`** — `view text` is already the per-row compact form; the error points at `view text --range` instead.
+- `--json` and `--compact` are mutually exclusive.
+
+```bash
+officecli query deck.pptx shape --compact
+officecli query deck.pptx shape --compact --fields x,y,width
+```
+
 ## Format-Specific References
 
 - [Word query](command-query-word) - Word selectors and attributes
@@ -145,4 +172,4 @@ Each element in the `Results` array is a DocumentNode with the same fields as de
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCLI v1.0.133*
+*Based on OfficeCLI v1.0.134*

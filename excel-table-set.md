@@ -12,7 +12,7 @@ Modify table properties.
 | `displayName` | string | Display name |
 | `style` | style name | Table style |
 | `headerRow` | bool | Toggle header row |
-| `totalRow` | bool | Toggle totals row |
+| `totalRow` / `totalsRow` | bool | Toggle totals row. `totalsRow` is an accepted input alias (v1.0.134+). |
 | `ref` | range | Update the table range reference |
 
 ## Examples
@@ -24,4 +24,4 @@ officecli set data.xlsx /Sheet1/table[1] --prop name="RevenueData"
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.134*

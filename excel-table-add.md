@@ -13,7 +13,7 @@ Add a table (ListObject) for structured data ranges.
 | `displayName` | same as `name` | Display name |
 | `style` | `TableStyleMedium2` | Table style name. Validated against built-in whitelist + workbook custom styles; unknown names throw. |
 | `headerRow` / `showHeader` | `true` | First row is header. `showHeader=false` sets `HeaderRowCount=0`. |
-| `totalRow` / `showTotals` | `false` | Show totals row (appended below data, does not overwrite last row) |
+| `totalRow` / `totalsRow` / `showTotals` | `false` | Show totals row (appended below data, does not overwrite last row). `totalsRow` is an accepted alias (v1.0.134+) — Excel's UI calls the feature "Total Row", so the plural spelling slips in naturally. |
 | `totalsRowFunction` | | Per-column totals function, comma-separated. Tokens: `none`, `sum`, `average`, `count`, `max`, `min`, `stdDev`, `var`, `countNums`, `custom`. Each token also emits the matching `SUBTOTAL()` formula. |
 | `columns` | | Column names (comma-separated, e.g., `Name,Revenue,Quantity`) |
 | `autoExpand` | `false` | Auto-expand range downward through contiguous non-empty rows at Add time. |
@@ -47,4 +47,4 @@ Pick unambiguous names like `Table1`, `tbl_1`, `MyTable` to avoid relying on
 auto-sanitization.
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.134*

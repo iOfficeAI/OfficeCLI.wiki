@@ -37,12 +37,13 @@ Displays document content in one of five modes. Read-only.
 | `--grid` | int / bare flag | No | - | Render multiple pages/slides as a thumbnail contact sheet of N columns (screenshot mode, docx + pptx). Bare `--grid` (no value) auto-picks a column count from page/slide count. On Windows, pptx renders through native PowerPoint and docx through real Word when `--render native|auto`. |
 | `--render` | string | No | `auto` | Rendering path for screenshot/stats: `auto`, `native`, `html`. `native` uses the OS Word backend (docx) or installed PowerPoint app (pptx) on Windows; `html` forces the cross-platform HTML pipeline; `auto` prefers native when available. |
 | `--page-count` | bool | No | `false` | Stats mode: report total page count (Word native when available, headless-browser HTML fallback otherwise) |
+| `--range` | string | No | - | Restrict output to a region. **Screenshot mode:** an xlsx cell range (`Sheet1!A1:C3` or `/Sheet1/A1:C3`) or any element data-path (`/slide[1]/shape[@id=N]`, `/body/table[1]`) — the PNG is cropped to the target's bounding box. **Text mode (xlsx only, v1.0.134+):** a cell range or single cell — emits only the rows/cells inside the rectangle in the same `<A1>=<value>` line format, saving context on large sheets; corner order is normalized, sheet match is case-insensitive, `--json` subsets identically. docx/pptx text mode rejects `--range` (use `--start`/`--end` instead). Not the character-offset `range=` **prop** of `set` (that formats a text span like `3:7` — see [Word run set](word-run-set)). |
 
 ## View Modes
 
 | Mode | Short | Description |
 |------|-------|-------------|
-| `text` | `t` | Plain text content with element paths |
+| `text` | `t` | Plain text content with element paths. xlsx supports `--range Sheet1!A1:C10` (v1.0.134+) to emit only that rectangle instead of the whole sheet. |
 | `annotated` | `a` | Text with formatting details (font, size, bold, style) |
 | `outline` | `o` | Hierarchical document structure |
 | `stats` | `s` | Statistics (style distribution, font usage, etc.) |
@@ -208,7 +209,14 @@ officecli view deck.pptx screenshot --grid 4 -o contact.png
 
 # Page count
 officecli view report.docx stats --page-count
+
+# Screenshot cropped to a cell range or element
+officecli view data.xlsx screenshot --range "Sheet1!A1:C10" -o region.png
+officecli view deck.pptx screenshot --range "/slide[1]/shape[@id=100000]" -o shape.png
+
+# Text mode restricted to a cell range (v1.0.134+, xlsx only)
+officecli view data.xlsx text --range "Sheet1!A1:C10"
 ```
 
 ---
-*Based on OfficeCLI v1.0.119*
+*Based on OfficeCLI v1.0.134*

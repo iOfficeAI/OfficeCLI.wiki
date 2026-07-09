@@ -135,6 +135,7 @@ OfficeCLI performs a daily background version check (at most once per 24 hours).
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `--json` | bool | `false` | Output as structured JSON instead of plain text. Available on: `create`, `open`, `close`, `view`, `get`, `query`, `validate`, `batch`. |
+| `--output-schema-crc` | flag | - | (v1.0.134+) Must be the sole argument: `officecli --output-schema-crc`. Prints a CRC32 fingerprint (e.g. `3c0c45c8`) of the embedded `schemas/help/**` tree — every schema file's canonical name + bytes, sorted. A fingerprint, not a version: no ordering semantics. Downstream automation pins this value and re-checks after a binary upgrade — unchanged means the documented property surface is byte-identical (safe to upgrade without re-verification); changed means re-check before resuming. Covers schema files only, not code-level serialization behavior (e.g. JSON field order). Superseded a short-lived `officecli crc` subcommand form. |
 
 ## Operating Modes
 
@@ -263,4 +264,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.134*
