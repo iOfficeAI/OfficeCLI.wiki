@@ -90,12 +90,12 @@ officecli set report.docx /revision[3] --prop revision.action=accept
 # Enumerate all revisions
 officecli query report.docx revision
 
-# Filter — query requires the dotted key form (unlike `set`'s bare @author/@type — see above)
-officecli query report.docx 'revision[@revision.author=Alice]'
-officecli query report.docx 'revision[@revision.type=format]'
+# Filter — bare short names (v1.0.133+); the dotted revision.author/revision.type form also still works
+officecli query report.docx 'revision[@author=Alice]'
+officecli query report.docx 'revision[@type=format]'
 ```
 
-> **Note:** `query`'s selector attribute names are the dotted `revision.author`/`revision.type` (bare `@author`/`@type` return "unknown key" warnings and 0 matches on `query`). This is the opposite of `set`'s per-target selector (`/revision[@author=...]`, `/revision[@type=...]`), which uses the bare form and rejects the dotted form as a malformed path segment.
+> **Note:** query selectors are **unprefixed** — `revision[@type=...]`, not `/revision[@type=...]` (the leading-slash form is valid on `set`'s per-target selector, which has no post-filter, but is rejected on `query`). Prior to v1.0.133, `query`'s bare `@author`/`@type` were silently dropped by a post-filter step (matched at the handler, then discarded before reaching results) — only the dotted `revision.author`/`revision.type` form worked. Both bare and dotted forms now work identically on `query`.
 
 Query covers the full revision type set: `ins`, `del`, `format`, `moveFrom`, `moveTo`, `paraMarkIns`, `rPrChange`, `pPrChange`, `sectPrChange`, `tblPrChange`, `trPrChange`, `tcPrChange`, `tblGridChange`. The `nativePath` sub-key carries the underlying OOXML path for tooling.
 
@@ -141,4 +141,4 @@ These read-only keys surface on `get` / `query revision` nodes for the property-
 - [Word reference](word-reference)
 
 ---
-*Based on OfficeCLI v1.0.132*
+*Based on OfficeCLI v1.0.133*
