@@ -34,6 +34,7 @@ Address a worksheet row to set its height, hide it, group it into an outline, or
 | `hidden` | Hide/show the row |
 | `outline` | Outline/group level `0`-`7`. Aliases: `outlineLevel`, `group`. Get readback uses canonical key `outlineLevel` |
 | `collapsed` | Collapse the row group (set-only) |
+| *(table column name or bare column letter)* | (v1.0.133+) Any other key is resolved as a table column: `set /Sheet1/row[2] --prop Salary=9000` writes the underlying data cell (e.g. `C2`) when row 2 falls inside a table's data span and `Salary` is one of its column headers. Header and totals rows never resolve this way. An unrecognized key is rejected with the table's real column names (`no such column; available: Name, Salary`) rather than being silently written as a phantom row attribute. |
 
 > All formatting props are currently Set-only (Add/Set asymmetry).
 
@@ -58,6 +59,9 @@ officecli set data.xlsx /Sheet1/row[5] --prop hidden=true
 # Group rows into an outline level, then collapse
 officecli set data.xlsx /Sheet1/row[3] --prop outline=1
 officecli set data.xlsx /Sheet1/row[3] --prop collapsed=true
+
+# Write a table cell by column name via row-set (v1.0.133+)
+officecli set data.xlsx /Sheet1/row[2] --prop Salary=9000
 
 # Insert a new row seeded with 5 empty cells
 officecli add data.xlsx /Sheet1 --type row --prop cols=5
@@ -85,4 +89,4 @@ officecli remove data.xlsx /Sheet1/row[5]
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.119*
+*Based on OfficeCLI v1.0.133*

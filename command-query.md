@@ -42,6 +42,7 @@ Notes:
 - **Filter diagnostics (v1.0.124+):** when no matches are returned, `--json` output includes a structured `filterDiagnostic` object naming the unknown key (or the operator that didn't match) and a `did-you-mean` list — matches on both the full key and the last segment of a dotted key. Emitted operator-independently, so `[size>=99]` on the wrong element type explains why instead of returning silent-empty.
 - Can combine: `shape[fill=FF0000][size>=24pt]` (implicit AND)
 - **Boolean `and` / `or`:** `cell[value>5000 or value<100]`, `cell[(type=Number or type=Date) and value>0]`. Applies to `query`, `set`, and `remove` across all three formats via the shared filter engine.
+- **Top-level comma union (v1.0.133+):** a comma **outside** any `[...]`/`(...)`/quotes splits the selector into independently-evaluated parts whose results are unioned (deduped by path) — `row[Dept=Sales],row[Dept=Marketing]` matches rows satisfying either predicate, across `query`/`set`/`remove` on all three formats. A comma **inside** brackets is not a union split: `row[Dept=A,B]` stays one predicate string passed to the handler. Positional unions (`shape[1],shape[3]`) worked before this fix; predicate unions (`row[Dept=Sales],row[Dept=Marketing]`) previously collapsed to an impossible AND and silently matched nothing outside PowerPoint.
 - **Has-attribute exists:** `[link]` matches any element where the attribute is present and non-empty.
 - **Excel row-by-column-name:** `Sheet1!row[Salary>5000]` matches rows where the named column's value satisfies the predicate (also works on detected header-row tables). OR'd table-column predicates inside `row[…]` fail loud, never silent.
 - Color-aware: `[fill=#FF0000]` matches `[fill=FF0000]`
@@ -144,4 +145,4 @@ Each element in the `Results` array is a DocumentNode with the same fields as de
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCLI v1.0.105*
+*Based on OfficeCLI v1.0.133*
