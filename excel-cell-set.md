@@ -31,7 +31,7 @@ Modify cell content, style, and row/column properties.
 | `subscript` / `font.subscript` | bool | Subscript text |
 | `vertalign` | `superscript`, `subscript` | Vertical text alignment |
 | `fill` / `bgcolor` | hex RGB, gradient | Background fill (see below) |
-| `numFmt` / `numberFormat` | format code | Number format (e.g., `0%`, `#,##0.00`) |
+| `numFmt` / `numberFormat` | format code, or friendly keyword | Number format (e.g., `0%`, `#,##0.00`). (v1.0.133+) Also accepts whole-string, case-insensitive English keywords resolved to real Excel codes: `general`, `number`/`comma` (`#,##0.00`), `currency` (`"$"#,##0.00`), `accounting`, `percent`/`percentage` (`0.00%`), `scientific` (`0.00E+00`), `text` (`@`), `date` (`yyyy-mm-dd`), `time` (`h:mm:ss`), `datetime`. Before this, typing an intuitive word like `currency` as a literal code both mis-rendered the value (unquoted `y` is a date token) and made Excel refuse the whole file. |
 | `alignment.horizontal` / `halign` | `left`, `center`, `right`, `justify` | Horizontal alignment |
 | `alignment.vertical` / `valign` | `top`, `center`, `bottom` | Vertical alignment |
 | `alignment.wrapText` / `wrap` | bool | Wrap text |
@@ -157,4 +157,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.133*

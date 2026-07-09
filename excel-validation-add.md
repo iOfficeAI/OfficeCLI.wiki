@@ -8,7 +8,7 @@ Add data validation rules to cells and ranges.
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `sqref` | *(required)* | Target cell/range (e.g., `A1`, `B2:B100`) |
+| `sqref` / `range` / `ref` | *(required)* | Target cell/range (e.g., `A1`, `B2:B100`). `range`/`ref` are accepted aliases (v1.0.133+), matching the interchangeable `sqref`/`range`/`ref` spelling already accepted by conditional formatting, colorscale/iconset, and pivottable. |
 | `type` | | `list`, `whole`, `decimal`, `date`, `time`, `textLength`, `custom` |
 | `formula1` | | First value/formula (list items, min value, start date, etc.) |
 | `formula2` | | Second value/formula (max value, end date, etc.) |
@@ -71,4 +71,4 @@ officecli add data.xlsx /Sheet1 --type validation \
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.133*

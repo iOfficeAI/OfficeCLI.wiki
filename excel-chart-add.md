@@ -9,7 +9,7 @@ Add an embedded chart for data visualization.
 | Property | Default | Description |
 |----------|---------|-------------|
 | `chartType` | *(required)* | Chart type (see types below) |
-| `title` | | Chart title |
+| `title` | | Chart title. A bare cell reference (`Sheet1!A1`) or the natural Excel spelling with a leading `=` (`=Sheet1!A1`, v1.0.133+ for the `=` form) links the title to that cell's value (`c:strRef`) instead of literal text — anything else is written as a literal title string. `title=none` (case-insensitive) or an empty string omits the title. |
 | `data` | | Inline data: `Series1:1,2,3;Series2:4,5,6` |
 | `dataRange` | | Cell range reference (e.g., `Sheet1!A1:D5`), auto-reads headers and values |
 | `series1`, `series2`, ... | | Named series: `Name:val1,val2,val3` |
@@ -231,4 +231,4 @@ officecli add data.xlsx /Sheet1/chart[1] --type series --prop name="2027" --prop
 `title=none` (or empty string) suppresses the title on `add`.
 
 ---
-*Based on OfficeCLI v1.0.129*
+*Based on OfficeCLI v1.0.133*

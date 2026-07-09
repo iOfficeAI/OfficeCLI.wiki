@@ -22,6 +22,7 @@ Add an embedded image to a worksheet.
 | `anchor` | - | Cell-range anchor: `A1:E10` (spans the range) or `A1` (single-cell top-left). Alternative to `x`/`y`/`width`/`height`. |
 | `anchorMode` | - | Explicit anchor mode: `oneCell` / `twoCell` / `absolute`. Overrides any anchor= mode token. |
 | `srcRect` | - | Compound crop spec, e.g. `l=10,r=10,t=5,b=5`. Equivalent to `crop.l`/`crop.r`/`crop.t`/`crop.b`. |
+| `crop` | - | (v1.0.133+) Bare 4-value composite crop, e.g. `crop=10,15,5,20` (left,top,right,bottom percent — no `l=`/`t=` keys). This is the form `dump` emits on Get; Add/Set both accept it now so `dump`→`batch` replays the crop instead of dropping it. |
 | `fallback` | 1×1 transparent PNG | Raster fallback image for SVG (used by older Office versions) |
 
 ## Examples
@@ -48,4 +49,4 @@ officecli add data.xlsx /Sheet1 --type picture --prop src=icon.svg --prop fallba
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.133*

@@ -8,7 +8,7 @@ Modify an existing chart's properties.
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `title` | string | Update chart title |
+| `title` | string, or cell reference | Update chart title. A bare (`Sheet1!A1`) or `=`-prefixed (`=Sheet1!A1`, v1.0.133+) cell reference links the title to that cell's value instead of writing literal text; applies to axis titles too. |
 | `legend` | position keyword | Update legend position |
 | `catTitle` / `hTitle` | string | Update category axis title |
 | `axisTitle` / `vTitle` | string | Update value axis title |
@@ -141,4 +141,4 @@ officecli set data.xlsx /Sheet1/chart[1] --prop axisLine="333333:1:solid" --prop
 ```
 
 ---
-*Based on OfficeCLI v1.0.131*
+*Based on OfficeCLI v1.0.133*
