@@ -51,6 +51,8 @@ Both notations work in all commands (`get`, `set`, `add`, `remove`, `query`).
 
 Sheets can also be addressed by 1-based index: `/[1]` resolves to the first sheet, `/[2]` to the second, etc.
 
+**Quoted sheet names (v1.0.134+):** a sheet name containing spaces or other characters needing Excel's quoting rules is addressed the same way Excel formulas require — single-quoted, with embedded quotes doubled: `'My Data (2024)'!A1`, `'It''s Sales'!B2`. Before this fix the quotes weren't stripped and the reference failed with "Sheet not found". A sheet legally named *with* a literal `!` (Excel forbids only `: \ / ? * [ ]`) is also addressable — a slash path whose first segment matches an existing sheet name is no longer re-split at `!`. And a `!` **inside** a predicate value (`row[Msg~=hello!]`, `row[F="#OCLI_NOTEVAL!"]`) is no longer mistaken for a sheet-prefix separator.
+
 ## Find & Replace
 
 ```bash
@@ -160,4 +162,4 @@ officecli raw data.xlsx /styles
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.134*
