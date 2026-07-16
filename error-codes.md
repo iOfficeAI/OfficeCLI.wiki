@@ -57,6 +57,7 @@ presence in logs is a signal to file an issue so the path gets a real code.
 | Code | Meaning |
 |---|---|
 | `document_protected` | Write blocked by document protection (`--force` to override) |
+| `flush_policy_conflict` | Atomic batch on a dirty `FLUSH=off` resident session — `save` first or use `--best-effort` |
 | `corrupt_file` / `invalid_document` | Package/XML is damaged |
 | `file_exists` / `file_locked` / `file_required` / `io_error` | Filesystem-level failures |
 | `duplicate_name` | Name collision (sheet, style, …) |
