@@ -20,6 +20,9 @@ Modify existing data validation rules.
 | `showInput` | bool | Toggle input prompt |
 | `promptTitle` | string | Update prompt title |
 | `prompt` | string | Update prompt message |
+| `errorStyle` | `stop`, `warning`, `information` | Update error-popup severity. Settable (v1.0.136+ schema-doc fix — the handler always supported it; the schema just under-claimed get-only). |
+| `inCellDropdown` | bool | Show/hide the in-cell dropdown arrow for `type=list`. Settable (v1.0.136+ schema-doc fix, same under-claim). Inverse of raw OOXML `showDropDown`. |
+| `showDropDown` | bool | Raw OOXML flag (**inverted**: `true` = HIDE the arrow). Settable (v1.0.136+); prefer `inCellDropdown` for clarity — get-only readback is not surfaced for this raw form. |
 
 ## Examples
 
@@ -29,4 +32,4 @@ officecli set data.xlsx /Sheet1/validation[2] --prop formula2=200 --prop error="
 ```
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.137*

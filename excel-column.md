@@ -33,7 +33,7 @@ Address a worksheet column to set its width, hide it, group it into an outline, 
 | `width` | Column width in Excel character units |
 | `hidden` | Hide/show the column |
 | `outline` | Outline/group level `0`-`7`. Aliases: `outlineLevel`, `group`. Set-only |
-| `collapsed` | Collapse the column group (set-only) |
+| `collapsed` | Collapse the column group. Readable too (v1.0.136+ schema-doc fix — Get always supported it; the schema just under-claimed set-only) — omitted from Get when not collapsed. |
 | `numberformat` | Excel format code applied to the whole column via a style ref on `col@s` (number, date, percentage, currency, text `@`). Aliases: `numfmt`, `format`. Mirrors cell-level `numberformat` |
 | `autofit` | Auto-fit width to cell content (set-only by design — meaningless at Add since a new column has no data) |
 
@@ -45,6 +45,7 @@ Address a worksheet column to set its width, hide it, group it into an outline, 
 | `hidden` | bool | `true` when hidden, key absent otherwise |
 | `numberformat` | string | Format string as stored (resolved via the column's style index) |
 | `customWidth` | bool | `true` when the column has an explicit width (not the sheet default). Mirrors OOXML `col@customWidth` |
+| `collapsed` | bool | `true` when the column's outline group is collapsed, omitted otherwise |
 
 ## Examples
 
@@ -89,4 +90,4 @@ officecli remove data.xlsx /Sheet1/col[C]
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.124*
+*Based on OfficeCLI v1.0.137*

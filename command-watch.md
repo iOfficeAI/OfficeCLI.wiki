@@ -61,8 +61,14 @@ The watch server also exposes an HTTP API for programmatic edits from the browse
 |----------|---------|---------|
 | `POST /api/send` | Run any single verb — `set`, `add` (including `add --from`), `remove`, `move`, `swap`, `get` | `{ "command": "set", "path": "/slide[1]/shape[1]", "props": {...} }` (canonical `path` key; the transitional `parent` alias for add is accepted) |
 | `POST /api/batch` | Run a batch (same schema as CLI `batch`) atomically | `[ { command, path, props, ... }, ... ]` |
+| `POST /api/switch` (v1.0.136+) | Retarget the running server to a **different document on the same port**, without dropping SSE connections or the port. Renders the new document first — any failure (`400` bad request, `404` missing file, `409` the target is already watched by another process — response body carries that process's port so the caller can reuse it, `500` render failure) leaves the currently-served document untouched. Marks and selection are per-document positional state and are always cleared on a successful switch; `version` resets to `0`. | `{ "file": "/abs/path/to/other.pptx" }` |
+| `GET /api/status` (v1.0.136+) | Current document identity (`file`, `name`, `fmt`, `version`) — lets a client that reconnected after missing a `doc-switched` SSE event self-correct. | - |
 
 > **Rename note (v1.0.129+):** the earlier `/api/edit` endpoint was renamed to `/api/send`. It now covers the full read/mutate/query verb set instead of just edits.
+
+> **`doc-switched` SSE event (v1.0.136+):** connected SSE clients receive `{file, name, fmt, version}` (same shape as `GET /api/status`) after a successful `/api/switch`. The built-in preview script reloads the page (per-format scripts/styles don't survive a cross-format swap); a custom embedder should reset its own state machine on this event instead.
+>
+> **`--port 0` (v1.0.136+):** resolves to the OS-assigned ephemeral port after bind; the marker file and printed URL now record the real port instead of the literal `0` (which previously broke per-file discovery for `mark`/`goto`/`unwatch` on auto-assigned ports).
 
 All API paths reuse the CLI vocabulary and produce byte-identical stdout so the browser and CLI agree on what happened. Mutations flow through the resident, so `watch` and any subsequent `set` / `add` in a terminal target the same in-memory DOM and stay coherent.
 
@@ -163,4 +169,4 @@ officecli unmark report.docx --path /p[3]
 - [Command Reference](command-reference)
 
 ---
-*Based on OfficeCLI v1.0.129*
+*Based on OfficeCLI v1.0.137*

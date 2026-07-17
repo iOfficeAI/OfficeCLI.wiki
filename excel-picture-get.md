@@ -14,6 +14,8 @@ Get picture properties.
 | `y` | string | Y position |
 | `width` | string | Width |
 | `height` | string | Height |
+| `rotation` | number | Rotation in degrees (rounded), readable (v1.0.136+ schema-doc fix — Get always supported it; the schema just under-claimed write-only) |
+| `flip` | string | `h` / `v` / `both`, readable (v1.0.136+ schema-doc fix — same under-claim as `rotation`) |
 
 ## Examples
 
@@ -28,4 +30,4 @@ officecli get data.xlsx /Sheet1/picture[1] --json
 - [Picture set](excel-picture-set) - Modify pictures
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.137*

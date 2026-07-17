@@ -27,6 +27,23 @@ Modifies one or more properties of the element at the specified path. Multiple p
 | `--find` | string | No | - | Case-insensitive text/value filter — promoted from the legacy `--prop find=X` form. Combining `--find` with `--prop find=...` is rejected as ambiguous. |
 | `--replace` | string | No | - | Replacement text — promoted from `--prop replace=X` to a top-level flag. Use with `--find`. |
 
+## Output: normalization echo (v1.0.137+)
+
+The receipt appends `(applied: ...)` when the canonical stored form differs from what you typed — so a caller that verifies its own write doesn't mistake a lenient-input normalization for a failed edit:
+
+```bash
+officecli set report.docx /body/p[1]/r[1] --prop font=仿宋
+# Updated /body/p[1]/r[1]: font=仿宋 (applied: font.ea=仿宋, font.latin=仿宋)
+
+officecli set data.xlsx /Sheet1/A1 --prop color=red
+# Updated /Sheet1/A1: color=red (applied: color=#FF0000)
+
+officecli set report.docx /body/p[1]/r[1] --prop size=14
+# Updated /body/p[1]/r[1]: size=14 (applied: size=14pt)
+```
+
+The suffix only appears when the stored form diverges from the request — a write-read-identical `set` keeps the plain `Updated <path>: k=v` receipt unchanged. Same behavior in text and `--json` output, one-shot and resident. Selector paths and unresolvable paths skip the echo.
+
 ## Format-Specific References
 
 - [Word set](command-set-word) - All settable elements in `.docx`
@@ -52,4 +69,4 @@ Modifies one or more properties of the element at the specified path. Multiple p
 - [add](command-add) - Add new elements
 
 ---
-*Based on OfficeCLI v1.0.105*
+*Based on OfficeCLI v1.0.137*

@@ -149,6 +149,7 @@ total: N of M elements[ / K slides]            (always the final line, even on 0
 - **pptx** labels carry the semantic type (`title`/`placeholder`/`textbox`/`shape`); **docx** paragraphs label by style name.
 - `N` equals the element lines above (a folded table counts as 1) — `lineCount-1 == N` mechanically proves the reader saw every match.
 - `M` counts all top-level frames regardless of selector (docx excludes `sectPr` — layout metadata isn't addressable).
+- **Full-document listing:** selector `*` makes `N == M` on both formats. pptx `*` already listed every top-level frame; **docx `*` (v1.0.136+)** now aliases to the document's top-level blocks (paragraphs + tables merged in document order) instead of silently matching nothing — previously `query doc.docx "*" --compact` printed `total: 0 of 26 elements`, an "empty document" false read. docx `*` is deliberately narrower than `paragraph, table`: that union descends into table cells, which would double-count content under `--compact` and break the `N == M` identity (`total: 10 of 4 elements`) — `*` folds tables without descending.
 - `--fields x,y,width` appends opt-in `k=v` columns after the text column (a missing key emits `k=`).
 - **This is a stability contract** — column order, the TAB separator, `…` truncation, `(empty)`, `[label]` brackets, and the total-line shape may only gain new trailing columns, never change or reorder existing ones.
 - **xlsx rejects `--compact`** — `view text` is already the per-row compact form; the error points at `view text --range` instead.
@@ -172,4 +173,4 @@ officecli query deck.pptx shape --compact --fields x,y,width
 - [view](command-view) - View document content
 
 ---
-*Based on OfficeCLI v1.0.134*
+*Based on OfficeCLI v1.0.137*

@@ -33,7 +33,7 @@ Address a worksheet row to set its height, hide it, group it into an outline, or
 | `height` | Row height in points |
 | `hidden` | Hide/show the row |
 | `outline` | Outline/group level `0`-`7`. Aliases: `outlineLevel`, `group`. Get readback uses canonical key `outlineLevel` |
-| `collapsed` | Collapse the row group (set-only) |
+| `collapsed` | Collapse the row group. Readable too (v1.0.136+ schema-doc fix — Get always supported it; the schema just under-claimed set-only) — omitted from Get when not collapsed. |
 | *(table column name or bare column letter)* | (v1.0.133+) Any other key is resolved as a table column: `set /Sheet1/row[2] --prop Salary=9000` writes the underlying data cell (e.g. `C2`) when row 2 falls inside a table's data span and `Salary` is one of its column headers. Header and totals rows never resolve this way. An unrecognized key is rejected with the table's real column names (`no such column; available: Name, Salary`) rather than being silently written as a phantom row attribute. |
 
 > All formatting props are currently Set-only (Add/Set asymmetry).
@@ -47,6 +47,7 @@ Address a worksheet row to set its height, hide it, group it into an outline, or
 | `outlineLevel` | number | Outline grouping level (0 = ungrouped, 1..7 = nested depth). Get-only readback of the value set via `outline`; key omitted when the row has no outline level |
 | `customHeight` | bool | `true` when the row carries an explicit height (Row @customHeight) |
 | `matchedTable` | string | Label of the table whose column predicate this row matched (emitted on row nodes returned by a `row[Col op val]` selector). Get-only |
+| `collapsed` | bool | `true` when the row's outline group is collapsed, omitted otherwise |
 | `tableSource` | string | `detected` when `matchedTable` came from a header-sniffed (not real listObject) table. Get-only |
 
 ## Examples
@@ -89,4 +90,4 @@ officecli remove data.xlsx /Sheet1/row[5]
 - [Excel Reference](excel-reference) - All Excel elements
 
 ---
-*Based on OfficeCLI v1.0.133*
+*Based on OfficeCLI v1.0.137*
