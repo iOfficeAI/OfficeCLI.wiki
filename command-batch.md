@@ -80,7 +80,7 @@ Each result is prefixed with its 1-based index:
   "results": [
     { "index": 0, "success": true, "output": "..." },
     { "index": 1, "success": true, "output": "..." },
-    { "index": 2, "success": false, "error": "error message", "item": { "command": "set", "path": "/slide[999]", "props": { "title": "bad" } } }
+    { "index": 2, "success": false, "error": "error message", "code": "not_found", "item": { "command": "set", "path": "/slide[999]", "props": { "title": "bad" } } }
   ],
   "summary": {
     "total": 3,
@@ -95,6 +95,26 @@ Each result is prefixed with its 1-based index:
 When `get` or `query` commands return structured data, the `output` field contains the parsed JSON object directly (not a double-encoded string).
 
 Failed results include the original batch item in the `item` field, so the caller can inspect the failing command and its parameters without having to correlate by index.
+
+Failed results also carry a machine-readable `code` *(since v1.1.0)* from the
+same frozen list as the envelope-level `error.code` (see
+[[error-codes]]). The field is **absent** when the failure is unclassified —
+fall back to the `error` message text; never branch on message wording.
+
+### Atomic mode and `summary` semantics
+
+Batch is atomic by default *(since v1.1.0)*: if any item fails, the whole
+batch is rolled back and the target file is untouched. The JSON summary then
+carries `"atomicRolledBack": true`.
+
+- `results[].success` / `summary.succeeded` count **in-memory per-item
+  execution** — they tell you *which* item failed and what had executed before
+  it, even when the batch was rolled back.
+- `summary.atomicRolledBack` is the **only authoritative signal that nothing
+  reached disk**. A rolled-back batch can legitimately report
+  `succeeded: 2, failed: 1, atomicRolledBack: true`.
+- `--best-effort` restores the legacy semantics: successful items persist,
+  failed items are skipped, no rollback (and `atomicRolledBack` never appears).
 
 ### Large Output (spill-to-file)
 

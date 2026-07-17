@@ -1,9 +1,14 @@
 # Error & Warning Codes — Frozen Contract
 
-Machine-readable codes appear in two places of the `--json` envelope:
+Machine-readable codes appear in three places of the `--json` envelope:
 
 - `error.code` — process/business failures (`{"success":false,"error":{"error":"...","code":"..."}}`)
 - `warnings[].code` — advisory warnings on otherwise-successful commands
+- `data.results[].code` — *(batch, since v1.1.0)* per-item failure code alongside
+  `results[].error`. Same closed list as `error.code`, with one difference: an
+  unclassifiable item failure leaves `code` **absent** (no `internal_error`
+  bucket at item level) — treat a missing `code` as *unclassified* and fall
+  back to the `error` message text.
 
 **Contract: codes are FROZEN, message text is not.** Programmatic callers must
 branch on `code` (and `error.suggestion` / structured fields where present),
