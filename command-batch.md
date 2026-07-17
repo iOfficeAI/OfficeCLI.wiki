@@ -115,6 +115,11 @@ carries `"atomicRolledBack": true`.
   `succeeded: 2, failed: 1, atomicRolledBack: true`.
 - `--best-effort` restores the legacy semantics: successful items persist,
   failed items are skipped, no rollback (and `atomicRolledBack` never appears).
+- Concurrent batches against the **same file** are corruption-safe but not
+  lossless: each batch stages on a private temp copy and promotes atomically,
+  so the last promoter wins and earlier concurrent batches' changes are
+  overwritten (each still reports its own in-memory success). Serialize writes
+  to a single file externally if you need all of them to land.
 
 ### Large Output (spill-to-file)
 
