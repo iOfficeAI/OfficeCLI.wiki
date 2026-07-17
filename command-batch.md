@@ -5,16 +5,18 @@ Execute multiple commands in a single pass.
 ## Synopsis
 
 ```
-officecli batch <file> [--input <file>] [--commands '<json>'] [--stop-on-error] [--force] [--json]
+officecli batch <file> [--input <file>] [--commands '<json>'] [--stop-on-error] [--best-effort] [--force] [--json]
 ```
 
 ## Description
 
 Executes a sequence of commands from a JSON array, opening the document once and saving once at the end. This is more efficient than running individual commands.
 
-By default, execution **continues on error** — per-item errors surface in `BatchResult.Error` and any failure still returns exit `1`, but the rest of the batch runs and succeeded changes are saved to disk. This is the safer default for `dump → batch` round-trips, where aborting on the first failing item could lose 80% of the document.
+**Batches are atomic by default (v1.0.137+):** every item runs (so the receipt always reports every failure and `N succeeded, M failed` stays meaningful), but if *any* item fails, the whole batch is rolled back — the target file is left byte-identical to before the batch ran. There is no partial-application middle ground unless you opt out. See [Atomic mode and `summary` semantics](#atomic-mode-and-summary-semantics) below for the full mechanics and JSON shape.
 
-Use `--stop-on-error` to opt back into the strict abort-on-first-error mode. `--force` is decoupled from continue-on-error and remains the docx-protection bypass.
+- `--best-effort` restores the pre-1.0.137 apply-what-succeeds behavior: successful items persist, failed items are skipped, nothing rolls back. Useful for lossy `dump → batch` replays where aborting entirely on the first unsupported item would lose the rest of an otherwise-good replay.
+- `--stop-on-error` means early-abort in **both** modes — it stops running items as soon as one fails (remaining items are `skipped`) — but doesn't change whether what already ran gets persisted: under the atomic default it still rolls back everything; combined with `--best-effort` it keeps whatever succeeded before the stop.
+- `--force` is unrelated to any of the above — it remains the docx-protection bypass only.
 
 Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or from stdin.
 
@@ -30,8 +32,9 @@ Commands are read from a JSON file (`--input`), inline JSON (`--commands`), or f
 |------|------|:--------:|---------|-------------|
 | `--input` | FileInfo | No | stdin | JSON file containing batch commands |
 | `--commands` | string | No | - | Inline JSON array of batch commands (alternative to `--input` or stdin) |
-| `--stop-on-error` | bool | No | `false` | Abort the batch on the first failing command. Default: continue, then return exit 1 if any item failed. |
-| `--force` | bool | No | `false` | docx-protection bypass (decoupled from error handling) |
+| `--stop-on-error` | bool | No | `false` | Stop running items as soon as one fails (remaining items are `skipped`, not attempted). Default atomic mode still rolls back regardless; with `--best-effort` it keeps whatever succeeded before the stop. |
+| `--best-effort` | bool | No | `false` | (v1.0.137+) Apply whatever succeeds even when other items fail — the pre-atomic legacy semantics. Default (this flag omitted): any failure rolls back the entire batch. |
+| `--force` | bool | No | `false` | docx-protection bypass (unrelated to error handling) |
 | `--json` | bool | No | `false` | Output results as structured JSON envelope `{success, data}` (parity with resident mode) |
 
 ## Input Format
@@ -63,14 +66,22 @@ The input is a JSON array of command objects. Each object has the following fiel
 
 ### Text Mode (default)
 
-Each result is prefixed with its 1-based index:
+Each result is prefixed with its 1-based index. The final line is a frozen, machine-consumed skeleton — `Batch complete: N succeeded, M failed, T total`, with `(atomic: no changes were applied)` appended when the default atomic mode rolled the batch back:
 
 ```
-[1] OK
-[2] output text here
-[3] ERROR: error message
----
-3 commands: 2 succeeded, 1 failed
+[1] Added paragraph at /body/p[@paraId=00100002]
+[2] ERROR: Path not found: /slide[999]
+
+Batch complete: 1 succeeded, 1 failed, 2 total (atomic: no changes were applied)
+```
+
+With `--best-effort`, the same batch omits the parenthetical (the successful item was actually persisted):
+
+```
+[1] Added paragraph at /body/p[@paraId=00100002]
+[2] ERROR: Path not found: /slide[999]
+
+Batch complete: 1 succeeded, 1 failed, 2 total
 ```
 
 ### JSON Mode
@@ -96,14 +107,14 @@ When `get` or `query` commands return structured data, the `output` field contai
 
 Failed results include the original batch item in the `item` field, so the caller can inspect the failing command and its parameters without having to correlate by index.
 
-Failed results also carry a machine-readable `code` *(since v1.1.0)* from the
+Failed results also carry a machine-readable `code` *(since v1.0.137)* from the
 same frozen list as the envelope-level `error.code` (see
 [[error-codes]]). The field is **absent** when the failure is unclassified —
 fall back to the `error` message text; never branch on message wording.
 
 ### Atomic mode and `summary` semantics
 
-Batch is atomic by default *(since v1.1.0)*: if any item fails, the whole
+Batch is atomic by default *(since v1.0.137)*: if any item fails, the whole
 batch is rolled back and the target file is untouched. The JSON summary then
 carries `"atomicRolledBack": true`.
 
@@ -164,10 +175,10 @@ officecli batch report.docx --input commands.json
 officecli batch report.docx --input commands.json --json
 ```
 
-### Continue on error
+### Apply what succeeds, even if some items fail
 
 ```bash
-officecli batch report.docx --input commands.json --force
+officecli batch report.docx --input commands.json --best-effort
 ```
 
 ### Complex batch example
@@ -287,9 +298,8 @@ Use [`save`](command-save) for an immediate mid-session flush and `close` when y
 ## Notes
 
 - All commands in a batch run in a single pass (one open/save cycle standalone; a deferred flush under a resident), making batch mode significantly faster than individual commands.
-- By default, execution **continues on error** and returns a non-zero exit if any item failed; use `--stop-on-error` to abort on the first failure (`--force` is a deprecated alias of the continue default).
-- Succeeded commands' changes are kept even when a later command fails (partial application by design — `add` commands are not idempotent, so rollback would cause duplicates on retry).
-- Returns **non-zero exit code** when any command fails.
+- **Atomic by default (v1.0.137+):** every item still runs and is reported, but if any item fails the whole batch rolls back — confirmed live in both standalone mode (batch runs against a same-directory temp copy, promoted only on full success) and resident mode (the poisoned in-memory DOM is dropped and the pre-batch file reloaded, without ever writing the partial state to disk). Pass `--best-effort` to go back to apply-what-succeeds; `--stop-on-error` only changes how early the run stops, not whether it's kept.
+- Returns **non-zero exit code** when any command fails, atomic rollback or not.
 - Read-only commands (get, query, view, validate) can be mixed with write commands.
 - Add commands accept `path` as fallback when `parent` is not set.
 - A **standalone** batch (no resident running) opens the file, applies every item, and **saves to disk before exiting** — no separate `save`/`close` is needed, and an external tool can read the file immediately afterward.
@@ -301,4 +311,4 @@ Use [`save`](command-save) for an immediate mid-session flush and `close` when y
 - [open / close](command-open) - Alternative for multi-step workflows
 
 ---
-*Based on OfficeCLI v1.0.73*
+*Based on OfficeCLI v1.0.137*
