@@ -15,6 +15,8 @@ Modify cell content, style, and row/column properties.
 | `clear` | (any value) | Clear content, formula, and style |
 | `link` | URL or `none` | Hyperlink. Internal references (`#Sheet!A1`) are written as the `location` attr. |
 | `tooltip` / `screenTip` | text | Hyperlink tooltip (`@tooltip`). Set alone updates the tooltip without touching the URL. |
+| `image` | file path or `none` | (v1.0.139+) In-cell image ("Place in Cell") — see [Cell add](excel-cell-add). `image=none` clears the `vm` pointer and the `#VALUE!` fallback, confirmed live (`get` afterward returns an empty format). |
+| `image.alt` / `alt` | string | Alt text for the in-cell image. Only valid alongside `image=`. |
 
 ## Style Properties
 
@@ -157,4 +159,4 @@ officecli set data.xlsx /Sheet1/col[B] --prop hidden=true
 ```
 
 ---
-*Based on OfficeCLI v1.0.133*
+*Based on OfficeCLI v1.0.139*

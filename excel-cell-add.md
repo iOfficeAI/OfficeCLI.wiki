@@ -14,6 +14,8 @@ Add cells with values, formulas, and formatting.
 | `formula` | | Formula (e.g., `=SUM(A1:A10)`) |
 | `type` | auto | `string`/`str`, `number`/`num`, `boolean`/`bool`, `date`, `error` (Excel error tokens: `#DIV/0!`, `#N/A`, `#NAME?`, `#NULL!`, `#NUM!`, `#REF!`, `#VALUE!`) |
 | `phonetic` | string | Japanese furigana / CJK ruby reading. Promotes the cell text into the SST, appends a single `<rPh>` spanning the entire base text, and seeds `<phoneticPr>` with FullWidthKatakana / Distributed defaults. Get surfaces it as `phonetic=...`. Multi-segment phonetic runs are out of scope; use raw OOXML for finer slicing. |
+| `image` | file path | (v1.0.139+) In-cell image ("Place in Cell" / Excel 365 richValue) — the image becomes the **cell's value** (formulas reading the cell see a non-blank value), unlike a floating `add --type picture` which leaves the cell empty. Raster only (SVG rejected). Stored as `xl/richData` `_localImage`; down-level Excel shows a `#VALUE!` fallback, Excel 365 renders the image. Confirmed live: `add /Sheet1 --type cell --prop ref=A1 --prop image=photo.png` → `get` reports `type=Image`, `image.contentType`, `image.fileSize`, `alt`. |
+| `image.alt` / `alt` | string | Alt text for the in-cell image. Only valid alongside `image=`. |
 | *(style keys)* | | See [Cell set](excel-cell-set) for style properties |
 
 ## Notes
@@ -29,6 +31,7 @@ Add cells with values, formulas, and formatting.
 - **Cell-ref path tail:** `add /Sheet1/A5 --type cell --prop value=...` writes to `A5` (path tail honored, not just auto-appended to row 1).
 - **Dynamic-array functions:** Excel 2016+ dynamic-array functions (`FILTER`, `SORT`, `SORTBY`, `UNIQUE`, `SEQUENCE`, `RANDARRAY`, `XLOOKUP`, etc.) are auto-prefixed with `_xlfn.` for legacy compatibility.
 - **OFFSET / INDIRECT:** the calc engine now produces reference values for `OFFSET` and `INDIRECT`, so `=OFFSET(A1,0,0)` resolves rather than returning `null`. Defined names whose body is a formula (e.g. `=OFFSET(...)`) are inlined at parse time.
+- **Element-wise scalar functions spill over array arguments (v1.0.139+):** most single-value functions (text, math, logical/info, date, bitwise, base-conversion, plus `CHOOSE`/`IFERROR`/`IFNA`) now map over every element when given a multi-cell array instead of evaluating only the first — `=SUM(LEN(A1:A10))` sums the length of every cell's text, not just `A1`'s. Aggregate/lookup/dynamic-array functions were unaffected either way (they already consumed the whole array themselves).
 - **Auto-ref:** Adding a cell without `ref` auto-assigns the next available cell in row 1.
 
 ## Examples
@@ -81,4 +84,4 @@ officecli add data.xlsx /Sheet1 --type col --index 2 --prop width=20
 > **Note:** Excel's native path notation (`Sheet1!A1`, `Sheet1!A:A`, `Sheet1!1:1`) is also accepted as an alias for the DOM-style paths (`/Sheet1/A1`, `/Sheet1/col[A]`, `/Sheet1/row[1]`). The whole-column / whole-row forms also work directly under a sheet prefix — `/Sheet1/B:B` and `/Sheet1/1:1` (v1.0.129+) resolve the same as `/Sheet1/col[B]` / `/Sheet1/row[1]`. A **multi-column/row span** like `/Sheet1/B:C` is accepted by `set` (applies to the whole span) but rejected by `get`/single-target reads with a message pointing at the single-column form (`col[B] … col[C]`) instead of a bare parse failure.
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.139*

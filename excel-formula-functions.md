@@ -28,9 +28,11 @@ See [Excel cell reference](excel-reference#formula-evaluation) for reference sty
 
 `AND`, `CHOOSE`, `FALSE`, `IF`, `IFERROR`, `IFNA`, `IFS`, `ISOMITTED`, `NOT`, `OR`, `REDUCE`, `SWITCH`, `TRUE`, `XOR`
 
-## Text (33)
+## Text (35)
 
-`CHAR`, `CLEAN`, `CODE`, `CONCAT`, `CONCATENATE`, `DOLLAR`, `EXACT`, `FIND`, `FIXED`, `LEFT`, `LEN`, `LOWER`, `MID`, `N`, `NUMBERVALUE`, `PROPER`, `REGEXEXTRACT`, `REGEXREPLACE`, `REGEXTEST`, `REPLACE`, `REPT`, `RIGHT`, `SEARCH`, `SUBSTITUTE`, `T`, `TEXT`, `TEXTAFTER`, `TEXTBEFORE`, `TEXTJOIN`, `TRIM`, `UPPER`, `VALUE`, `YEN`
+`CHAR`, `CLEAN`, `CODE`, `CONCAT`, `CONCATENATE`, `DOLLAR`, `EXACT`, `FIND`, `FIXED`, `LEFT`, `LEN`, `LOWER`, `MID`, `N`, `NUMBERVALUE`, `PROPER`, `REGEXEXTRACT`, `REGEXREPLACE`, `REGEXTEST`, `REPLACE`, `REPT`, `RIGHT`, `SEARCH`, `SUBSTITUTE`, `T`, `TEXT`, `TEXTAFTER`, `TEXTBEFORE`, `TEXTJOIN`, `TRIM`, `UPPER`, `VALUE`, `VALUETOTEXT`, `ARRAYTOTEXT`, `YEN`
+
+`VALUETOTEXT(value, [format])` (v1.0.139+): format `0` (concise, default) returns the value as plain text; format `1` (strict) double-quotes text (doubling any embedded quote) while leaving numbers/booleans/errors bare. `ARRAYTOTEXT(array, [format])` (v1.0.139+): format `0` lists cells row-major, comma-space separated, unquoted; format `1` emits the round-trippable array literal `{a,b;c,d}` (comma column separator, semicolon row separator, text double-quoted).
 
 ## Lookup & reference (17)
 

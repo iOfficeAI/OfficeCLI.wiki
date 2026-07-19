@@ -12,7 +12,7 @@ Modify an existing picture's properties.
 | `y` | number | Update vertical position |
 | `width` | number | Update width |
 | `height` | number | Update height |
-| `alt` | string | Update alt text |
+| `alt` / `altText` / `alttext` / `description` | string | Update alt text. Aliases (v1.0.139+) — previously Set rejected `altText`/`description` even though Add accepted `altText`. |
 | `rotation` / `rot` | number | Rotation in degrees |
 | `shadow` | `"COLOR-BLUR-ANGLE-DIST-OPACITY"`, `true`, or `none` | Drop shadow effect (colons auto-converted for backward compatibility) |
 | `glow` | `"COLOR-BLUR"` or `none` | Glow effect (colons auto-converted for backward compatibility) |
@@ -37,4 +37,4 @@ officecli set data.xlsx /Sheet1/picture[1] --prop softedge=5
 ```
 
 ---
-*Based on OfficeCLI v1.0.133*
+*Based on OfficeCLI v1.0.139*

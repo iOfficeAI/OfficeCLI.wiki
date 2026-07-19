@@ -5,7 +5,7 @@ Replace `{{key}}` template placeholders in Office documents with JSON data.
 ## Synopsis
 
 ```bash
-officecli merge <template> <output> <data>
+officecli merge <template> <output> --data <data> [--force] [--json]
 ```
 
 ## Arguments
@@ -14,7 +14,14 @@ officecli merge <template> <output> <data>
 |------|------|:--------:|-------------|
 | `template` | FileInfo | Yes | Source template document (`.docx`, `.xlsx`, `.pptx`) |
 | `output` | FileInfo | Yes | Output file path |
-| `data` | string | Yes | Inline JSON object or path to a `.json` file |
+
+## Options
+
+| Name | Type | Required | Description |
+|------|------|:--------:|-------------|
+| `--data` | string | **Yes** | Inline JSON object or path to a `.json` file. **Not positional** — `data` must follow `--data`; a bare third argument is rejected as unrecognized. |
+| `--force` | bool | No | Overwrite an existing output file |
+| `--json` | bool | No | Output as structured JSON |
 
 ## Behavior
 
@@ -26,13 +33,13 @@ officecli merge <template> <output> <data>
 
 ```bash
 # Inline JSON data
-officecli merge template.docx output.docx '{"name":"Alice","dept":"Sales","date":"2026-03-26"}'
+officecli merge template.docx output.docx --data '{"name":"Alice","dept":"Sales","date":"2026-03-26"}'
 
 # JSON file
-officecli merge template.pptx report.pptx data.json
+officecli merge template.pptx report.pptx --data data.json
 
 # Excel template
-officecli merge budget-template.xlsx q4-budget.xlsx '{"quarter":"Q4","year":"2026"}'
+officecli merge budget-template.xlsx q4-budget.xlsx --data '{"quarter":"Q4","year":"2026"}'
 ```
 
 ## Template Format
@@ -67,4 +74,4 @@ Arrays must be flattened by the caller into named slots (`{{items.0.name}}` is n
 - [batch](command-batch) - Batch multiple operations
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.139*

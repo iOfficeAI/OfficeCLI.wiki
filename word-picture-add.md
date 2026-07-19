@@ -11,7 +11,7 @@ Add an inline or floating image to the document.
 | `path`/`src` | **(required)** | Image source: local file path, `data:image/png;base64,...` data URI, or `https://...` HTTP URL |
 | `width` | `6in` | Width (EMU or units: cm, in, pt, px) |
 | `height` | `4in` | Height |
-| `alt` | - | Alt text (also declared in schema) |
+| `alt` / `altText` / `alttext` / `description` | - | Alt text. Aliases apply uniformly on Add and Set (v1.0.139+) — previously Add silently ignored `altText`/`description` even though Set accepted them; the name fallback (`name` → `alt` → default) now also resolves through the full alias chain. |
 | `decorative` | - | Bool. Mark the picture as decorative for accessibility — stored as an `adec:decorative` extension under `<wp:docPr>`. Screen readers skip decorative images; Word treats their alt text as absent. Available on add/set/get. Get readback is `true` only when the extension is present — there's no explicit `false` value on read (absent = not decorative). |
 | `anchor` | `false` | Floating (vs inline) |
 | `wrap` | - | `none`, `square`, `tight`, `through`, `topAndBottom`, `behind`, `inFront` |
@@ -48,4 +48,4 @@ officecli add report.docx /body --type picture --prop src=icon.svg --prop fallba
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.64*
+*Based on OfficeCLI v1.0.139*

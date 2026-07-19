@@ -14,7 +14,8 @@ Group multiple shapes together on a slide.
 |----------|----------------|-------------|
 | `name` | text | Group name |
 | `x`, `y` | EMU or units | Position |
-| `width`, `height` | EMU or units | Size |
+| `width`, `height` | EMU or units | Size. (v1.0.139+) Changes **only the axis you pass** by default — `--prop width=20cm` alone leaves height untouched (matches plain-shape `set` behavior). Add `keepAspect=true` to scale the other axis proportionally too (the pre-v1.0.139 default behavior); give both `width` and `height` for an exact box regardless. Children re-scale via the group's `chExt` baseline on whichever axis actually changes. |
+| `keepAspect` | bool | (v1.0.139+) Set-only modifier for `width`/`height`: when `true`, resizing one axis proportionally scales the other (and re-bakes child font sizes) instead of leaving it fixed. Was the unconditional default before v1.0.139 ([GitHub #237](https://github.com/iOfficeAI/OfficeCLI/issues/237)). |
 | `rotation` / `rotate` | degrees | Rotation |
 | `link` | URL or `slide[N]` | Hyperlink — accepts URL or in-presentation slide jump |
 | `tooltip` | text | Hyperlink tooltip (requires `link`) |
@@ -44,9 +45,15 @@ officecli set slides.pptx /slide[1]/group[1] --prop link=https://example.com --p
 # Dissolve a group back onto the slide (v1.0.131+)
 officecli set slides.pptx /slide[1]/group[1] --prop ungroup=true
 
+# Resize one axis only (v1.0.139+ default — height stays fixed)
+officecli set slides.pptx /slide[1]/group[1] --prop width=18cm
+
+# Resize proportionally (old default; now opt-in)
+officecli set slides.pptx /slide[1]/group[1] --prop width=18cm --prop keepAspect=true
+
 # Get group properties
 officecli get slides.pptx /slide[1]/group[1]
 ```
 
 ---
-*Based on OfficeCLI v1.0.131*
+*Based on OfficeCLI v1.0.139*

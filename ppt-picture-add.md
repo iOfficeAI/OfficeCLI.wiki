@@ -10,7 +10,7 @@ Insert images on a slide with positioning and alt text.
 |----------|---------|-------------|
 | `path` | **(required)** | Image source: local file path, `data:image/png;base64,...` data URI, or `https://...` HTTP URL |
 | `name` | `Picture {N}` | Picture name |
-| `alt` | filename | Alt text for accessibility |
+| `alt` / `altText` / `alttext` / `description` | filename | Alt text for accessibility. Aliases apply uniformly on Add and Set (v1.0.139+). |
 | `width` | `6in` | Width (EMU or units). If only `width` is supplied, `height` is auto-computed from the image's native aspect ratio. |
 | `height` | `4in` | Height (EMU or units). If only `height` is supplied, `width` is auto-computed from the image's native aspect ratio. |
 | `x` / `left` | centered | Left position (EMU or units) |
@@ -61,4 +61,4 @@ officecli add slides.pptx /slide[1] --type picture --prop src=icon.svg --prop fa
 > **Note:** Supported image formats: png, jpg, gif, bmp, tiff, emf, wmf, svg. HTTP URLs have a 30s timeout. SVG images use OOXML dual representation: modern Office (2016+) renders the SVG; older versions fall back to a PNG (auto-generated 1×1 transparent pixel unless `fallback` is specified).
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.139*

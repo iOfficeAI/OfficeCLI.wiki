@@ -81,20 +81,17 @@ officecli config log false   # Disable command logging
 
 ## Built-in Help (Three-Layer Navigation)
 
-OfficeCLI has a built-in help system that loads content directly from the wiki. Navigate from broad overview to specific property detail:
+OfficeCLI has a built-in, schema-driven help system. Every entry point starts with the `help` verb — a bare `officecli pptx set` (no `help`) is rejected as an unrecognized argument. Navigate from broad overview to specific property detail:
 
 ```bash
 # Layer 1: All elements for a format+verb
-officecli pptx set
+officecli help pptx set
 
-# Layer 2: One element in detail
-officecli pptx set shape
-
-# Layer 3: Specific property format and examples
-officecli pptx set shape.fill
+# Layer 2: One element in detail (full property table lives here — see below)
+officecli help pptx set shape
 ```
 
-Replace `pptx` with `docx` or `xlsx`. Commands: `view`, `get`, `query`, `set`, `add`, `raw`.
+Replace `pptx` with `docx` or `xlsx`; replace `set` with `add`, `get`, `query`, or `remove`. There's no third `shape.fill`-style single-property drill-down — `officecli help pptx set shape.fill` fails ("unknown element 'shape.fill'"); property-level detail (format, examples, aliases) already lives inside the Layer 2 element page, one row per property.
 
 ## Auto-Fix XML Encoding
 
@@ -264,4 +261,4 @@ officecli pptx [view|get|query|set|add|raw]
 ```
 
 ---
-*Based on OfficeCLI v1.0.134*
+*Based on OfficeCLI v1.0.139*

@@ -8,7 +8,7 @@ Modify picture properties including position, size, alt text, cropping, and imag
 
 | Property | Accepted Values | Description |
 |----------|----------------|-------------|
-| `alt` | text | Alt text |
+| `alt` / `altText` / `alttext` / `description` | text | Alt text. Aliases apply uniformly on Add and Set (v1.0.139+) — previously Set accepted only bare `alt`. |
 | `path` | file path | Replace image source |
 | `x`, `y` | EMU or units | Position |
 | `width`, `height` | EMU or units | Size |
@@ -45,4 +45,4 @@ officecli set slides.pptx /slide[1]/picture[1] --prop x=5cm --prop y=3cm --prop 
 ```
 
 ---
-*Based on OfficeCLI v1.0.97*
+*Based on OfficeCLI v1.0.139*

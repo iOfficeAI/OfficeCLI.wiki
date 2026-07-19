@@ -2,7 +2,9 @@
 
 `add --type diagram` (alias `flowchart`) turns [mermaid](https://mermaid.js.org/) source into a diagram on a slide (pptx) or in the body (docx). Input mirrors `equation`: inline `mermaid` (aliases `text` / `dsl`) or a `src` / `path` `.mmd` file.
 
-Like `equation`, `diagram` is an **Add-only synthesizer** — after add it lives as ordinary shapes / picture with no persistent `diagram` node (no Set/Get/Query/Remove on `diagram` itself). Native diagrams are wrapped in one `group` so they stay resizable as a unit: `get /body/group[N]` (docx) or the slide's group node (pptx) reads it back; `set` on the group `x`/`y` repositions the whole diagram.
+Like `equation`, `diagram` is an **Add-only synthesizer** — after add it lives as ordinary shapes / picture with no persistent `diagram` node (no Set/Get/Query/Remove on `diagram` itself). Native diagrams are wrapped in one `group` so they stay resizable as a unit: `get /body/group[N]` (docx) or the slide's group node (pptx) reads it back; `set` on the group `x`/`y` repositions the whole diagram, `width`/`height` resizes it (child font sizes re-bake so text stays proportional to the box).
+
+**Resize axis behavior (v1.0.139+):** a lone `width` or `height` on the group changes **only that axis** — the other stays fixed, matching plain-shape `set` behavior. Add `keepAspect=true` to scale the untouched axis proportionally (the unconditional default before v1.0.139); give both `width` and `height` together for an exact box either way. This applies identically on pptx and docx groups — see [ppt-group](ppt-group).
 
 ## Properties
 
@@ -48,6 +50,12 @@ officecli add report.docx /body --type diagram --prop render=image \
 
 # Reposition a docx native diagram as one unit
 officecli set report.docx /body/group[1] --prop x=3cm --prop y=6cm
+
+# Resize just the width (height stays fixed, v1.0.139+ default)
+officecli set report.docx /body/group[1] --prop width=20cm
+
+# Resize proportionally instead (old default; now opt-in)
+officecli set report.docx /body/group[1] --prop width=20cm --prop keepAspect=true
 ```
 
 ## See Also
@@ -56,4 +64,4 @@ officecli set report.docx /body/group[1] --prop x=3cm --prop y=6cm
 - [ppt-group](ppt-group)
 
 ---
-*Based on OfficeCLI v1.0.129*
+*Based on OfficeCLI v1.0.139*
