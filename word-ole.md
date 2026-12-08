@@ -35,8 +35,6 @@ Canonical Format schema (cross-format consistent):
 | `display` | string | `content` or `icon` |
 | `name` | string | Display name (from `v:shape@alt` or custom) |
 | `relId` | string | Relationship ID of embedded part |
-| `previewImage` | string | Path to extracted preview image (auto-converted EMF/WMF → PNG) |
-| `previewContentType` | string | Preview image MIME type |
 
 ### Extract embedded binary
 
@@ -71,7 +69,7 @@ File: report.docx | 12 paragraphs | 3 tables | 2 images | 1 OLE object
 
 ## Notes
 
-- OLE preview images in `.emf` or `.wmf` format are auto-converted to PNG for AI inspection and browser rendering.
+- OLE preview images in `.emf` or `.wmf` format are not converted, and `get` does not return the preview image.
 - HTML preview renders web-compatible preview images directly; metafile placeholders are shown with sized boxes.
 - ProgID auto-detected from source file extension when omitted in Add.
 - ProgID validation: ≤39 chars, no leading digit, valid COM characters.

@@ -58,8 +58,6 @@ Canonical Format schema (shared with Word/Excel OLE where applicable):
 | `contentType` | string | MIME type of the embedded payload |
 | `fileSize` | number | Size of embedded binary (bytes) |
 | `relId` | string | Relationship ID of the embedded part |
-| `previewImage` | string | Path to extracted preview image when available (auto-converted EMF/WMF → PNG) |
-| `previewContentType` | string | Preview image MIME type |
 
 ### Extract embedded binary
 
@@ -103,7 +101,7 @@ Removes the hosting `p:graphicFrame`, the backing embedded payload part, and the
 
 ## view Output
 
-OLE object count appears in `view outline` per slide. Preview images are surfaced via the `previewImage` attribute in `get` and rendered directly in HTML `watch` previews (metafile placeholders get sized boxes).
+OLE object count appears in `view outline` per slide. A preview image a browser can draw (PNG, JPEG, …) is rendered directly in HTML previews. An EMF/WMF/TIFF preview — what Visio drawings and equation objects usually carry — is not converted: the object is shown as a sized, labelled placeholder box. `get` does not return the preview image.
 
 ## Notes
 

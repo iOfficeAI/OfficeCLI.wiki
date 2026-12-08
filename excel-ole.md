@@ -72,8 +72,6 @@ Canonical Format schema (shared with Word/PPT OLE where applicable):
 | `anchor` | string | Cell-range form of the object's rectangle (e.g. `B2:E6`) — round-trips directly to `set anchor=...` |
 | `shapeId` | number | Legacy VML shape ID (1025-based, unique per sheet) |
 | `relId` | string | Relationship ID of the embedded part |
-| `previewImage` | string | Path to extracted preview image when available (auto-converted EMF/WMF → PNG) |
-| `previewContentType` | string | Preview image MIME type |
 
 ### Extract embedded binary
 
@@ -108,7 +106,7 @@ officecli query book.xlsx 'ole[fileSize>10000]'
 
 ## view Output
 
-OLE object count appears in `view outline` per sheet when present, alongside charts/pivot tables/etc. Preview images for OLE objects are surfaced via the `previewImage` attribute in `get`.
+OLE object count appears in `view outline` per sheet when present, alongside charts/pivot tables/etc. `get` does not return the object's preview image.
 
 ## Notes
 
